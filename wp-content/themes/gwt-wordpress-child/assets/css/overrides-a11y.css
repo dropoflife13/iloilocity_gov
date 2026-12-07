@@ -288,7 +288,17 @@
 /* 5. Prototype Dark Mode Palette (html.a11y-hc / body.contrast) + Monochrome Footer */
 html.a11y-hc,
 html.a11y-hc body,
-body.contrast {
+html.a11y-hc .off-canvas-wrapper,
+html.a11y-hc .off-canvas-wrapper-inner,
+html.a11y-hc .off-canvas-content,
+html.a11y-hc #main-content,
+html.a11y-hc .wp-transparency-layout,
+body.contrast,
+body.contrast .off-canvas-wrapper,
+body.contrast .off-canvas-wrapper-inner,
+body.contrast .off-canvas-content,
+body.contrast #main-content,
+body.contrast .wp-transparency-layout {
   background-color: #081224 !important;
   color: #F4F7FC !important;
 }
@@ -311,7 +321,7 @@ body.contrast #main-nav .top-bar-right > ul > li {
 
 html.a11y-hc #main-nav .name a,
 body.contrast #main-nav .name a {
-  color: #F0C76E !important;
+  color: #FFFFFF !important;
 }
 
 html.a11y-hc #main-nav li:not(.has-form) a:not(.button),
@@ -324,7 +334,7 @@ html.a11y-hc #main-nav ul li:focus-within:not(.has-form) > a,
 body.contrast #main-nav ul li:hover:not(.has-form) > a,
 body.contrast #main-nav ul li:focus-within:not(.has-form) > a {
   background-color: #182E52 !important;
-  color: #F0C76E !important;
+  color: #FFFFFF !important;
 }
 
 html.a11y-hc #main-nav li.is-wp-active:not(.has-form) > a:not(.button),
@@ -342,7 +352,7 @@ body.contrast #main-nav ul.submenu,
 html.a11y-hc #main-nav #accessibility-button + ul.menu,
 body.contrast #main-nav #accessibility-button + ul.menu {
   background-color: #122340 !important;
-  border: 1px solid #33507E !important;
+  border: 1px solid #2A436D !important;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45) !important;
 }
 
@@ -358,21 +368,21 @@ html.a11y-hc #main-nav ul.submenu a:hover,
 body.contrast #main-nav .is-dropdown-submenu a:hover,
 body.contrast #main-nav ul.submenu a:hover {
   background-color: #1E355B !important;
-  color: #F0C76E !important;
+  color: #FFFFFF !important;
 }
 
 html.a11y-hc #main-nav .top-bar-right input[type="search"],
 body.contrast #main-nav .top-bar-right input[type="search"] {
   background-color: #122340 !important;
-  border-color: #33507E !important;
+  border-color: #2A436D !important;
   color: #F4F7FC !important;
 }
 
 html.a11y-hc #accessibility-button,
 body.contrast #accessibility-button {
   background-color: #122340 !important;
-  color: #F0C76E !important;
-  border-color: #33507E !important;
+  color: #F4F7FC !important;
+  border-color: #2A436D !important;
 }
 
 html.a11y-hc #main-nav #accessibility-button + ul.menu li a,
@@ -385,25 +395,31 @@ body.contrast #main-nav #accessibility-button + ul.menu li a i.fa {
 html.a11y-hc #main-nav #accessibility-button + ul.menu li a:hover,
 body.contrast #main-nav #accessibility-button + ul.menu li a:hover {
   background-color: #1E355B !important;
-  color: #F0C76E !important;
+  color: #FFFFFF !important;
 }
 
 html.a11y-hc #main-nav #accessibility-button + ul.menu li a.active,
 body.contrast #main-nav #accessibility-button + ul.menu li a.active {
   background-color: #264374 !important;
-  border-color: #F0C76E !important;
-  color: #F0C76E !important;
+  border-color: #60A5FA !important;
+  color: #FFFFFF !important;
 }
 
+/* Override body.home.is-subpage specificity so masthead is ALWAYS dark in dark mode */
 html.a11y-hc .container-masthead,
-body.contrast .container-masthead {
+html.a11y-hc body:not(.home) .container-masthead,
+html.a11y-hc body.home.is-subpage .container-masthead,
+html.a11y-hc.is-subpage-boot body.home .container-masthead,
+body.contrast .container-masthead,
+body.contrast:not(.home) .container-masthead,
+body.contrast.home.is-subpage .container-masthead {
   background-color: #0C1A32 !important;
   border-bottom: 1px solid #2A436D !important;
 }
 
 html.a11y-hc #agency-heading,
 body.contrast #agency-heading {
-  color: #F0C76E !important;
+  color: #93C5FD !important;
 }
 
 html.a11y-hc #agency-name,
@@ -415,11 +431,59 @@ body.contrast #pst-container #pst-time {
   color: #F4F7FC !important;
 }
 
+/* Dark mode tables (overrides Foundation white tbody/tr defaults) */
+html.a11y-hc #iloilo-proto-root table.tbl,
+html.a11y-hc #iloilo-proto-root table.tbl tbody,
+body.contrast #iloilo-proto-root table.tbl,
+body.contrast #iloilo-proto-root table.tbl tbody {
+  background-color: #122340 !important;
+  border-color: #2A436D !important;
+  color: #F4F7FC !important;
+}
+
+html.a11y-hc #iloilo-proto-root table.tbl thead,
+html.a11y-hc #iloilo-proto-root table.tbl th,
+body.contrast #iloilo-proto-root table.tbl thead,
+body.contrast #iloilo-proto-root table.tbl th {
+  background-color: #0C1A32 !important;
+  color: #F4F7FC !important;
+  border-color: #2A436D !important;
+}
+
+html.a11y-hc #iloilo-proto-root table.tbl tbody tr,
+body.contrast #iloilo-proto-root table.tbl tbody tr {
+  background-color: #122340 !important;
+  border-color: #2A436D !important;
+}
+
+html.a11y-hc #iloilo-proto-root table.tbl tbody tr:nth-child(even),
+body.contrast #iloilo-proto-root table.tbl tbody tr:nth-child(even) {
+  background-color: #0F1E38 !important;
+}
+
+html.a11y-hc #iloilo-proto-root table.tbl tbody tr:hover,
+body.contrast #iloilo-proto-root table.tbl tbody tr:hover {
+  background-color: #182E52 !important;
+}
+
+html.a11y-hc #iloilo-proto-root table.tbl td,
+html.a11y-hc #iloilo-proto-root table.tbl td strong,
+body.contrast #iloilo-proto-root table.tbl td,
+body.contrast #iloilo-proto-root table.tbl td strong {
+  color: #F4F7FC !important;
+  border-color: #2A436D !important;
+}
+
+html.a11y-hc #iloilo-proto-root table.tbl td .lk,
+body.contrast #iloilo-proto-root table.tbl td .lk {
+  color: #93C5FD !important;
+}
+
+/* Clean dark mode Transparency Seal card & modal (no heavy colored accent bars) */
 html.a11y-hc .tp-seal-showcase,
 body.contrast .tp-seal-showcase {
   background: #122340 !important;
-  border-color: #33507E !important;
-  border-top-color: #F0C76E !important;
+  border: 1px solid #2A436D !important;
 }
 
 html.a11y-hc .tp-seal-copy h2,
@@ -435,15 +499,21 @@ body.contrast .tp-seal-copy p {
 html.a11y-hc .tp-seal-badge,
 body.contrast .tp-seal-badge {
   background: #1E355B !important;
-  border-color: #F0C76E !important;
-  color: #F0C76E !important;
+  border-color: #3B5B8F !important;
+  color: #E2EEFF !important;
+}
+
+html.a11y-hc .wp-dict-nav,
+body.contrast .wp-dict-nav {
+  background: #122340 !important;
+  border: 1px solid #2A436D !important;
 }
 
 html.a11y-hc #a11y-modal,
 body.contrast #a11y-modal {
   background-color: #122340 !important;
   color: #F4F7FC !important;
-  border: 1px solid #33507E !important;
+  border: 1px solid #2A436D !important;
 }
 
 html.a11y-hc #a11y-modal h1,
@@ -454,7 +524,7 @@ body.contrast #a11y-modal h1,
 body.contrast #a11y-modal h2,
 body.contrast #a11y-modal h3,
 body.contrast #a11y-modal .close-button {
-  color: #F0C76E !important;
+  color: #FFFFFF !important;
 }
 
 /* Monochrome Government Standard Footer Compliance */

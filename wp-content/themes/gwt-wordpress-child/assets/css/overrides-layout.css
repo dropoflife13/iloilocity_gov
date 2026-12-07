@@ -117,6 +117,12 @@
   padding-inline: 0;
 }
 
+#main-content:has(#iloilo-proto-root):not(.wp-transparency-layout),
+#main-content.wp-proto-main {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
 /* 3. Transparency Seal Page Layout & Sidebar Overlap Prevention */
 #main-content.row,
 .container-main > #main-content.row,
@@ -603,9 +609,8 @@ body.admin-bar .wp-dict-sidebar {
   align-items: center;
   gap: 28px;
   padding: 28px !important;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  background: #FFFFFF;
   border: 1px solid rgba(14, 36, 71, 0.12) !important;
-  border-top: 4px solid #0E2447 !important;
   border-radius: 14px;
   margin-bottom: 20px;
 }
@@ -616,8 +621,8 @@ body.admin-bar .wp-dict-sidebar {
   height: 184px;
   border-radius: 50%;
   background: #FFFFFF;
-  border: 2px solid #E7C885;
-  box-shadow: 0 10px 24px rgba(14, 36, 71, 0.1);
+  border: 1px solid rgba(14, 36, 71, 0.14);
+  box-shadow: 0 8px 20px rgba(14, 36, 71, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -643,9 +648,9 @@ body.admin-bar .wp-dict-sidebar {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8C631E;
-  background: #FDF7E7;
-  border: 1px solid #E7C885;
+  color: #0E2447;
+  background: #EFF4FB;
+  border: 1px solid rgba(14, 36, 71, 0.16);
   border-radius: 999px;
   padding: 4px 12px;
   margin-bottom: 10px;

@@ -350,6 +350,227 @@ export const DEPARTMENTS = [
     telHref: "tel:+63333331111",
     description:
       "Local tax collection, real property and business tax assessment payments, revenue custody, and offsite payment centers."
+  },
+  {
+    id: "office-of-the-city-assessor",
+    name: "Office of the City Assessor",
+    role: "Assessment Department",
+    head: "City Assessor’s Office",
+    location: "Iloilo City Hall",
+    category: "Finance",
+    badge: "assets/offices/city-assessor.png",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Real property appraisal, tax declarations, cadastral mapping, and assessment records across all seven city districts."
+  },
+  {
+    id: "business-permits-and-licensing-division",
+    name: "Business Permits and Licensing Division (BPLD)",
+    role: "Licensing Division",
+    head: "Iloilo City Business Center",
+    location: "Ground Floor, Iloilo City Hall",
+    category: "Finance",
+    badge: "assets/offices/bpld.jpg",
+    phone: "0909 760 7108",
+    telHref: "tel:+639097607108",
+    description:
+      "Business registration, annual permit renewals, eLGU-BPLS online processing, and regulatory compliance for enterprises."
+  },
+  {
+    id: "city-environment-and-natural-resources-office",
+    name: "City Environment and Natural Resources Office (City ENRO)",
+    role: "Environment Department",
+    head: "City ENRO",
+    location: "Iloilo City Hall",
+    category: "Infrastructure",
+    badge: "assets/offices/city-enro.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Solid waste management, river and coastal protection, environmental clearances, and climate resilience initiatives."
+  },
+  {
+    id: "traffic-and-transportation-management-office",
+    name: "Traffic and Transportation Management Office (TTMO)",
+    role: "Traffic Management",
+    head: "Iloilo City TTMO",
+    location: "Iloilo City",
+    category: "Public Safety",
+    badge: "assets/offices/ttmo.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Traffic engineering, road discipline enforcement, transport route management, and active-mobility safety."
+  },
+  {
+    id: "city-tourism-and-development-office",
+    name: "City Tourism and Development Office",
+    role: "Tourism Department",
+    head: "Iloilo City Tourism Office",
+    location: "Iloilo City Hall",
+    category: "Executive",
+    badge: "assets/offices/city-tourism.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Heritage tourism promotion, Dinagyang Festival coordination, gastronomy initiatives, and visitor information services."
+  },
+  {
+    id: "office-of-the-city-population-officer",
+    name: "Office of the City Population Officer",
+    role: "Population Office",
+    head: "City Population Office",
+    location: "Iloilo City Hall",
+    category: "Social & Health",
+    badge: "assets/offices/city-population.png",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Population data management, responsible parenthood counseling, family welfare programs, and demographic planning."
+  },
+  {
+    id: "city-general-services-office",
+    name: "City General Services Office (CGSO)",
+    role: "General Services Department",
+    head: "City General Services Office",
+    location: "Iloilo City Hall",
+    category: "Infrastructure",
+    badge: "assets/offices/cgso.png",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "City Hall logistics, municipal supplies custody, fleet support, and public property maintenance."
+  },
+  {
+    id: "office-of-the-city-civil-registry",
+    name: "Office of the City Civil Registry",
+    role: "Civil Registry Department",
+    head: "City Civil Registrar",
+    location: "Iloilo City Hall",
+    category: "Executive",
+    badge: "assets/offices/city-civil-registry.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Registration and certification of birth, marriage, and death records along with civil registry corrections."
+  },
+  {
+    id: "public-order-and-safety-management-office",
+    name: "Public Order and Safety Management Office (POSMO)",
+    role: "Public Safety Department",
+    head: "Iloilo City POSMO",
+    location: "Iloilo City Hall",
+    category: "Public Safety",
+    badge: "assets/offices/posmo.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Citywide peace and order operations, ordinance enforcement, public market security, and crowd safety management."
+  },
+  {
+    id: "iloilo-city-local-housing-office",
+    name: "Iloilo City Local Housing Office (ICLHO)",
+    role: "Housing Department",
+    head: "Local Housing Office",
+    location: "Iloilo City Hall",
+    category: "Social & Health",
+    badge: "assets/offices/iclho.png",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Socialized housing programs, resettlement site management, urban poor shelter assistance, and homeownership support."
+  },
+  {
+    id: "data-assessment-and-system-management-office",
+    name: "Data Assessment and System Management Office (DASMO)",
+    role: "Data & Systems Office",
+    head: "Iloilo City DASMO",
+    location: "Iloilo City Hall",
+    category: "Executive",
+    badge: "assets/offices/dasmo.png",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Municipal data analytics, digital systems architecture, information security, and e-governance modernization."
+  },
+  {
+    id: "atipan-center",
+    name: "Atipan Center",
+    role: "Citizen Care Center",
+    head: "Iloilo City Government",
+    location: "Iloilo City",
+    category: "Social & Health",
+    badge: "assets/offices/atipan-center.png",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Integrated citizen care hub providing health referrals, educational aid, senior and PWD assistance, and social services."
+  },
+  {
+    id: "city-planning-and-development-office",
+    name: "City Planning and Development Office (CPDO)",
+    role: "Planning & Zoning Department",
+    head: "City Planning & Development Coordinator",
+    location: "Iloilo City Hall",
+    category: "Infrastructure",
+    badge: "assets/offices/cpdo-zoning.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Comprehensive land use planning, zoning clearances, urban development blueprints, and socioeconomic investment tracking."
+  },
+  {
+    id: "dilg-iloilo-city",
+    name: "Department of the Interior and Local Government (DILG) – Iloilo City",
+    role: "National Partner Agency",
+    head: "DILG Iloilo City Field Office",
+    location: "Iloilo City",
+    category: "Executive",
+    badge: "assets/offices/dilg.png",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Local governance oversight, Seal of Good Local Governance compliance, barangay capacity building, and policy coordination."
+  },
+  {
+    id: "office-of-the-building-official",
+    name: "Office of the Building Official (OBO)",
+    role: "Building Regulatory Office",
+    head: "City Building Official",
+    location: "Iloilo City Hall",
+    category: "Infrastructure",
+    badge: "assets/offices/obo.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Building permits, occupancy certificates, structural safety inspections, and National Building Code enforcement."
+  },
+  {
+    id: "liga-ng-mga-barangay",
+    name: "Liga ng mga Barangay – Iloilo City Chapter",
+    role: "Legislative Building Office",
+    head: "Hon. Irene Ong",
+    location: "Legislative Building, Iloilo City Hall",
+    category: "Executive",
+    badge: "assets/offices/liga-ng-mga-barangay.png",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Coordination of all 180 barangays in Iloilo City, grassroots legislative representation, and community governance support."
+  },
+  {
+    id: "office-of-the-city-agriculturist",
+    name: "Office of the City Agriculturist",
+    role: "Agriculture & Fisheries Department",
+    head: "City Agriculturist’s Office",
+    location: "Legislative Building, Iloilo City Hall",
+    category: "Social & Health",
+    badge: "assets/offices/city-agriculturist.png",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Urban agriculture, coastal fisheries management, food security programs, and technical assistance for farmers and fisherfolk."
   }
 ];
 
