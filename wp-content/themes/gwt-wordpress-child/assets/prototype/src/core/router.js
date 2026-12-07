@@ -123,6 +123,9 @@ export function initRouter({ onRouteChange } = {}) {
       return;
     }
 
+    if (document.body) {
+      document.body.classList.remove("is-subpage");
+    }
     if (homeView) {
       homeView.hidden = false;
       homeView.removeAttribute("hidden");
@@ -184,6 +187,9 @@ export function initRouter({ onRouteChange } = {}) {
       pages = await bundlePromise;
     } catch (err) {
       if (token !== routeToken) return;
+      if (document.body) {
+        document.body.classList.add("is-subpage");
+      }
       if (homeView) homeView.hidden = true;
       subView.innerHTML =
         `<div class="pg">` +
@@ -223,6 +229,9 @@ export function initRouter({ onRouteChange } = {}) {
           page.crumb || page.title || ""
         )}</span></div><h1>${esc(page.title || "")}</h1></div></div><div class="pg">${rendered}</div>`;
 
+    if (document.body) {
+      document.body.classList.add("is-subpage");
+    }
     if (homeView) homeView.hidden = true;
     subView.innerHTML = wrapped;
     subView.hidden = false;

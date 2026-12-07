@@ -7,6 +7,15 @@ export const TRANSPARENCY_PAGES = {
     title: "Philippine Transparency Seal",
     crumb: "Transparency Seal",
     render() {
+      const subViewEl = typeof document !== "undefined" ? document.getElementById("sub-view") : null;
+      const fallbackBase =
+        typeof window !== "undefined" && typeof window.ILOILO_PROTO_BASE === "string"
+          ? window.ILOILO_PROTO_BASE.replace(/\/+$/, "") + "/"
+          : "";
+      const sealUrl =
+        (subViewEl && subViewEl.getAttribute("data-tp-seal-url")) ||
+        fallbackBase + "assets/iloilo-city-seal.png";
+
       const disclosures = [
         ["The agency’s mandates and functions, names of officials with their position and designation, and contact information", "#governance", "View Governance & Directory"],
         ["Annual reports and Local Government Support Fund utilization disclosures", "#lgsf", "View LGSF Reports"],
@@ -20,16 +29,15 @@ export const TRANSPARENCY_PAGES = {
       return (
         pgHead("Transparency Seal", "Philippine Transparency Seal", "A symbol of openness, Full Disclosure Policy compliance, and accountability in public service") +
         '<div class="pg">' +
-        '<div class="g2">' +
-        '<div class="card">' +
-        '<div class="ico">' + ICONS.shield + "</div>" +
-        "<h3>About the Transparency Seal</h3>" +
-        "<p>The Philippine Transparency Seal is a badge of honor symbolizing a government agency’s commitment to openness, fiscal responsibility, and accountability in public service under the national Full Disclosure Policy.</p>" +
+        '<div class="card tp-seal-showcase">' +
+        '<div class="tp-seal-emblem">' +
+        '<img id="tp-seal" src="' + esc(sealUrl) + '" alt="Official Philippine Transparency Seal" width="160" height="160" decoding="async">' +
         "</div>" +
-        '<div class="card">' +
-        '<div class="ico">' + ICONS.bldg + "</div>" +
-        "<h3>Symbolism of the Seal</h3>" +
-        "<p>A pearl buried inside a tightly shut shell is practically worthless. Government information is a pearl meant to be shared with the public to maximize its civic value. The open shell reveals a shining pearl—inviting every Ilonggo citizen to participate in governance.</p>" +
+        '<div class="tp-seal-copy">' +
+        '<span class="tp-seal-badge">Section 93, R.A. No. 10155 &middot; DBM NBC No. 542</span>' +
+        "<h2>City Government of Iloilo &mdash; Official Transparency Seal</h2>" +
+        "<p>The Philippine Transparency Seal is a badge of honor symbolizing a government agency’s commitment to openness, fiscal responsibility, and accountability in public service under the national Full Disclosure Policy.</p>" +
+        "<p><strong>Symbolism of the Seal:</strong> A pearl buried inside a tightly shut shell is practically worthless. Government information is a pearl meant to be shared with the public to maximize its civic value. The open shell reveals a shining pearl&mdash;inviting every Ilonggo citizen to participate in governance.</p>" +
         "</div>" +
         "</div>" +
         '<div class="card sp">' +

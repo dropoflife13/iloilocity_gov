@@ -595,3 +595,99 @@ body.admin-bar .wp-dict-sidebar {
     position: static;
   }
 }
+
+/* Remove extra vertical wrapper padding on prototype inner WP pages */
+#main-content.wp-proto-main {
+  padding: 0;
+}
+
+/* Official Philippine Transparency Seal Main Content Showcase */
+.tp-seal-showcase {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 28px !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border: 1px solid rgba(14, 36, 71, 0.12) !important;
+  border-top: 4px solid #0E2447 !important;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.tp-seal-emblem {
+  flex: 0 0 184px;
+  width: 184px;
+  height: 184px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #E7C885;
+  box-shadow: 0 10px 24px rgba(14, 36, 71, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.tp-seal-emblem img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  display: block;
+}
+
+.tp-seal-copy {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.tp-seal-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8C631E;
+  background: #FDF7E7;
+  border: 1px solid #E7C885;
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 10px;
+}
+
+.tp-seal-copy h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  color: #0E2447;
+  line-height: 1.25;
+}
+
+.tp-seal-copy p {
+  margin: 0 0 10px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.tp-seal-copy p:last-child {
+  margin-bottom: 0;
+}
+
+@media screen and (max-width: 720px) {
+  .tp-seal-showcase {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 18px !important;
+    gap: 18px;
+  }
+
+  .tp-seal-emblem {
+    flex: 0 0 156px;
+    width: 156px;
+    height: 156px;
+  }
+
+  .tp-seal-emblem img {
+    width: 132px;
+    height: 132px;
+  }
+}

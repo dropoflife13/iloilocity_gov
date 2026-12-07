@@ -779,11 +779,12 @@ body.admin-bar #main-nav {
   display: none !important;
 }
 
-body.home .container-masthead {
+body.home:not(.is-subpage) .container-masthead {
   display: none !important;
 }
 
-body:not(.home) .container-masthead {
+body:not(.home) .container-masthead,
+body.home.is-subpage .container-masthead {
   display: block !important;
   position: relative !important;
   top: 0 !important;

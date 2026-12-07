@@ -4401,3 +4401,12 @@ html.a11y-hc #iloilo-proto-root .fb-contact-card > svg, body.contrast #iloilo-pr
     text-align: left;
   }
 }
+
+/* Remove programmatic focus rectangle on subpage titles while keeping screen-reader announcements */
+#iloilo-proto-root h1[tabindex="-1"]:focus,
+#iloilo-proto-root h1[tabindex="-1"]:focus-visible,
+#iloilo-proto-root .pghd h1:focus,
+#iloilo-proto-root .pghd h1:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}

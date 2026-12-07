@@ -358,12 +358,28 @@
       var link = e.target && typeof e.target.closest === "function" ? e.target.closest("a") : null;
       if (!link) return;
 
-      var href = link.getAttribute("href") || "";
+      var href = (link.getAttribute("href") || "").trim();
       var hashIdx = href.indexOf("#");
+
+      // Prevent dropdown parent triggers (href="#") from resetting location.hash to "#"
+      // which would otherwise trigger hashchange and jump the SPA back to Home.
+      if (href === "#" || (hashIdx !== -1 && href.slice(hashIdx) === "#")) {
+        e.preventDefault();
+        return;
+      }
+
+      // Close open Foundation dropdown submenus after choosing a submenu option
+      var openSubmenus = mainNav.querySelectorAll(".is-dropdown-submenu.js-dropdown-active, ul.submenu.js-dropdown-active");
+      for (var s = 0; s < openSubmenus.length; s += 1) {
+        openSubmenus[s].classList.remove("js-dropdown-active");
+        if (openSubmenus[s].parentElement) {
+          openSubmenus[s].parentElement.classList.remove("is-active");
+        }
+      }
+
       if (hashIdx === -1) return;
 
       var targetHash = href.slice(hashIdx);
-      if (targetHash === "#") return;
 
       if (targetHash === "#services") {
         var homeView = document.querySelector('[data-v="home"]');

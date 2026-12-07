@@ -31,23 +31,11 @@ if ( 'seal' === $wp_route ) :
 	$parent_images = get_template_directory_uri() . '/images';
 	?>
 	<div id="main-content" class="wp-transparency-layout">
-		<aside class="wp-dict-sidebar" aria-label="Official DICT Transparency &amp; FOI Seals">
-			<div class="wp-dict-seal-card">
-				<a href="<?php echo esc_url( home_url( '/transparency-seal/' ) ); ?>">
-					<img id="tp-seal" src="<?php echo esc_url( $parent_images . '/transparency-seal-160x160.png' ); ?>" alt="Philippine Transparency Seal" width="160" height="160" decoding="async">
-				</a>
-				<p><strong>Transparency Seal</strong><br><small>Section 93, R.A. No. 10155 · NBC No. 542</small></p>
-			</div>
-			<div class="wp-dict-seal-card">
-				<a href="https://www.foi.gov.ph" target="_blank" rel="noopener noreferrer">
-					<img id="foi-logo" src="<?php echo esc_url( $parent_images . '/foi-logo-160x160.png' ); ?>" alt="Freedom of Information (FOI) Philippines Logo" width="160" height="160" decoding="async">
-				</a>
-				<p><strong>Freedom of Information</strong><br><small>Request public records at foi.gov.ph</small></p>
-			</div>
+		<aside class="wp-dict-sidebar" aria-label="Transparency Quick Access">
 			<nav class="wp-dict-nav" aria-label="Transparency Quick Access">
 				<div class="wp-dict-nav-hd">
 					<strong>Quick Access</strong>
-					<span>Transparency sections</span>
+					<span>Transparency &amp; Disclosures</span>
 				</div>
 				<a class="wp-dict-nav-link is-active" href="<?php echo esc_url( home_url( '/transparency-seal/' ) ); ?>" aria-current="page">Transparency Seal</a>
 				<a class="wp-dict-nav-link" href="<?php echo esc_url( home_url( '/#lgsf' ) ); ?>">Full Disclosure / LGSF</a>
@@ -58,17 +46,25 @@ if ( 'seal' === $wp_route ) :
 		</aside>
 		<div id="iloilo-proto-root">
 			<main id="app" tabindex="-1">
-				<div class="view" data-v="sub" id="sub-view" data-wp-route="<?php echo esc_attr( $wp_route ); ?>"></div>
+				<div
+					class="view"
+					data-v="sub"
+					id="sub-view"
+					data-wp-route="<?php echo esc_attr( $wp_route ); ?>"
+					data-tp-seal-url="<?php echo esc_url( $parent_images . '/transparency-seal-160x160.png' ); ?>"
+				></div>
 			</main>
 		</div>
 	</div>
 	<?php
 elseif ( '' !== $wp_route ) :
 	?>
-	<div id="iloilo-proto-root">
-		<main id="app" tabindex="-1">
-			<div class="view" data-v="sub" id="sub-view" data-wp-route="<?php echo esc_attr( $wp_route ); ?>"></div>
-		</main>
+	<div id="main-content" class="wp-proto-main">
+		<div id="iloilo-proto-root">
+			<main id="app" tabindex="-1">
+				<div class="view" data-v="sub" id="sub-view" data-wp-route="<?php echo esc_attr( $wp_route ); ?>"></div>
+			</main>
+		</div>
 	</div>
 	<?php
 else :
