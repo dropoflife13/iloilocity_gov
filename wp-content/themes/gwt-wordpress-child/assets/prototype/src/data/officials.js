@@ -46,6 +46,7 @@ export const DEPARTMENTS = [
     head: "Hon. Raisa S. Treñas",
     location: "7th Floor, Iloilo City Hall",
     category: "Executive",
+    badge: "assets/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -53,11 +54,12 @@ export const DEPARTMENTS = [
   },
   {
     id: "office-of-the-vice-mayor",
-    name: "Office of the Vice Mayor",
+    name: "Office of the Vice Mayor / Sangguniang Panlungsod",
     role: "City Vice Mayor",
     head: "Hon. Lady Julie Grace L. Baronda",
     location: "6th Floor, Legislative Building",
     category: "Executive",
+    badge: "assets/offices/city-council.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -70,6 +72,7 @@ export const DEPARTMENTS = [
     head: "Mr. Melchor U. Tan",
     location: "7th Floor, Iloilo City Hall",
     category: "Executive",
+    badge: "assets/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -82,6 +85,7 @@ export const DEPARTMENTS = [
     head: "Office of the City Mayor",
     location: "7th Floor, City Hall Main Building",
     category: "Executive",
+    badge: "assets/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -94,6 +98,7 @@ export const DEPARTMENTS = [
     head: "Rain Vincent J. Dayot",
     location: "7th Floor, City Hall Main Building",
     category: "Executive",
+    badge: "assets/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -106,6 +111,7 @@ export const DEPARTMENTS = [
     head: "Ms. Ma. Luoy M. Sinay",
     location: "5th Floor, Iloilo City Hall",
     category: "Executive",
+    badge: "assets/offices/pio.png",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -118,6 +124,7 @@ export const DEPARTMENTS = [
     head: "Leslie J. Nacionales",
     location: "City Hall Main Building",
     category: "Infrastructure",
+    badge: "assets/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -130,6 +137,7 @@ export const DEPARTMENTS = [
     head: "Marion V. Aguirre",
     location: "Iloilo City",
     category: "Social & Health",
+    badge: "assets/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -142,10 +150,11 @@ export const DEPARTMENTS = [
     head: "Mr. Rudiver R. Jungco, Sr.",
     location: "5th Floor, Iloilo City Hall",
     category: "Social & Health",
+    badge: "assets/offices/sports-development.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
-      "Grassroots athletics, barangay sports clinics, city tournaments, and public sports facility programming."
+      "Grassroots athletics, Iloilo City Sports Academy clinics, city tournaments, and public sports facility programming."
   },
   {
     id: "youth-development-division",
@@ -154,6 +163,7 @@ export const DEPARTMENTS = [
     head: "Ms. Jeorah P. Malones",
     location: "6th Floor, Iloilo City Hall",
     category: "Social & Health",
+    badge: "assets/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -161,15 +171,55 @@ export const DEPARTMENTS = [
   },
   {
     id: "community-development-division",
-    name: "Community Development Division",
+    name: "Community Development Division (Barangay Secretariat)",
     role: "Department Head",
     head: "Ms. Consuelo Rico-Geduspan",
     location: "5th Floor, Iloilo City Hall",
     category: "Social & Health",
+    badge: "assets/offices/community-development.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
-      "Barangay-level livelihood support, grassroots organizing, and community resilience initiatives."
+      "Barangay Secretariat coordination, grassroots organizing, livelihood support, and community resilience across all 7 districts."
+  },
+  {
+    id: "greening-and-beautification-division",
+    name: "Greening and Beautification Division",
+    role: "Division Office",
+    head: "Iloilo City Government",
+    location: "Iloilo City Hall",
+    category: "Infrastructure",
+    badge: "assets/offices/greening-beautification.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Urban forestry, public plazas landscaping, river esplanade greenery, and citywide civic beautification programs."
+  },
+  {
+    id: "personnel-information-payroll-system-management",
+    name: "Personnel Information & Payroll System Management Office",
+    role: "Division Office",
+    head: "PIPSM Office",
+    location: "Iloilo City Hall",
+    category: "Executive",
+    badge: "assets/offices/pipsm.png",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Human resource information systems, municipal payroll operations, and personnel records management."
+  },
+  {
+    id: "infra-and-facility-conservation-office",
+    name: "Infra and Facility Conservation Office",
+    role: "Division Office",
+    head: "Iloilo City Government",
+    location: "Iloilo City Hall",
+    category: "Infrastructure",
+    badge: "assets/offices/infra-facility-conservation.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Upkeep, preventive maintenance, and conservation of city public buildings, streetlighting, and civic infrastructure."
   },
   {
     id: "senior-citizens-affairs-office",
@@ -178,6 +228,7 @@ export const DEPARTMENTS = [
     head: "Eleanor P. Gregorio",
     location: "Ground Floor, City Hall Main Building",
     category: "Social & Health",
+    badge: "assets/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -190,6 +241,7 @@ export const DEPARTMENTS = [
     head: "Eleanor P. Gregorio",
     location: "Ground Floor, City Hall Main Building",
     category: "Social & Health",
+    badge: "assets/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -202,6 +254,7 @@ export const DEPARTMENTS = [
     head: "City Procurement Services",
     location: "City Hall Main Building",
     category: "Finance",
+    badge: "assets/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -214,6 +267,7 @@ export const DEPARTMENTS = [
     head: "Gabriel Felix M. Umadhay",
     location: "6th Floor, City Hall Main Building",
     category: "Finance",
+    badge: "assets/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -226,10 +280,76 @@ export const DEPARTMENTS = [
     head: "Mr. Rammy J. Quintibano",
     location: "Iloilo City",
     category: "Public Safety",
+    badge: "assets/offices/boarding-house-commission.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
       "Inspection, safety compliance, and regulatory standards for student dormitories and boarding houses across Iloilo City."
+  },
+  {
+    id: "task-force-on-moral-and-values-formation",
+    name: "Task Force on Moral and Values Formation (TFMVF)",
+    role: "Special Office",
+    head: "City of Iloilo",
+    location: "Iloilo City Hall",
+    category: "Social & Health",
+    badge: "assets/offices/tfmvf.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Community values formation, family welfare education, and civic character-building partnerships across barangays."
+  },
+  {
+    id: "uswag-scholarship-office",
+    name: "USWAG Scholarship Program",
+    role: "Scholarship Office",
+    head: "Iloilo City Government",
+    location: "Iloilo City Hall",
+    category: "Social & Health",
+    badge: "assets/offices/uswag-scholarship.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "City educational grants, college scholarship screening, and academic support for deserving Ilonggo students."
+  },
+  {
+    id: "iloilo-city-health-office",
+    name: "Iloilo City Health Office (CHO)",
+    role: "City Health Department",
+    head: "City Health Office",
+    location: "Iloilo City Hall",
+    category: "Social & Health",
+    badge: "assets/offices/city-health-office.png",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Primary healthcare, environmental health and sanitation inspections, district health centers, and public immunization."
+  },
+  {
+    id: "city-social-welfare-and-development-office",
+    name: "City Social Welfare and Development Office (CSWDO)",
+    role: "Social Welfare Department",
+    head: "CSWDO Iloilo City",
+    location: "Iloilo City Hall",
+    category: "Social & Health",
+    badge: "assets/offices/cswdo.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Crisis intervention, family and child protection, social assistance, and disaster relief coordination for Ilonggo families."
+  },
+  {
+    id: "office-of-the-city-treasurer",
+    name: "Office of the City Treasurer",
+    role: "City Treasury Department",
+    head: "City Treasurer’s Office",
+    location: "Ground Floor, Iloilo City Hall",
+    category: "Finance",
+    badge: "assets/offices/city-treasurer.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Local tax collection, real property and business tax assessment payments, revenue custody, and offsite payment centers."
   }
 ];
 

@@ -148,7 +148,9 @@ function iloilocity_output_head_assets() {
 	$proto_base_url = get_stylesheet_directory_uri() . '/assets/prototype';
 	echo '<link rel="icon" type="image/png" href="' . esc_url( $seal_url ) . '">' . "\n";
 	echo '<link rel="apple-touch-icon" href="' . esc_url( $seal_url ) . '">' . "\n";
-	echo '<script>window.ILOILO_PROTO_BASE = ' . wp_json_encode( esc_url_raw( $proto_base_url ) ) . ';</script>' . "\n";
+	echo '<script>window.ILOILO_PROTO_BASE = ' . wp_json_encode( esc_url_raw( $proto_base_url ) ) . ';';
+	echo '(function(){var h=(window.location.hash||"").slice(1).split("?")[0].trim().toLowerCase();var hk={"":1,"home":1,"services":1,"officials":1,"news":1,"bantay":1,"hero":1,"bulletin":1,"main":1};if(h&&!hk[h]){document.documentElement.classList.add("is-subpage-boot");}try{var r=window.localStorage.getItem("iloilo_a11y_v1");if(r){var p=JSON.parse(r);if(p&&p.hc){document.documentElement.classList.add("a11y-hc");}if(p&&p.lg){document.documentElement.classList.add("a11y-lg");}}}catch(e){}})();';
+	echo '</script>' . "\n";
 }
 add_action( 'wp_head', 'iloilocity_output_head_assets', 2 );
 

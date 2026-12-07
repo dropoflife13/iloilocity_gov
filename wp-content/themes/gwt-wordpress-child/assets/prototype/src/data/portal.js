@@ -17,11 +17,11 @@ export const BIDS = [
 ];
 
 export const PERMITS = {
-  portalUrl: "https://iloilocity.gov.ph/business-permit/",
+  portalUrl: "https://bpbc.ibpls.com/cityofiloiloiloilo/",
   cards: [
     ["Permit Requirements", "Review documentary checklists for new business registrations, barangay clearances, and annual renewals.", "#obo", "Check OBO endorsements", "list"],
     ["Application Process", "Follow the streamlined 5-step eLGU-BPLS workflow from filing and assessment to online or offsite payment.", "#charter", "View Citizen’s Charter", "steps"],
-    ["Official Portal & Assistance", "Visit the official Iloilo City eLGU-BPLS portal or coordinate directly with the Business Permit and Licensing Division.", "https://iloilocity.gov.ph/business-permit/", "Open official portal", "dl"]
+    ["Official Portal & Assistance", "Visit the official Iloilo City eLGU-BPLS portal or coordinate directly with the Business Permit and Licensing Division.", "https://bpbc.ibpls.com/cityofiloiloiloilo/", "Open official iBPLS portal", "dl"]
   ],
   checklists: {
     "new": {

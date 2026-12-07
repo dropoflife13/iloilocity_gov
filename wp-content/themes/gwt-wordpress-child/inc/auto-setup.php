@@ -107,7 +107,7 @@ function iloilocity_seed_starter_pages() {
 			'slug'    => 'business-permit',
 			'title'   => 'Business Permit',
 			'content' => '<p>Access eLGU-BPLS business permit requirements, renewal steps, and offsite payment centers through the Business Permits and Licensing Division at Iloilo City Hall, Plaza Libertad.</p>'
-				. '<p>Trunkline: <a href="tel:+63333331111">(033) 333-1111</a> · <a href="' . $home_base . '#permits">Open Business Permits Portal &rarr;</a></p>',
+				. '<p>Trunkline: <a href="tel:+63333331111">(033) 333-1111</a> · <a href="https://bpbc.ibpls.com/cityofiloiloiloilo/" target="_blank" rel="noopener noreferrer">Open Official eLGU-BPLS Portal &rarr;</a></p>',
 		),
 		array(
 			'slug'    => 'bids-and-awards-committee',
@@ -187,27 +187,29 @@ function iloilocity_seed_primary_menu() {
 
 	iloilocity_add_menu_item( $menu_id, 'Home', home_url( '/' ) );
 
+	$svc_id = iloilocity_add_menu_item( $menu_id, 'Services', '#' );
+	if ( ! is_wp_error( $svc_id ) ) {
+		iloilocity_add_menu_item( $menu_id, 'Business Permits & Licensing', home_url( '/business-permit/' ), $svc_id );
+		iloilocity_add_menu_item( $menu_id, 'Online Business Permit (iBPLS)', 'https://bpbc.ibpls.com/cityofiloiloiloilo/', $svc_id );
+		iloilocity_add_menu_item( $menu_id, 'OBO Downloadable Forms', home_url( '/#obo' ), $svc_id );
+		iloilocity_add_menu_item( $menu_id, 'Citizen\'s Charter', home_url( '/citizens-charter/' ), $svc_id );
+	}
+
+	iloilocity_add_menu_item( $menu_id, 'Transparency Seal', home_url( '/transparency-seal/' ) );
+
+	$proc_id = iloilocity_add_menu_item( $menu_id, 'Procurement Projects', '#' );
+	if ( ! is_wp_error( $proc_id ) ) {
+		iloilocity_add_menu_item( $menu_id, 'Bids and Awards Committee', home_url( '/bids-and-awards-committee/' ), $proc_id );
+		iloilocity_add_menu_item( $menu_id, 'Local Government Support Funds', home_url( '/#lgsf' ), $proc_id );
+		iloilocity_add_menu_item( $menu_id, 'Public-Private Partnership Projects', home_url( '/#ppp' ), $proc_id );
+	}
+
 	$gov_id = iloilocity_add_menu_item( $menu_id, 'Governance', '#' );
 	if ( ! is_wp_error( $gov_id ) ) {
 		iloilocity_add_menu_item( $menu_id, 'Governance Overview', home_url( '/#governance' ), $gov_id );
 		iloilocity_add_menu_item( $menu_id, 'Departments & Offices', home_url( '/#departments' ), $gov_id );
 		iloilocity_add_menu_item( $menu_id, 'City Councilors', home_url( '/#councilors' ), $gov_id );
 		iloilocity_add_menu_item( $menu_id, 'SP Standing Committees', home_url( '/#committees' ), $gov_id );
-	}
-
-	$tr_id = iloilocity_add_menu_item( $menu_id, 'Transparency', '#' );
-	if ( ! is_wp_error( $tr_id ) ) {
-		iloilocity_add_menu_item( $menu_id, 'Transparency Seal', home_url( '/transparency-seal/' ), $tr_id );
-		iloilocity_add_menu_item( $menu_id, 'Bids and Awards Committee', home_url( '/bids-and-awards-committee/' ), $tr_id );
-		iloilocity_add_menu_item( $menu_id, 'Local Government Support Funds', home_url( '/#lgsf' ), $tr_id );
-		iloilocity_add_menu_item( $menu_id, 'Public-Private Partnership Projects', home_url( '/#ppp' ), $tr_id );
-	}
-
-	$svc_id = iloilocity_add_menu_item( $menu_id, 'Services', '#' );
-	if ( ! is_wp_error( $svc_id ) ) {
-		iloilocity_add_menu_item( $menu_id, 'Business Permits & Licensing', home_url( '/business-permit/' ), $svc_id );
-		iloilocity_add_menu_item( $menu_id, 'OBO Downloadable Forms', home_url( '/#obo' ), $svc_id );
-		iloilocity_add_menu_item( $menu_id, 'Citizen\'s Charter', home_url( '/citizens-charter/' ), $svc_id );
 	}
 
 	$more_id = iloilocity_add_menu_item( $menu_id, 'More', '#' );
@@ -227,7 +229,7 @@ function iloilocity_run_auto_setup() {
 	iloilocity_seed_govph_options();
 	iloilocity_seed_starter_pages();
 	iloilocity_seed_primary_menu();
-	update_option( 'iloilocity_gwt_seeded_v5', '1', false );
+	update_option( 'iloilocity_gwt_seeded_v6', '1', false );
 }
 add_action( 'after_switch_theme', 'iloilocity_run_auto_setup' );
 
@@ -235,7 +237,7 @@ add_action( 'after_switch_theme', 'iloilocity_run_auto_setup' );
  * Trigger once on init for already-active LocalWP or staging installs.
  */
 function iloilocity_maybe_run_auto_setup() {
-	if ( '1' === get_option( 'iloilocity_gwt_seeded_v5' ) ) {
+	if ( '1' === get_option( 'iloilocity_gwt_seeded_v6' ) ) {
 		return;
 	}
 	iloilocity_run_auto_setup();

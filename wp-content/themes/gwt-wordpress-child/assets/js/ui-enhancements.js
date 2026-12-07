@@ -14,8 +14,8 @@
     },
     {
       selector: "#accessibility-contrast, .toggle-contrast",
-      label: "Contrast",
-      title: "Toggle High Contrast"
+      label: "Dark Mode",
+      title: "Toggle Dark Mode"
     },
     {
       selector: "#accessibility-grayscale, .toggle-grayscale",
@@ -210,8 +210,11 @@
     ) {
       return "governance";
     }
-    if (hashKey === "bac" || hashKey === "ppp" || hashKey === "lgsf" || hashKey === "seal") {
+    if (hashKey === "seal") {
       return "transparency";
+    }
+    if (hashKey === "bac" || hashKey === "ppp" || hashKey === "lgsf") {
+      return "procurement";
     }
     if (
       hashKey === "services" ||
@@ -234,8 +237,11 @@
       return "home";
     }
 
-    if (path.indexOf("/bids-and-awards-committee") !== -1 || path.indexOf("/transparency-seal") !== -1) {
+    if (path.indexOf("/transparency-seal") !== -1) {
       return "transparency";
+    }
+    if (path.indexOf("/bids-and-awards-committee") !== -1) {
+      return "procurement";
     }
     if (
       path.indexOf("/business-permit") !== -1 ||
@@ -400,8 +406,89 @@
     });
   }
 
+  function initDarkModeSync() {
+    var A11Y_KEY = "iloilo_a11y_v1";
+
+    function disableLegacyContrastSheet() {
+      var links = document.querySelectorAll('link[href*="a11y-contrast"]');
+      for (var i = 0; i < links.length; i += 1) {
+        links[i].disabled = true;
+      }
+    }
+
+    function readSavedPrefs() {
+      try {
+        var raw = window.localStorage.getItem(A11Y_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            return { lg: Boolean(parsed.lg), hc: Boolean(parsed.hc) };
+          }
+        }
+      } catch (_err) {
+        /* ignore storage errors */
+      }
+      return { lg: false, hc: false };
+    }
+
+    function writeSavedPrefs(prefs) {
+      try {
+        window.localStorage.setItem(
+          A11Y_KEY,
+          JSON.stringify({ lg: Boolean(prefs.lg), hc: Boolean(prefs.hc) })
+        );
+      } catch (_err) {
+        /* ignore storage errors */
+      }
+    }
+
+    function applyDarkMode(enabled) {
+      disableLegacyContrastSheet();
+      document.documentElement.classList.toggle("a11y-hc", enabled);
+      if (document.body) {
+        document.body.classList.toggle("contrast", enabled);
+      }
+      var toggles = document.querySelectorAll("#accessibility-contrast, .toggle-contrast");
+      for (var i = 0; i < toggles.length; i += 1) {
+        toggles[i].classList.toggle("active", enabled);
+        toggles[i].setAttribute("aria-checked", enabled ? "true" : "false");
+        toggles[i].setAttribute("aria-pressed", enabled ? "true" : "false");
+      }
+    }
+
+    var initial = readSavedPrefs();
+    var startDark =
+      initial.hc ||
+      document.documentElement.classList.contains("a11y-hc") ||
+      (document.body && document.body.classList.contains("contrast"));
+    applyDarkMode(startDark);
+
+    document.addEventListener(
+      "click",
+      function (e) {
+        var trigger =
+          e.target && typeof e.target.closest === "function"
+            ? e.target.closest("#accessibility-contrast, .toggle-contrast")
+            : null;
+        if (!trigger) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") {
+          e.stopImmediatePropagation();
+        }
+        var nextDark = !document.documentElement.classList.contains("a11y-hc");
+        var prefs = readSavedPrefs();
+        prefs.hc = nextDark;
+        writeSavedPrefs(prefs);
+        applyDarkMode(nextDark);
+      },
+      true
+    );
+  }
+
   function boot() {
     enhanceAccessibilityControls();
+    initDarkModeSync();
     hideEmptyAuxiliaryHeadings();
     initStickyNavState();
     initWordPressNavSync();

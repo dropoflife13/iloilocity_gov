@@ -183,26 +183,34 @@ function renderDepartmentCards(items) {
     return (
       '<div class="card" style="grid-column:1 / -1">' +
       "<h3>No matching departments found</h3>" +
-      "<p>Try another keyword or clear the active category filter to view all 16 City Hall departments.</p>" +
-      `<button type="button" class="btn-p" data-dept-reset="true" style="margin-top:14px;border-color:var(--line-strong)"><span>Show all 16 departments</span><span class="btn-ico" aria-hidden="true">${ICONS.arrow}</span></button>` +
+      `<p>Try another keyword or clear the active category filter to view all ${esc(DEPARTMENTS.length)} City Hall departments and offices.</p>` +
+      `<button type="button" class="btn-p" data-dept-reset="true" style="margin-top:14px;border-color:var(--line-strong)"><span>Show all ${esc(DEPARTMENTS.length)} offices</span><span class="btn-ico" aria-hidden="true">${ICONS.arrow}</span></button>` +
       "</div>"
     );
   }
   return items
-    .map((d) => (
-      `<article class="card dp" data-dept-id="${esc(d.id)}" data-category="${esc(d.category)}">` +
-      `<span class="dp-cat">${esc(d.category)}</span>` +
-      `<h3>${esc(d.name)}</h3>` +
-      (d.head ? `<p><strong>${esc(d.head)}</strong>${d.role ? ` · ${esc(d.role)}` : ""}</p>` : "") +
-      `<p>${esc(d.description)}</p>` +
-      `<p><strong>Location:</strong> ${esc(d.location)}</p>` +
-      '<div class="ln">' +
-      `<a href="${esc(d.telHref)}">${esc(d.phone)}</a>` +
-      '<a href="#contact">Directory</a>' +
-      '<a href="#governance">Hierarchy</a>' +
-      "</div>" +
-      "</article>"
-    ))
+    .map((d) => {
+      const badgeSrc = assetUrl(d.badge || "assets/offices/city-of-iloilo.jpg");
+      return (
+        `<article class="card dp" data-dept-id="${esc(d.id)}" data-category="${esc(d.category)}">` +
+        '<div class="dp-hd">' +
+        `<span class="dp-badge"><img src="${esc(badgeSrc)}" alt="${esc(d.name)} official seal" width="52" height="52" loading="lazy" decoding="async"></span>` +
+        '<div class="dp-hd-meta">' +
+        `<span class="dp-cat">${esc(d.category)}</span>` +
+        `<h3>${esc(d.name)}</h3>` +
+        "</div>" +
+        "</div>" +
+        (d.head ? `<p><strong>${esc(d.head)}</strong>${d.role ? ` · ${esc(d.role)}` : ""}</p>` : "") +
+        `<p>${esc(d.description)}</p>` +
+        `<p><strong>Location:</strong> ${esc(d.location)}</p>` +
+        '<div class="ln">' +
+        `<a href="${esc(d.telHref)}">${esc(d.phone)}</a>` +
+        '<a href="#contact">Directory</a>' +
+        '<a href="#governance">Hierarchy</a>' +
+        "</div>" +
+        "</article>"
+      );
+    })
     .join("");
 }
 
@@ -221,7 +229,7 @@ function renderDepartmentsPage(routeParam) {
     renderPageHeader(
       [{ label: "Governance", href: "#governance" }, { label: "Departments & Offices" }],
       "Iloilo City Department Offices",
-      "All 16 executive departments, administrative divisions, and public service offices of Iloilo City Hall."
+      `All ${DEPARTMENTS.length} executive departments, administrative divisions, and public service offices of Iloilo City Hall.`
     ) +
     '<div class="pg wide">' +
     '<div class="tb">' +

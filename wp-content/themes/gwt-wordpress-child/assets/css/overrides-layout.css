@@ -499,26 +499,22 @@ body.contrast .wp-dict-sidebar .widget {
   border-color: #FFFFFF !important;
 }
 
-/* Smooth GPU-composited page transition */
+/* Smooth opacity-only subpage transition without layout jump */
 @keyframes wp-page-enter {
   from {
     opacity: 0;
-    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
-#main-content,
-#iloilo-proto-root .view:not([hidden]) {
-  animation: wp-page-enter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+#iloilo-proto-root #sub-view:not([hidden]) {
+  animation: wp-page-enter 0.16s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #main-content,
-  #iloilo-proto-root .view:not([hidden]) {
+  #iloilo-proto-root #sub-view:not([hidden]) {
     animation: none !important;
   }
 }
@@ -690,4 +686,45 @@ body.admin-bar .wp-dict-sidebar {
     width: 132px;
     height: 132px;
   }
+}
+
+/* Department & Office Official Seal Badges */
+#iloilo-proto-root .dp-hd {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+#iloilo-proto-root .dp-badge {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid rgba(14, 36, 71, 0.14);
+  box-shadow: 0 3px 10px rgba(14, 36, 71, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+#iloilo-proto-root .dp-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 50%;
+}
+
+#iloilo-proto-root .dp-hd-meta {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+#iloilo-proto-root .dp-hd-meta h3 {
+  margin: 4px 0 0;
 }

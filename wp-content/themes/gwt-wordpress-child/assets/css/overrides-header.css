@@ -28,7 +28,6 @@ body,
   background-color: #FFFFFF;
   border-bottom: 1px solid #E5E7EB;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-  transition: background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 #main-nav.is-scrolled {
@@ -779,12 +778,17 @@ body.admin-bar #main-nav {
   display: none !important;
 }
 
-body.home:not(.is-subpage) .container-masthead {
+html.is-subpage-boot body.home [data-v="home"] {
+  display: none !important;
+}
+
+html:not(.is-subpage-boot) body.home:not(.is-subpage) .container-masthead {
   display: none !important;
 }
 
 body:not(.home) .container-masthead,
-body.home.is-subpage .container-masthead {
+body.home.is-subpage .container-masthead,
+html.is-subpage-boot body.home .container-masthead {
   display: block !important;
   position: relative !important;
   top: 0 !important;

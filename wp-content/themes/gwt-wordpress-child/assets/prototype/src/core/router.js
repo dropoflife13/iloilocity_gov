@@ -123,6 +123,7 @@ export function initRouter({ onRouteChange } = {}) {
       return;
     }
 
+    document.documentElement.classList.remove("is-subpage-boot");
     if (document.body) {
       document.body.classList.remove("is-subpage");
     }
@@ -190,6 +191,7 @@ export function initRouter({ onRouteChange } = {}) {
       if (document.body) {
         document.body.classList.add("is-subpage");
       }
+      document.documentElement.classList.remove("is-subpage-boot");
       if (homeView) homeView.hidden = true;
       subView.innerHTML =
         `<div class="pg">` +
@@ -236,6 +238,7 @@ export function initRouter({ onRouteChange } = {}) {
     subView.innerHTML = wrapped;
     subView.hidden = false;
     subView.removeAttribute("hidden");
+    document.documentElement.classList.remove("is-subpage-boot");
     wasSubView = true;
 
     const pageTitle = page.title ? `${page.title} — Iloilo City Government` : HOME_TITLE;
