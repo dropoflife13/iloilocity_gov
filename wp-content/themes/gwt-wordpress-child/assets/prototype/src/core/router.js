@@ -5,7 +5,17 @@
 import { esc, safeUrl } from "./utils.js";
 
 const HOME_TITLE = "Iloilo City Government — Official Portal";
-const HOME_KEYS = new Set(["", "home", "officials", "news", "bantay", "services", "main"]);
+const HOME_KEYS = new Set([
+  "",
+  "home",
+  "services",
+  "officials",
+  "news",
+  "bantay",
+  "hero",
+  "bulletin",
+  "main"
+]);
 
 const ROUTE_LOADERS = {
   governance: () => import("../pages/governance.js").then((m) => m.GOVERNANCE_PAGES),
@@ -90,6 +100,9 @@ function focusSubpageHeading(subView) {
 export function initRouter({ onRouteChange } = {}) {
   const homeView = document.querySelector('[data-v="home"]');
   const subView = document.getElementById("sub-view");
+  const wpDefaultRoute = subView
+    ? String(subView.getAttribute("data-wp-route") || "").trim().toLowerCase()
+    : "";
   const bundlePromises = new Map();
 
   let routeToken = 0;
@@ -105,9 +118,18 @@ export function initRouter({ onRouteChange } = {}) {
   };
 
   const showHome = (anchorKey) => {
-    if (homeView) homeView.hidden = false;
+    if (!homeView && wpDefaultRoute && ROUTE_LOADERS[wpDefaultRoute]) {
+      renderSubRoute(wpDefaultRoute, "", ++routeToken);
+      return;
+    }
+
+    if (homeView) {
+      homeView.hidden = false;
+      homeView.removeAttribute("hidden");
+    }
     if (subView) {
       subView.hidden = true;
+      subView.setAttribute("hidden", "");
       subView.innerHTML = "";
     }
     document.title = HOME_TITLE;
@@ -146,18 +168,14 @@ export function initRouter({ onRouteChange } = {}) {
     return bundlePromises.get(loader);
   };
 
-  const route = async () => {
-    const token = ++routeToken;
-    const { key, rawQuery } = parseHash();
-
-    if (HOME_KEYS.has(key)) {
-      showHome(key);
-      return;
-    }
-
+  const renderSubRoute = async (key, rawQuery, token) => {
     const bundlePromise = loadBundleForKey(key);
     if (!bundlePromise || !subView) {
-      showHome("home");
+      if (!homeView && wpDefaultRoute && key !== wpDefaultRoute && ROUTE_LOADERS[wpDefaultRoute]) {
+        await renderSubRoute(wpDefaultRoute, "", token);
+        return;
+      }
+      if (homeView) showHome("home");
       return;
     }
 
@@ -178,6 +196,7 @@ export function initRouter({ onRouteChange } = {}) {
         `</div>` +
         `</div>`;
       subView.hidden = false;
+      subView.removeAttribute("hidden");
       wasSubView = true;
       notifyRoute(key);
       scrollTopInstant();
@@ -188,7 +207,7 @@ export function initRouter({ onRouteChange } = {}) {
 
     const page = pages && pages[key];
     if (!page || typeof page.render !== "function") {
-      showHome("home");
+      if (homeView) showHome("home");
       return;
     }
 
@@ -207,6 +226,7 @@ export function initRouter({ onRouteChange } = {}) {
     if (homeView) homeView.hidden = true;
     subView.innerHTML = wrapped;
     subView.hidden = false;
+    subView.removeAttribute("hidden");
     wasSubView = true;
 
     const pageTitle = page.title ? `${page.title} — Iloilo City Government` : HOME_TITLE;
@@ -221,6 +241,22 @@ export function initRouter({ onRouteChange } = {}) {
     hasNavigated = true;
     notifyRoute(key);
     scrollTopInstant();
+  };
+
+  const route = async () => {
+    const token = ++routeToken;
+    const { key, rawQuery } = parseHash();
+
+    if (HOME_KEYS.has(key)) {
+      if (!homeView && wpDefaultRoute && ROUTE_LOADERS[wpDefaultRoute]) {
+        await renderSubRoute(wpDefaultRoute, "", token);
+      } else {
+        showHome(key);
+      }
+      return;
+    }
+
+    await renderSubRoute(key, rawQuery, token);
   };
 
   const navigate = (hash) => {

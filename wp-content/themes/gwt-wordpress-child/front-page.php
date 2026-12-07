@@ -3,8 +3,9 @@
  * Front Page Template — Iloilo City Government (GWT Child Theme)
  *
  * Renders the modernized Iloilo City civic sections inside #iloilo-proto-root
- * between GWT 27.0.0's mandatory corporate header (GOVPH bar, agency masthead,
- * PST clock, accessibility tools) and monochrome GOVPH footer.
+ * between GWT 27.0.0's mandatory corporate header (GOVPH bar, accessibility tools)
+ * and monochrome GOVPH footer, housing the City Seal lockup and live PST clock
+ * cleanly inside the Hero masthead bar on the front page.
  *
  * @package gwt-wordpress-child
  */
@@ -18,6 +19,7 @@ $proto_assets = get_stylesheet_directory_uri() . '/assets/prototype/assets';
 get_header();
 ?>
 
+<div id="main-content">
 <div id="iloilo-proto-root">
 	<main id="app" tabindex="-1">
 		<div class="view" data-v="home">
@@ -26,9 +28,28 @@ get_header();
 				<div class="hero-bg">
 					<img src="<?php echo esc_url( $proto_assets . '/hero-city-hall.jpg' ); ?>" alt="Iloilo City Hall civic facade at Plaza Libertad, Iloilo City" decoding="async" fetchpriority="high">
 				</div>
+
+				<div class="w hero-masthead-bar">
+					<a class="hero-agency-lockup" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+						<span class="hero-agency-seal">
+							<img src="<?php echo esc_url( $proto_assets . '/iloilo-city-seal.png' ); ?>" alt="Official Seal of the City of Iloilo" width="60" height="60" decoding="async">
+						</span>
+						<span class="hero-agency-text">
+							<span class="hero-agency-republic">Republic of the Philippines</span>
+							<span class="hero-agency-name">City Government of Iloilo</span>
+							<span class="hero-agency-tagline">Pamilyang Ilonggo, ang una kag sentro sa aton nga serbisyo</span>
+						</span>
+					</a>
+
+					<div class="hero-pst-box" role="region" aria-label="Philippine Standard Time">
+						<span class="hero-pst-label">Philippine Standard Time</span>
+						<span id="clock" class="clock" aria-live="off">Philippine Standard Time</span>
+					</div>
+				</div>
+
 				<div class="w hero-grid">
 					<div class="hero-copy">
-						<p class="hero-eyebrow">Republic of the Philippines · City Government of Iloilo</p>
+						<p class="hero-eyebrow">Official Civic Portal · Plaza Libertad, Iloilo City</p>
 						<h1 id="hero-title">Serving the people of Iloilo City</h1>
 						<p class="hero-lead">Access online citizen services, business permits, procurement records, and official advisories in one place. Pamilyang Ilonggo, ang una kag sentro sa aton nga serbisyo.</p>
 						<div class="hero-cta">
@@ -355,6 +376,7 @@ get_header();
 		</div>
 		<div class="view" data-v="sub" id="sub-view" hidden></div>
 	</main>
+</div>
 </div>
 
 <?php

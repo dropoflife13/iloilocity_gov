@@ -91,10 +91,19 @@ function iloilocity_enqueue_child_assets() {
 add_action( 'wp_enqueue_scripts', 'iloilocity_enqueue_child_assets', 20 );
 
 /**
- * Enqueue the scoped Iloilo City prototype styles and ES6 module script on the front page only.
+ * Enqueue the scoped Iloilo City prototype styles and ES6 module script
+ * on the front page and mapped interactive portal inner pages.
  */
 function iloilocity_enqueue_front_page_prototype() {
-	if ( ! is_front_page() ) {
+	$mapped_pages = array(
+		'transparency-seal',
+		'contact-us',
+		'citizens-charter',
+		'business-permit',
+		'bids-and-awards-committee',
+	);
+
+	if ( ! is_front_page() && ! is_page( $mapped_pages ) ) {
 		return;
 	}
 

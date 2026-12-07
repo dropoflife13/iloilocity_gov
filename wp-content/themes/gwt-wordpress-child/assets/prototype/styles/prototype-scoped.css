@@ -153,20 +153,7 @@ html.a11y-hc #iloilo-proto-root, body.contrast #iloilo-proto-root {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle SVG Paper Grain (disabled in High Contrast) */
-#iloilo-proto-root ::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 999;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-html.a11y-hc #iloilo-proto-root ::before, body.contrast #iloilo-proto-root ::before {
-  display: none;
-}
+/* Paper grain overlay disabled in WordPress child theme */
 
 #iloilo-proto-root img {
   max-width: 100%;
@@ -4328,5 +4315,78 @@ html.a11y-hc #iloilo-proto-root .fb-contact-card > svg, body.contrast #iloilo-pr
 
   #iloilo-proto-root .hero-agency-tagline {
     font-size: 0.78rem;
+  }
+}
+
+/* Guarantee Immediate Visibility for Reveal Sections & Clean Bulletin Padding */
+#iloilo-proto-root [data-reveal],
+#iloilo-proto-root .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+#iloilo-proto-root .bulletin,
+#iloilo-proto-root .bulletin-in {
+  padding-inline: 20px;
+}
+
+/* Hero In-Banner Masthead Bar (Seal + Agency Title + Live PST Clock on body.home) */
+#iloilo-proto-root .hero-masthead-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+#iloilo-proto-root .hero-masthead-bar .hero-agency-lockup {
+  margin-bottom: 0;
+}
+
+#iloilo-proto-root .hero-masthead-bar .hero-agency-seal {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 60px;
+}
+
+#iloilo-proto-root .hero-pst-box {
+  text-align: right;
+  color: #E7EEF8;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  flex: 0 0 auto;
+}
+
+#iloilo-proto-root .hero-pst-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #E7C885;
+  font-weight: 700;
+}
+
+#iloilo-proto-root .hero-pst-box #clock {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+@media screen and (max-width: 768px) {
+  #iloilo-proto-root .hero-masthead-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 0 14px;
+  }
+
+  #iloilo-proto-root .hero-pst-box {
+    text-align: left;
   }
 }

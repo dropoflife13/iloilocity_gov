@@ -6,23 +6,33 @@
    .container-masthead, h1.logo, #textlogo-wrapper, #pst-container, #pst-time
    ========================================================================== */
 
-/* 1. Sticky Frosted-Glass Main Navigation Bar
+/* 0. Smooth Vertical Scrolling (Prevents ZURB Foundation off-canvas height/scroll lock) */
+html,
+body,
+.off-canvas-wrapper,
+.off-canvas-wrapper-inner,
+.off-canvas-content,
+#iloilo-proto-root {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow-y: visible !important;
+}
+
+/* 1. Sticky Main Navigation Bar (Solid #FFFFFF to eliminate Chromium blur scroll stutter)
    Overrides theme.css #main-nav { position: fixed; z-index: 4; } */
 #main-nav {
   position: sticky;
   top: 0;
   z-index: 999;
   width: 100%;
-  background-color: rgba(250, 250, 250, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: #FFFFFF;
   border-bottom: 1px solid #E5E7EB;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
   transition: background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 #main-nav.is-scrolled {
-  background-color: rgba(255, 255, 255, 0.97);
+  background-color: #FFFFFF;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.09);
 }
 
@@ -36,15 +46,6 @@ body.admin-bar #off-canvas-container {
   body.admin-bar #main-nav,
   body.admin-bar #off-canvas-container {
     top: 46px;
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  #main-nav,
-  #main-nav.is-scrolled {
-    background-color: #FAFAFA;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
 }
 
@@ -138,6 +139,19 @@ body.admin-bar #off-canvas-container {
 #aux-main li.current-menu-item:not(.has-form) > a:not(.button) {
   background-color: #0E2447;
   color: #FFFFFF;
+}
+
+/* Prevent hash-anchor nav items (e.g. /#services) from duplicating Home active highlight */
+#main-nav li.current-menu-item:not(.has-form) > a[href*="#"],
+#main-nav li.current-menu-item:not(.has-form) > a[href*="#"]:visited {
+  background-color: transparent;
+  color: #111827;
+}
+
+#main-nav li.current-menu-item:not(.has-form) > a[href*="#"]:hover,
+#main-nav li.current-menu-item:not(.has-form) > a[href*="#"]:focus-visible {
+  background-color: #EFF4FB;
+  color: #0E2447;
 }
 
 #main-nav li:not(.has-form) a:focus-visible,
@@ -499,6 +513,9 @@ body.admin-bar #accessibility-shortcuts a:focus {
 }
 
 .container-masthead {
+  position: relative;
+  z-index: 10;
+  margin-top: 0 !important;
   background-color: #FFFFFF;
   border-bottom: 1px solid rgba(14, 36, 71, 0.1);
   padding: 14px 20px;
@@ -658,4 +675,60 @@ body.admin-bar #accessibility-shortcuts a:focus {
     text-align: left;
     white-space: normal;
   }
+}
+
+/* High-contrast dropdown menus & unclipped masthead top clearance */
+#main-nav .is-dropdown-submenu,
+#main-nav ul.submenu {
+  background-color: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  box-shadow: 0 12px 28px rgba(14, 36, 71, 0.14) !important;
+}
+
+#main-nav .is-dropdown-submenu li,
+#main-nav ul.submenu li {
+  background-color: transparent !important;
+}
+
+#main-nav .is-dropdown-submenu a,
+#main-nav ul.submenu a {
+  background-color: transparent !important;
+  color: #0E2447 !important;
+  font-weight: 500 !important;
+}
+
+#main-nav .is-dropdown-submenu a:hover,
+#main-nav .is-dropdown-submenu a:focus,
+#main-nav ul.submenu a:hover,
+#main-nav ul.submenu a:focus {
+  background-color: #DDE6F2 !important;
+  color: #0B1C34 !important;
+  font-weight: 600 !important;
+}
+
+.container-masthead {
+  padding: 20px 20px !important;
+  margin-top: 0 !important;
+}
+
+.container-masthead h1.logo,
+#textlogo-wrapper,
+#textlogo-inner-wrapper {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+#agency-heading {
+  display: block !important;
+  visibility: visible !important;
+  color: #8C631E !important;
+  line-height: 1.35 !important;
+  margin: 0 0 4px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* Front Page: Seal, Agency Title & PST Clock move cleanly inside the Hero section */
+body.home .container-masthead {
+  display: none !important;
 }

@@ -406,6 +406,83 @@
   }
 }
 
+/* 7. WordPress Transparency Seal + Official DICT Sidebar Layout (/transparency-seal/) */
+.wp-transparency-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding: clamp(16px, 2.5vw, 28px) clamp(12px, 2.5vw, 24px);
+  box-sizing: border-box;
+}
+
+.wp-dict-sidebar {
+  flex: 0 0 240px;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wp-dict-seal-card,
+.wp-dict-sidebar-card,
+.wp-dict-sidebar .widget {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 18px 16px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.wp-dict-sidebar img {
+  max-width: 150px;
+  height: auto;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.wp-dict-sidebar-caption,
+.wp-dict-sidebar p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #374151;
+}
+
+.wp-dict-sidebar a {
+  color: #0E2447;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wp-dict-sidebar a:hover,
+.wp-dict-sidebar a:focus-visible {
+  text-decoration: underline;
+}
+
+.wp-transparency-layout > #iloilo-proto-root,
+.wp-transparency-layout > main,
+.wp-transparency-layout > .wp-transparency-main {
+  flex: 1 1 0%;
+  min-width: 0;
+  width: 100%;
+}
+
+@media screen and (max-width: 900px) {
+  .wp-transparency-layout {
+    flex-direction: column;
+  }
+
+  .wp-dict-sidebar {
+    width: 100%;
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+}
+
 /* Preserve GWT a11y-contrast.css overrides when body.contrast is active */
 body.contrast .container-banner,
 body.contrast .breadcrumbs,
@@ -414,7 +491,10 @@ body.contrast .search-results .callout.secondary,
 body.contrast #sidebar-left .widget,
 body.contrast #sidebar-right .widget,
 body.contrast #panel-top .widget,
-body.contrast #panel-bottom .widget {
+body.contrast #panel-bottom .widget,
+body.contrast .wp-dict-seal-card,
+body.contrast .wp-dict-sidebar-card,
+body.contrast .wp-dict-sidebar .widget {
   background-color: #000000 !important;
   border-color: #FFFFFF !important;
 }

@@ -66,31 +66,36 @@
   list-style: none;
 }
 
-/* Collapse accessibility tray by default; open only when explicitly toggled */
+/* Collapse accessibility tray strictly by default; open only when explicitly toggled */
 #main-nav #accessibility-button + ul.menu,
-#main-nav #accessibility-button + ul.is-dropdown-submenu,
+#main-nav #accessibility-button + ul.is-dropdown-submenu {
+  display: none !important;
+}
+
 #accessibility-widget,
 #a11y-toolbar,
-.accessibility-menu {
+.accessibility-menu,
+.accessibility-panel {
   display: none;
 }
 
 #main-nav li:has(#accessibility-button).open > ul.menu,
 #main-nav li:has(#accessibility-button).is-active > ul.menu,
-#main-nav li:has(#accessibility-button).is-open > ul.menu,
-#main-nav li:has(#accessibility-button).opens-left > ul.menu,
-#main-nav li:has(#accessibility-button).opens-right > ul.menu,
-#main-nav li:has(#accessibility-button):focus-within > ul.menu,
 #main-nav #accessibility-button + ul.menu.js-dropdown-active,
 #main-nav #accessibility-button + ul.is-dropdown-submenu.js-dropdown-active,
 #main-nav #accessibility-button[aria-expanded="true"] + ul.menu,
-#main-nav #accessibility-button[aria-expanded="true"] + ul.is-dropdown-submenu,
+#main-nav #accessibility-button[aria-expanded="true"] + ul.is-dropdown-submenu {
+  display: block !important;
+}
+
 #accessibility-widget.open,
 #accessibility-widget.is-active,
 #a11y-toolbar.open,
 #a11y-toolbar.is-active,
 .accessibility-menu.open,
-.accessibility-menu.is-active {
+.accessibility-menu.is-active,
+.accessibility-panel.open,
+.accessibility-panel.is-active {
   display: block;
 }
 
