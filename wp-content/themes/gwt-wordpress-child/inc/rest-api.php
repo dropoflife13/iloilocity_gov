@@ -6,10 +6,11 @@
  * ready for future Bantay Iloilo City / CMS integration without modifying
  * WordPress core or weakening user-enumeration protections.
  *
- * Note: Parent theme gwt-wordpress-27.0.0/inc/function-disable_api.php
- * restricts REST API access to logged-in users via `rest_authentication_errors`.
- * Keep that security filter active unless explicitly allowing `iloilocity/v1`
- * public read-only routes in a site-specific mu-plugin or staging environment.
+ * Parent theme gwt-wordpress-27.0.0/inc/function-disable_api.php adds a
+ * `rest_authentication_errors` filter at priority 10 blocking unauthenticated
+ * REST requests (`restx_logged_out`). We allowlist ONLY public GET requests
+ * to `/iloilocity/v1/advisory` at priority 20 while keeping all core WP
+ * endpoints (such as `/wp/v2/users`) protected.
  *
  * @package gwt-wordpress-child
  */
@@ -17,6 +18,46 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+/**
+ * Allow public read-only GET requests specifically to `/iloilocity/v1/advisory`
+ * without weakening GWT's `restx_logged_out` guard on core endpoints.
+ *
+ * @param WP_Error|null|bool $result Current REST authentication result.
+ * @return WP_Error|null|bool
+ */
+function iloilocity_allow_public_advisory_rest( $result ) {
+	if ( ! ( $result instanceof WP_Error ) || 'restx_logged_out' !== $result->get_error_code() ) {
+		return $result;
+	}
+
+	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( (string) $_SERVER['REQUEST_METHOD'] ) : '';
+	if ( 'GET' !== $method ) {
+		return $result;
+	}
+
+	$route = '';
+	if ( isset( $GLOBALS['wp'] ) && isset( $GLOBALS['wp']->query_vars['rest_route'] ) ) {
+		$route = (string) $GLOBALS['wp']->query_vars['rest_route'];
+	} elseif ( isset( $_GET['rest_route'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$route = (string) wp_unslash( $_GET['rest_route'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	} elseif ( isset( $_SERVER['REQUEST_URI'] ) ) {
+		$req_path = (string) wp_parse_url( (string) $_SERVER['REQUEST_URI'], PHP_URL_PATH );
+		$prefix   = '/' . trim( (string) rest_get_url_prefix(), '/' );
+		$pos      = '' !== $req_path ? strpos( $req_path, $prefix . '/' ) : false;
+		if ( false !== $pos ) {
+			$route = substr( $req_path, $pos + strlen( $prefix ) );
+		}
+	}
+
+	$normalized_route = '/' . trim( $route, '/' );
+	if ( '/iloilocity/v1/advisory' === $normalized_route ) {
+		return null;
+	}
+
+	return $result;
+}
+add_filter( 'rest_authentication_errors', 'iloilocity_allow_public_advisory_rest', 20 );
 
 /**
  * Register custom Iloilo City REST API routes.

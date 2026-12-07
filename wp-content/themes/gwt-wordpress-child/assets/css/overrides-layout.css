@@ -269,12 +269,38 @@
 
 .search-results .entry-summary,
 .search-results .entry-summary p,
+.search-results .entry-summary *,
 .search-results .entry-content,
-.search-results .entry-content p {
+.search-results .entry-content p,
+.search-results .entry-content * {
   color: #1F2937 !important;
   font-size: 0.96rem;
   line-height: 1.6;
   margin-bottom: 0;
+}
+
+/* Transparency Seal & FOI Sidebar Widgets + Hide Blank Map Popup Image Placeholders */
+.transparency_widget,
+.foi_widget {
+  text-align: center;
+}
+
+.transparency_widget img,
+.foi_widget img {
+  border: 0;
+  box-shadow: none;
+}
+
+.breadcrumbs:empty,
+.entry-header:empty,
+.leaflet-popup-content img[src=""],
+.leaflet-popup-content img:not([src]),
+.gm-style-iw img[src=""],
+.gm-style-iw img:not([src]),
+.wpgmza_infowindow_image:empty,
+.wpgmza_infowindow_image img[src=""],
+.map-popup-img:empty {
+  display: none !important;
 }
 
 /* 5. Balanced 3-Column Card Grids (Government Services / Contact Us / Panels) */
@@ -287,6 +313,7 @@
 
 #panel-top > .row:has(> .large-4),
 #panel-bottom > .row:has(> .large-4),
+.wp-block-columns:has(> .wp-block-column:nth-child(3):last-child),
 .services-grid,
 .contact-grid {
   display: grid;
@@ -336,6 +363,7 @@
 @media screen and (max-width: 980px) {
   #panel-top > .row:has(> .large-4),
   #panel-bottom > .row:has(> .large-4),
+  .wp-block-columns:has(> .wp-block-column:nth-child(3):last-child),
   .services-grid,
   .contact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -359,6 +387,7 @@
 
   #panel-top > .row:has(> .large-4),
   #panel-bottom > .row:has(> .large-4),
+  .wp-block-columns:has(> .wp-block-column:nth-child(3):last-child),
   .services-grid,
   .contact-grid {
     grid-template-columns: 1fr;

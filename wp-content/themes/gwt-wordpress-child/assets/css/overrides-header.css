@@ -502,6 +502,10 @@ body.admin-bar #accessibility-shortcuts a:focus {
   background-color: #FFFFFF;
   border-bottom: 1px solid rgba(14, 36, 71, 0.1);
   padding: 14px 20px;
+  overflow-x: clip;
+  overflow-y: visible;
+  height: auto;
+  min-height: 0;
 }
 
 .container-masthead > .row {
@@ -560,9 +564,9 @@ body.admin-bar #accessibility-shortcuts a:focus {
 }
 
 #textlogo-image {
-  width: 68px;
-  height: 68px;
-  flex: 0 0 68px;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -570,9 +574,9 @@ body.admin-bar #accessibility-shortcuts a:focus {
 
 #textlogo-image img,
 .container-masthead h1.logo img {
-  width: 68px;
-  height: 68px;
-  max-height: 68px;
+  width: 64px;
+  height: 64px;
+  max-height: 64px;
   object-fit: contain;
   display: block;
 }
@@ -608,11 +612,13 @@ body.admin-bar #accessibility-shortcuts a:focus {
 }
 
 #pst-container {
+  max-width: 100%;
   text-align: right;
   color: #0E2447;
   font-size: 0.82rem;
   line-height: 1.35;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 #pst-container #pst-time {

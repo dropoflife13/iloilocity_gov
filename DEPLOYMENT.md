@@ -4,7 +4,7 @@ This repository contains the DICT-compliant child theme `wp-content/themes/gwt-w
 
 ## 1. Local Testing with LocalWP
 
-1. Install and open **LocalWP**, then create a new WordPress site running **PHP 8.2** and Apache or Nginx.
+1. Install and open **LocalWP**, then create a new WordPress site running **PHP 8.1+** and Apache or Nginx.
 2. Open the site's file directory (`app/public/wp-content/themes/`).
 3. Copy or extract the official parent theme folder `gwt-wordpress-27.0.0/` into `wp-content/themes/`.
 4. Copy `wp-content/themes/gwt-wordpress-child/` from this repository into `wp-content/themes/` (or install `gwt-wordpress-child.zip` through WP Admin).
@@ -52,3 +52,21 @@ The workflow `.github/workflows/wp-child-theme-ci.yml` runs on pushes and pull r
   - `WP_SFTP_USER`
   - `WP_SFTP_KEY`
   - `WP_THEME_PATH`
+
+## 5. DICT-GWHS v3.1 Approved Plugins Policy
+
+**Strict Allowlist Rule:** **ONLY** plugins listed on the **DICT Government Web Hosting Service (GWHS) v3.1** approved plugin allowlist may be installed on staging or production WordPress environments.
+
+### Recommended Approved Plugins (GWHS v3.1 Allowlist)
+- **News Tickers & Content:** Ditty
+- **Structured Fields & Tables:** ACF (Advanced Custom Fields), TablePress
+- **Documents & Downloads:** Embed PDF Viewer, Simple Download Monitor
+- **Maps & Location:** WP Go Maps
+- **Performance & SEO:** WP Super Cache, Yoast SEO
+- **Security & Authentication:** Wordfence, Two Factor Authentication
+- **Backups:** UpdraftPlus
+
+### Flagged Plugins to Avoid (Do Not Install)
+- Bulletproof Security
+- Page Builder by SiteOrigin
+- Tabs Responsive

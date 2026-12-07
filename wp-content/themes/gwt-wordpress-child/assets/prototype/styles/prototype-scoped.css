@@ -4247,3 +4247,86 @@ html.a11y-hc #iloilo-proto-root .fb-contact-card > svg, body.contrast #iloilo-pr
   width: min(1240px, calc(100% - 40px));
   margin-inline: auto;
 }
+
+/* Integrated Agency Seal & Title Lockup inside Hero */
+#iloilo-proto-root .hero-agency-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  color: #FFFFFF;
+  text-decoration: none;
+  max-width: 100%;
+}
+
+#iloilo-proto-root .hero-agency-seal {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+#iloilo-proto-root .hero-agency-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+#iloilo-proto-root .hero-agency-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+#iloilo-proto-root .hero-agency-republic {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #E7C885;
+  line-height: 1.25;
+}
+
+#iloilo-proto-root .hero-agency-name {
+  font-family: var(--font-serif, "Fraunces", Georgia, serif);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.18;
+}
+
+#iloilo-proto-root .hero-agency-tagline {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: rgba(244, 247, 252, 0.84);
+  line-height: 1.35;
+}
+
+@media screen and (max-width: 768px) {
+  #iloilo-proto-root .hero-agency-lockup {
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  #iloilo-proto-root .hero-agency-seal {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+  }
+
+  #iloilo-proto-root .hero-agency-name {
+    font-size: 1.08rem;
+  }
+
+  #iloilo-proto-root .hero-agency-tagline {
+    font-size: 0.78rem;
+  }
+}

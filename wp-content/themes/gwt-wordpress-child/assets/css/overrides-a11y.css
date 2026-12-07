@@ -66,16 +66,31 @@
   list-style: none;
 }
 
-/* Allow js-dropdown-active / is-active / open / is-open / focus-within to display cleanly without sticking over PST */
-#main-nav li:has(#accessibility-button):not(.open):not(.is-active):not(.is-open):not(.opens-left):not(.opens-right):not(:focus-within) > ul.menu:not(.js-dropdown-active) {
+/* Collapse accessibility tray by default; open only when explicitly toggled */
+#main-nav #accessibility-button + ul.menu,
+#main-nav #accessibility-button + ul.is-dropdown-submenu,
+#accessibility-widget,
+#a11y-toolbar,
+.accessibility-menu {
   display: none;
 }
 
 #main-nav li:has(#accessibility-button).open > ul.menu,
 #main-nav li:has(#accessibility-button).is-active > ul.menu,
 #main-nav li:has(#accessibility-button).is-open > ul.menu,
+#main-nav li:has(#accessibility-button).opens-left > ul.menu,
+#main-nav li:has(#accessibility-button).opens-right > ul.menu,
 #main-nav li:has(#accessibility-button):focus-within > ul.menu,
-#main-nav #accessibility-button[aria-expanded="true"] + ul.menu {
+#main-nav #accessibility-button + ul.menu.js-dropdown-active,
+#main-nav #accessibility-button + ul.is-dropdown-submenu.js-dropdown-active,
+#main-nav #accessibility-button[aria-expanded="true"] + ul.menu,
+#main-nav #accessibility-button[aria-expanded="true"] + ul.is-dropdown-submenu,
+#accessibility-widget.open,
+#accessibility-widget.is-active,
+#a11y-toolbar.open,
+#a11y-toolbar.is-active,
+.accessibility-menu.open,
+.accessibility-menu.is-active {
   display: block;
 }
 

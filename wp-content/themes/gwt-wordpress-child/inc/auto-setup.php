@@ -1,10 +1,13 @@
 <?php
 /**
- * Idempotent GWT Masthead & Primary Menu Auto-Setup for Iloilo City Government.
+ * Idempotent GWT Masthead, Starter Pages & Primary Menu Auto-Setup
+ * for Iloilo City Government.
  *
- * Automatically populates DICT GWT parent options (`govph_options`) and creates/assigns
- * `Iloilo City Main Menu` to `topbar_left` on theme activation or first boot without
- * overwriting any settings an administrator has already customized.
+ * Automatically populates DICT GWT parent options (`govph_options`),
+ * seeds starter WordPress pages (`transparency-seal`, `contact-us`,
+ * `citizens-charter`, `business-permit`, `bids-and-awards-committee`)
+ * only if missing, and creates/assigns `Iloilo City Main Menu` to
+ * `topbar_left` without overwriting administrator customizations.
  *
  * @package gwt-wordpress-child
  */
@@ -35,9 +38,21 @@ function iloilocity_seed_govph_options() {
 		'govph_disable_search'    => 'true',
 	);
 
+	$current_logo        = isset( $existing['govph_logo'] ) ? (string) $existing['govph_logo'] : '';
+	$is_default_gwt_logo = ( '' === trim( $current_logo ) )
+		|| ( false !== strpos( $current_logo, 'logo-masthead-large' ) )
+		|| ( false !== strpos( $current_logo, 'seal-govph' ) )
+		|| ( false !== strpos( $current_logo, 'gwt-wordpress-27.0.0/images/' ) );
+
 	$updated = false;
+	if ( $is_default_gwt_logo ) {
+		$existing['govph_logo']        = $seal_url;
+		$existing['govph_logo_enable'] = '0';
+		$updated                       = true;
+	}
+
 	foreach ( $defaults as $key => $value ) {
-		if ( 'govph_logo_enable' === $key ) {
+		if ( 'govph_logo' === $key || 'govph_logo_enable' === $key ) {
 			if ( ! array_key_exists( $key, $existing ) || '' === $existing[ $key ] ) {
 				$existing[ $key ] = $value;
 				$updated          = true;
@@ -53,6 +68,64 @@ function iloilocity_seed_govph_options() {
 
 	if ( $updated ) {
 		update_option( 'govph_options', $existing );
+	}
+}
+
+/**
+ * Seed starter WordPress pages only if `get_page_by_path()` returns null,
+ * ensuring primary menu links resolve without 404 errors.
+ */
+function iloilocity_seed_starter_pages() {
+	$home_base = esc_url( home_url( '/' ) );
+
+	$pages = array(
+		array(
+			'slug'    => 'transparency-seal',
+			'title'   => 'Transparency Seal',
+			'content' => '<p>The Philippine Transparency Seal affirms the City Government of Iloilo’s commitment to openness, Full Disclosure Policy compliance, and Section 93 of Republic Act No. 10155 (National Budget Circular No. 542).</p>'
+				. '<p><a href="' . $home_base . '#seal">View Interactive Transparency Seal &amp; Disclosures &rarr;</a></p>',
+		),
+		array(
+			'slug'    => 'contact-us',
+			'title'   => 'Contact Us',
+			'content' => '<p><strong>Iloilo City Hall</strong><br>Plaza Libertad, Iloilo City, Philippines 5000</p>'
+				. '<p>Trunkline: <a href="tel:+63333331111">(033) 333-1111</a><br>Office Hours: Monday to Friday, 8:00 AM – 5:00 PM</p>'
+				. '<p><a href="' . $home_base . '#contact">View Emergency Hotlines &amp; City Hall Map &rarr;</a></p>',
+		),
+		array(
+			'slug'    => 'citizens-charter',
+			'title'   => 'Citizen\'s Charter',
+			'content' => '<p>Review Iloilo City Government’s Citizen’s Charter covering Economic Services, General Administrative Services, and Social Services, including documentary requirements, fees, and turnaround commitments.</p>'
+				. '<p><a href="' . $home_base . '#charter">Open Citizen’s Charter Divisions &rarr;</a></p>',
+		),
+		array(
+			'slug'    => 'business-permit',
+			'title'   => 'Business Permit',
+			'content' => '<p>Access eLGU-BPLS business permit requirements, renewal steps, and offsite payment centers through the Business Permits and Licensing Division at Iloilo City Hall, Plaza Libertad.</p>'
+				. '<p>Trunkline: <a href="tel:+63333331111">(033) 333-1111</a> · <a href="' . $home_base . '#permits">Open Business Permits Portal &rarr;</a></p>',
+		),
+		array(
+			'slug'    => 'bids-and-awards-committee',
+			'title'   => 'Bids and Awards Committee',
+			'content' => '<p>Browse public procurement postings, requests for quotation, infrastructure biddings, and goods requisitions from the Iloilo City Bids and Awards Committee.</p>'
+				. '<p><a href="' . $home_base . '#bac">Search Active BAC Notices &rarr;</a></p>',
+		),
+	);
+
+	foreach ( $pages as $page ) {
+		if ( null !== get_page_by_path( $page['slug'] ) ) {
+			continue;
+		}
+
+		wp_insert_post(
+			array(
+				'post_title'   => $page['title'],
+				'post_name'    => $page['slug'],
+				'post_content' => $page['content'],
+				'post_status'  => 'publish',
+				'post_type'    => 'page',
+			)
+		);
 	}
 }
 
@@ -102,7 +175,6 @@ function iloilocity_seed_primary_menu() {
 		}
 
 		iloilocity_add_menu_item( $menu_id, 'Home', home_url( '/' ) );
-		iloilocity_add_menu_item( $menu_id, 'Transparency', home_url( '/transparency-seal/' ) );
 
 		$gov_id = iloilocity_add_menu_item( $menu_id, 'Governance', '#' );
 		if ( ! is_wp_error( $gov_id ) ) {
@@ -111,9 +183,11 @@ function iloilocity_seed_primary_menu() {
 			iloilocity_add_menu_item( $menu_id, 'Departments & Offices', home_url( '/#departments' ), $gov_id );
 		}
 
+		iloilocity_add_menu_item( $menu_id, 'Transparency', home_url( '/transparency-seal/' ) );
+
 		$proc_id = iloilocity_add_menu_item( $menu_id, 'Procurement Projects', '#' );
 		if ( ! is_wp_error( $proc_id ) ) {
-			iloilocity_add_menu_item( $menu_id, 'Bids and Awards Committee', home_url( '/#bac' ), $proc_id );
+			iloilocity_add_menu_item( $menu_id, 'Bids and Awards Committee', home_url( '/bids-and-awards-committee/' ), $proc_id );
 			iloilocity_add_menu_item( $menu_id, 'Public-Private Partnership Projects', home_url( '/#ppp' ), $proc_id );
 			iloilocity_add_menu_item( $menu_id, 'Local Government Support Funds', home_url( '/#lgsf' ), $proc_id );
 		}
@@ -133,8 +207,9 @@ function iloilocity_seed_primary_menu() {
  */
 function iloilocity_run_auto_setup() {
 	iloilocity_seed_govph_options();
+	iloilocity_seed_starter_pages();
 	iloilocity_seed_primary_menu();
-	update_option( 'iloilocity_gwt_seeded_v1', '1', false );
+	update_option( 'iloilocity_gwt_seeded_v3', '1', false );
 }
 add_action( 'after_switch_theme', 'iloilocity_run_auto_setup' );
 
@@ -142,7 +217,7 @@ add_action( 'after_switch_theme', 'iloilocity_run_auto_setup' );
  * Trigger once on init for already-active LocalWP or staging installs.
  */
 function iloilocity_maybe_run_auto_setup() {
-	if ( '1' === get_option( 'iloilocity_gwt_seeded_v1' ) ) {
+	if ( '1' === get_option( 'iloilocity_gwt_seeded_v3' ) ) {
 		return;
 	}
 	iloilocity_run_auto_setup();
