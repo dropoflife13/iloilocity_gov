@@ -733,3 +733,25 @@ body.admin-bar .wp-dict-sidebar {
 #iloilo-proto-root .dp-hd-meta h3 {
   margin: 4px 0 0;
 }
+
+/* Legislative Building Section Divider inside Departments Directory */
+#iloilo-proto-root .dept-building-section {
+  margin-top: 44px;
+}
+
+#iloilo-proto-root .dept-building-hd {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+#iloilo-proto-root .dept-building-hd h2 {
+  display: inline-block;
+  margin: 0;
+  padding: 0 18px 10px;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy, #0E2447);
+  border-bottom: 2px solid var(--navy, #0E2447);
+}

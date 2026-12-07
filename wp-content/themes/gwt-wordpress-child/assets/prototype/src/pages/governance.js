@@ -178,40 +178,71 @@ function filterDepartments(query, category) {
   });
 }
 
+function renderSingleDepartmentCard(d) {
+  const badgeSrc = assetUrl(d.badge || "assets/offices/city-of-iloilo.jpg");
+  return (
+    `<article class="card dp" data-dept-id="${esc(d.id)}" data-category="${esc(d.category)}">` +
+    '<div class="dp-hd">' +
+    `<span class="dp-badge"><img src="${esc(badgeSrc)}" alt="${esc(d.name)} official seal" width="52" height="52" loading="lazy" decoding="async"></span>` +
+    '<div class="dp-hd-meta">' +
+    `<span class="dp-cat">${esc(d.category)}</span>` +
+    `<h3>${esc(d.name)}</h3>` +
+    "</div>" +
+    "</div>" +
+    (d.head ? `<p><strong>${esc(d.head)}</strong>${d.role ? ` · ${esc(d.role)}` : ""}</p>` : "") +
+    `<p>${esc(d.description)}</p>` +
+    `<p><strong>Location:</strong> ${esc(d.location)}</p>` +
+    '<div class="ln">' +
+    `<a href="${esc(d.telHref)}">${esc(d.phone)}</a>` +
+    '<a href="#contact">Directory</a>' +
+    '<a href="#governance">Hierarchy</a>' +
+    "</div>" +
+    "</article>"
+  );
+}
+
 function renderDepartmentCards(items) {
   if (!items.length) {
     return (
-      '<div class="card" style="grid-column:1 / -1">' +
+      '<div class="card">' +
       "<h3>No matching departments found</h3>" +
       `<p>Try another keyword or clear the active category filter to view all ${esc(DEPARTMENTS.length)} City Hall departments and offices.</p>` +
       `<button type="button" class="btn-p" data-dept-reset="true" style="margin-top:14px;border-color:var(--line-strong)"><span>Show all ${esc(DEPARTMENTS.length)} offices</span><span class="btn-ico" aria-hidden="true">${ICONS.arrow}</span></button>` +
       "</div>"
     );
   }
-  return items
-    .map((d) => {
-      const badgeSrc = assetUrl(d.badge || "assets/offices/city-of-iloilo.jpg");
-      return (
-        `<article class="card dp" data-dept-id="${esc(d.id)}" data-category="${esc(d.category)}">` +
-        '<div class="dp-hd">' +
-        `<span class="dp-badge"><img src="${esc(badgeSrc)}" alt="${esc(d.name)} official seal" width="52" height="52" loading="lazy" decoding="async"></span>` +
-        '<div class="dp-hd-meta">' +
-        `<span class="dp-cat">${esc(d.category)}</span>` +
-        `<h3>${esc(d.name)}</h3>` +
-        "</div>" +
-        "</div>" +
-        (d.head ? `<p><strong>${esc(d.head)}</strong>${d.role ? ` · ${esc(d.role)}` : ""}</p>` : "") +
-        `<p>${esc(d.description)}</p>` +
-        `<p><strong>Location:</strong> ${esc(d.location)}</p>` +
-        '<div class="ln">' +
-        `<a href="${esc(d.telHref)}">${esc(d.phone)}</a>` +
-        '<a href="#contact">Directory</a>' +
-        '<a href="#governance">Hierarchy</a>' +
-        "</div>" +
-        "</article>"
-      );
-    })
-    .join("");
+
+  const mainOffices = items.filter((d) => d.building !== "legislative");
+  const legOffices = items.filter((d) => d.building === "legislative");
+  // Ensure Office of the Building Official appears first in Legislative Building section
+  legOffices.sort((a, b) => {
+    const order = {
+      "office-of-the-building-official": 0,
+      "liga-ng-mga-barangay": 1,
+      "office-of-the-city-agriculturist": 2,
+      "city-council-acap-office": 3,
+      "city-council-duron-office": 4,
+      "office-of-the-sangguniang-kabataan": 5,
+      "city-council-malabor-office": 6,
+      "office-of-the-vice-mayor": 7
+    };
+    const oa = order[a.id] !== undefined ? order[a.id] : 99;
+    const ob = order[b.id] !== undefined ? order[b.id] : 99;
+    return oa - ob;
+  });
+
+  let html = "";
+  if (mainOffices.length) {
+    html += `<div class="g3">${mainOffices.map(renderSingleDepartmentCard).join("")}</div>`;
+  }
+  if (legOffices.length) {
+    html +=
+      '<section class="dept-building-section" aria-labelledby="legislative-building-heading">' +
+      '<div class="dept-building-hd"><h2 id="legislative-building-heading">Legislative Building</h2></div>' +
+      `<div class="g3">${legOffices.map(renderSingleDepartmentCard).join("")}</div>` +
+      "</section>";
+  }
+  return html;
 }
 
 function renderDepartmentsPage(routeParam) {
@@ -237,7 +268,7 @@ function renderDepartmentsPage(routeParam) {
     `<label class="sb" for="dept-filter">${ICONS.search}<input id="dept-filter" type="search" value="${esc(initQ)}" placeholder="Search departments, heads, or floors" aria-label="Search departments"></label>` +
     "</div>" +
     `<p class="cnt" id="dept-count" role="status" aria-live="polite">Showing ${esc(filtered.length)} of ${esc(DEPARTMENTS.length)} departments</p>` +
-    `<div class="g3" id="dept-grid">${renderDepartmentCards(filtered)}</div>` +
+    `<div id="dept-grid">${renderDepartmentCards(filtered)}</div>` +
     "</div>"
   );
 }

@@ -714,9 +714,9 @@ body.admin-bar #accessibility-shortcuts a:focus {
 #main-nav .is-dropdown-submenu a:focus,
 #main-nav ul.submenu a:hover,
 #main-nav ul.submenu a:focus {
-  background-color: #DDE6F2 !important;
-  color: #0B1C34 !important;
-  font-weight: 600 !important;
+  background-color: #EFF4FB !important;
+  color: #0E2447 !important;
+  font-weight: 500 !important;
 }
 
 .container-masthead {
@@ -771,7 +771,28 @@ body.admin-bar #main-nav {
 }
 
 .off-canvas-content {
-  padding-top: 56px !important;
+  padding-top: 52px !important;
+}
+
+/* Polished zero-jitter navbar hover states */
+#main-nav .top-bar-left > ul > li > a {
+  position: relative;
+  height: 52px;
+  line-height: 52px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+#main-nav .top-bar-left > ul > li:not(.is-wp-active):not(.name):hover > a,
+#main-nav .top-bar-left > ul > li:not(.is-wp-active):not(.name):focus-within > a {
+  background-color: #F1F5F9 !important;
+  color: #0E2447 !important;
+  box-shadow: inset 0 -2px 0 #0E2447;
+}
+
+#main-nav .top-bar-left > ul > li.is-wp-active:hover > a,
+#main-nav .top-bar-left > ul > li.is-wp-active:focus-within > a {
+  background-color: #163566 !important;
+  color: #FFFFFF !important;
 }
 
 #agency-tagline {

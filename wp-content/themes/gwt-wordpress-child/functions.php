@@ -144,15 +144,26 @@ add_action( 'wp_enqueue_scripts', 'iloilocity_enqueue_front_page_prototype', 30 
  * Output the official Iloilo City seal favicon and early window.ILOILO_PROTO_BASE in <head>.
  */
 function iloilocity_output_head_assets() {
-	$seal_url       = get_stylesheet_directory_uri() . '/assets/prototype/assets/iloilo-city-seal.png';
 	$proto_base_url = get_stylesheet_directory_uri() . '/assets/prototype';
-	echo '<link rel="icon" type="image/png" href="' . esc_url( $seal_url ) . '">' . "\n";
-	echo '<link rel="apple-touch-icon" href="' . esc_url( $seal_url ) . '">' . "\n";
 	echo '<script>window.ILOILO_PROTO_BASE = ' . wp_json_encode( esc_url_raw( $proto_base_url ) ) . ';';
 	echo '(function(){var h=(window.location.hash||"").slice(1).split("?")[0].trim().toLowerCase();var hk={"":1,"home":1,"services":1,"officials":1,"news":1,"bantay":1,"hero":1,"bulletin":1,"main":1};if(h&&!hk[h]){document.documentElement.classList.add("is-subpage-boot");}try{var r=window.localStorage.getItem("iloilo_a11y_v1");if(r){var p=JSON.parse(r);if(p&&p.hc){document.documentElement.classList.add("a11y-hc");}if(p&&p.lg){document.documentElement.classList.add("a11y-lg");}}}catch(e){}})();';
 	echo '</script>' . "\n";
 }
 add_action( 'wp_head', 'iloilocity_output_head_assets', 2 );
+
+/**
+ * Override parent GWT favicon.ico with the official Iloilo City seal favicon.
+ */
+function iloilocity_output_favicon() {
+	$ver         = iloilocity_asset_version( 'assets/prototype/assets/favicon.png' );
+	$favicon_url = get_stylesheet_directory_uri() . '/assets/prototype/assets/favicon.png?v=' . rawurlencode( (string) $ver );
+	echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url( $favicon_url ) . '">' . "\n";
+	echo '<link rel="icon" type="image/png" sizes="192x192" href="' . esc_url( $favicon_url ) . '">' . "\n";
+	echo '<link rel="shortcut icon" type="image/png" href="' . esc_url( $favicon_url ) . '">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . esc_url( $favicon_url ) . '">' . "\n";
+	echo '<script>(function(){var old=document.querySelectorAll("link[rel*=icon][href*=favicon\\.ico]");for(var i=0;i<old.length;i++){old[i].parentNode.removeChild(old[i]);}})();</script>' . "\n";
+}
+add_action( 'wp_head', 'iloilocity_output_favicon', 99 );
 
 /**
  * Output type="module" on the front-page prototype ES6 module entry script

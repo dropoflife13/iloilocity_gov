@@ -59,6 +59,7 @@ export const DEPARTMENTS = [
     head: "Hon. Lady Julie Grace L. Baronda",
     location: "6th Floor, Legislative Building",
     category: "Executive",
+    building: "legislative",
     badge: "assets/offices/city-council.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
@@ -536,26 +537,28 @@ export const DEPARTMENTS = [
   {
     id: "office-of-the-building-official",
     name: "Office of the Building Official (OBO)",
-    role: "Building Regulatory Office",
-    head: "City Building Official",
-    location: "Iloilo City Hall",
+    role: "Department Head",
+    head: "Engr. Mavi J. Gustilo",
+    location: "Ground Floor, Legislative Building",
     category: "Infrastructure",
+    building: "legislative",
     badge: "assets/offices/obo.jpg",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "0966-987-1104",
+    telHref: "tel:+639669871104",
     description:
       "Building permits, occupancy certificates, structural safety inspections, and National Building Code enforcement."
   },
   {
     id: "liga-ng-mga-barangay",
-    name: "Liga ng mga Barangay – Iloilo City Chapter",
-    role: "Legislative Building Office",
+    name: "Iloilo City Liga ng mga Barangay",
+    role: "Department Head",
     head: "Hon. Irene Ong",
-    location: "Legislative Building, Iloilo City Hall",
+    location: "2nd Floor, Legislative Building",
     category: "Executive",
+    building: "legislative",
     badge: "assets/offices/liga-ng-mga-barangay.png",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "(033) 320-9857",
+    telHref: "tel:+63333209857",
     description:
       "Coordination of all 180 barangays in Iloilo City, grassroots legislative representation, and community governance support."
   },
@@ -566,11 +569,68 @@ export const DEPARTMENTS = [
     head: "City Agriculturist’s Office",
     location: "Legislative Building, Iloilo City Hall",
     category: "Social & Health",
+    building: "legislative",
     badge: "assets/offices/city-agriculturist.png",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
       "Urban agriculture, coastal fisheries management, food security programs, and technical assistance for farmers and fisherfolk."
+  },
+  {
+    id: "city-council-acap-office",
+    name: "City Council – Acap Office",
+    role: "City Councilor",
+    head: "Hon. Lyndon Acap",
+    location: "2nd Floor, Legislative Building",
+    category: "Executive",
+    building: "legislative",
+    badge: "assets/offices/city-council.jpg",
+    phone: "(033) 320-7512",
+    telHref: "tel:+63333207512",
+    description:
+      "Sangguniang Panlungsod legislative office serving citizens of Iloilo City."
+  },
+  {
+    id: "city-council-duron-office",
+    name: "City Council – Duron Office",
+    role: "City Councilor · Assistant Floor Leader",
+    head: "Hon. Romel D. Duron",
+    location: "Legislative Building",
+    category: "Executive",
+    building: "legislative",
+    badge: "assets/offices/city-council.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Sangguniang Panlungsod legislative office and Assistant Floor Leader desk."
+  },
+  {
+    id: "office-of-the-sangguniang-kabataan",
+    name: "Office of the Sangguniang Kabataan",
+    role: "SK Federation President",
+    head: "Hon. Jelma Crystel Implica",
+    location: "Legislative Building",
+    category: "Social & Health",
+    building: "legislative",
+    badge: "assets/offices/city-council.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Youth legislative representation and Sangguniang Kabataan Federation coordination across Iloilo City."
+  },
+  {
+    id: "city-council-malabor-office",
+    name: "City Council – Malabor Office",
+    role: "City Councilor",
+    head: "Hon. Mandrie Malabor",
+    location: "Legislative Building",
+    category: "Executive",
+    building: "legislative",
+    badge: "assets/offices/city-council.jpg",
+    phone: "(033) 333-1111",
+    telHref: "tel:+63333331111",
+    description:
+      "Sangguniang Panlungsod legislative office serving citizens of Iloilo City."
   }
 ];
 

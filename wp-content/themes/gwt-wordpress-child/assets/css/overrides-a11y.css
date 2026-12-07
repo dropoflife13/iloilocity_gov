@@ -331,10 +331,21 @@ body.contrast #main-nav li:not(.has-form) a:not(.button) {
 
 html.a11y-hc #main-nav ul li:hover:not(.has-form) > a,
 html.a11y-hc #main-nav ul li:focus-within:not(.has-form) > a,
+html.a11y-hc #main-nav .top-bar-left > ul > li:not(.is-wp-active):not(.name):hover > a,
+html.a11y-hc #main-nav .top-bar-left > ul > li:not(.is-wp-active):not(.name):focus-within > a,
 body.contrast #main-nav ul li:hover:not(.has-form) > a,
-body.contrast #main-nav ul li:focus-within:not(.has-form) > a {
+body.contrast #main-nav ul li:focus-within:not(.has-form) > a,
+body.contrast #main-nav .top-bar-left > ul > li:not(.is-wp-active):not(.name):hover > a,
+body.contrast #main-nav .top-bar-left > ul > li:not(.is-wp-active):not(.name):focus-within > a {
   background-color: #182E52 !important;
   color: #FFFFFF !important;
+  box-shadow: inset 0 -2px 0 #60A5FA;
+}
+
+html.a11y-hc #iloilo-proto-root .dept-building-hd h2,
+body.contrast #iloilo-proto-root .dept-building-hd h2 {
+  color: #F4F7FC !important;
+  border-bottom-color: #60A5FA !important;
 }
 
 html.a11y-hc #main-nav li.is-wp-active:not(.has-form) > a:not(.button),
