@@ -4321,6 +4321,7 @@ html.a11y-hc #iloilo-proto-root .fb-contact-card > svg, body.contrast #iloilo-pr
 /* Guarantee Immediate Visibility for Reveal Sections & Clean Bulletin Padding */
 #iloilo-proto-root [data-reveal],
 #iloilo-proto-root .reveal {
+  display: block !important;
   opacity: 1 !important;
   transform: none !important;
   visibility: visible !important;
