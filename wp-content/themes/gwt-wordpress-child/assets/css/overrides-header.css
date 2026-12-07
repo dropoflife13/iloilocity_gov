@@ -714,9 +714,10 @@ body.admin-bar #accessibility-shortcuts a:focus {
 #main-nav .is-dropdown-submenu a:focus,
 #main-nav ul.submenu a:hover,
 #main-nav ul.submenu a:focus {
-  background-color: #EFF4FB !important;
+  background-color: #E2E8F0 !important;
   color: #0E2447 !important;
   font-weight: 500 !important;
+  box-shadow: inset 3px 0 0 #0E2447;
 }
 
 .container-masthead {
@@ -784,9 +785,9 @@ body.admin-bar #main-nav {
 
 #main-nav .top-bar-left > ul > li:not(.is-wp-active):not(.name):hover > a,
 #main-nav .top-bar-left > ul > li:not(.is-wp-active):not(.name):focus-within > a {
-  background-color: #F1F5F9 !important;
+  background-color: #E2E8F0 !important;
   color: #0E2447 !important;
-  box-shadow: inset 0 -2px 0 #0E2447;
+  box-shadow: inset 0 -3px 0 #0E2447;
 }
 
 #main-nav .top-bar-left > ul > li.is-wp-active:hover > a,

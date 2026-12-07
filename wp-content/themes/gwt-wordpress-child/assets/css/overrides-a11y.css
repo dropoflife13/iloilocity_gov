@@ -537,6 +537,20 @@ body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root table.tbl td .lk {
   color: #93C5FD !important;
 }
 
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root table.tbl td .pr,
+body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root table.tbl td .pr {
+  background-color: #1E355B !important;
+  color: #E2EEFF !important;
+  border: 1px solid #3B5B8F !important;
+}
+
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #main-nav .is-dropdown-submenu a:hover,
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #main-nav ul.submenu a:hover,
+body.iloilo-dark-mode:not(.contrast) #main-nav .is-dropdown-submenu a:hover,
+body.iloilo-dark-mode:not(.contrast) #main-nav ul.submenu a:hover {
+  box-shadow: inset 3px 0 0 #60A5FA;
+}
+
 html[data-iloilo-theme="dark"]:not(.gwt-hc-active) .tp-seal-showcase,
 body.iloilo-dark-mode:not(.contrast) .tp-seal-showcase {
   background: #122340 !important;
@@ -594,6 +608,15 @@ body.iloilo-dark-mode:not(.contrast) #a11y-modal h2,
 body.iloilo-dark-mode:not(.contrast) #a11y-modal h3,
 body.iloilo-dark-mode:not(.contrast) #a11y-modal .close-button {
   color: #FFFFFF !important;
+}
+
+/* Ensure GWT native High Contrast (body.contrast) overrides child !important white backgrounds */
+body.contrast #main-nav,
+body.contrast #off-canvas-container,
+body.contrast .container-masthead,
+body.contrast.home .container-masthead {
+  background-color: #000000 !important;
+  border-bottom-color: #FFFFFF !important;
 }
 
 /* Monochrome Government Standard Footer Compliance */

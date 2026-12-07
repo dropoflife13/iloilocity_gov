@@ -26,7 +26,7 @@ get_header();
 
 			<section class="hero" aria-labelledby="hero-title">
 				<div class="hero-bg">
-					<img src="<?php echo esc_url( $proto_assets . '/hero-city-hall.jpg' ); ?>" alt="Iloilo City Hall civic facade at Plaza Libertad, Iloilo City" decoding="async" fetchpriority="high">
+					<img src="<?php echo esc_url( $proto_assets . '/hero-city-hall.jpg' ); ?>" alt="Iloilo City Hall civic facade at Plaza Libertad, Iloilo City" width="1344" height="768" decoding="async" fetchpriority="high">
 				</div>
 
 				<div class="w hero-grid">

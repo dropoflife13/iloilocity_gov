@@ -91,7 +91,7 @@ html.a11y-lg #iloilo-proto-root, body.fontsize #iloilo-proto-root {
 }
 
 /* Accessibility Root Toggle: Civic Night Dark High-Contrast (WCAG AAA) */
-html.a11y-hc #iloilo-proto-root, body.contrast #iloilo-proto-root {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root {
   --bg: #081224;
   --bg-alt: #0C1A32;
   --surface: #122340;
@@ -301,7 +301,7 @@ html.a11y-hc #iloilo-proto-root, body.contrast #iloilo-proto-root {
   );
 }
 
-html.a11y-hc #iloilo-proto-root .hero-bg::after, body.contrast #iloilo-proto-root .hero-bg::after {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .hero-bg::after, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .hero-bg::after {
   background: rgba(0, 0, 0, 0.86);
 }
 
@@ -639,7 +639,7 @@ html.a11y-hc #iloilo-proto-root .hero-bg::after, body.contrast #iloilo-proto-roo
   mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
 }
 
-html.a11y-hc #iloilo-proto-root .bulletin-viewport, body.contrast #iloilo-proto-root .bulletin-viewport {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bulletin-viewport, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bulletin-viewport {
   -webkit-mask-image: none;
   mask-image: none;
 }
@@ -1110,12 +1110,12 @@ html.a11y-hc #iloilo-proto-root .bulletin-viewport, body.contrast #iloilo-proto-
   box-shadow: 0 0 0 2px rgba(231, 200, 133, 0.32), 0 6px 16px rgba(0, 0, 0, 0.28);
 }
 
-html.a11y-hc #iloilo-proto-root .monogram--photo, body.contrast #iloilo-proto-root .monogram--photo {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .monogram--photo, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .monogram--photo {
   background: #182E52;
   border-color: #4A6BA0;
 }
 
-html.a11y-hc #iloilo-proto-root .leader-card.mayor .monogram--photo, body.contrast #iloilo-proto-root .leader-card.mayor .monogram--photo, html.a11y-hc #iloilo-proto-root .org-node--mayor .monogram--photo, body.contrast #iloilo-proto-root .org-node--mayor .monogram--photo {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .leader-card.mayor .monogram--photo, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .leader-card.mayor .monogram--photo, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-node--mayor .monogram--photo, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-node--mayor .monogram--photo {
   background: #081224;
   border-color: #F0C76E;
 }
@@ -3549,88 +3549,88 @@ html.a11y-hc #iloilo-proto-root .leader-card.mayor .monogram--photo, body.contra
 }
 
 /* ==========================================================================
-   CIVIC NIGHT DARK HIGH-CONTRAST THEME (html.a11y-hc)
+   CIVIC NIGHT DARK HIGH-CONTRAST THEME (html[data-iloilo-theme="dark"]:not(.gwt-hc-active))
    Midnight Navy (#081224 / #0C1A32) · Slate Cards (#122340 / #182E52)
    Ivory Ink (#F4F7FC) · Soft Mist (#C4D1E6) · Antique Gold (#F0C76E)
    ========================================================================== */
-html.a11y-hc #iloilo-proto-root, body.contrast #iloilo-proto-root {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root {
   background-color: #081224;
   color: #F4F7FC;
 }
 
-html.a11y-hc #iloilo-proto-root .gov, body.contrast #iloilo-proto-root .gov {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .gov, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .gov {
   background: #060E1C;
   color: #C4D1E6;
   border-bottom: 1px solid #33507E;
 }
 
-html.a11y-hc #iloilo-proto-root header, body.contrast #iloilo-proto-root header, html.a11y-hc #iloilo-proto-root .site-header, body.contrast #iloilo-proto-root .site-header {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root header, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root header, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .site-header, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .site-header {
   background: #0C1A32;
   border-bottom: 1px solid #33507E;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
-html.a11y-hc #iloilo-proto-root .brand-name, body.contrast #iloilo-proto-root .brand-name, html.a11y-hc #iloilo-proto-root .brand-title, body.contrast #iloilo-proto-root .brand-title, html.a11y-hc #iloilo-proto-root .brand-txt strong, body.contrast #iloilo-proto-root .brand-txt strong {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .brand-name, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .brand-name, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .brand-title, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .brand-title, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .brand-txt strong, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .brand-txt strong {
   color: #F4F7FC;
 }
 
-html.a11y-hc #iloilo-proto-root .brand-sub, body.contrast #iloilo-proto-root .brand-sub, html.a11y-hc #iloilo-proto-root .brand-txt small, body.contrast #iloilo-proto-root .brand-txt small {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .brand-sub, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .brand-sub, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .brand-txt small, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .brand-txt small {
   color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root #nav .item > a, body.contrast #iloilo-proto-root #nav .item > a, html.a11y-hc #iloilo-proto-root #nav .item > button, body.contrast #iloilo-proto-root #nav .item > button, html.a11y-hc #iloilo-proto-root #nav .nav-item > a, body.contrast #iloilo-proto-root #nav .nav-item > a, html.a11y-hc #iloilo-proto-root #nav .nav-item > button, body.contrast #iloilo-proto-root #nav .nav-item > button, html.a11y-hc #iloilo-proto-root #nav .nav-trigger, body.contrast #iloilo-proto-root #nav .nav-trigger {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .item > a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .item > a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .item > button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .item > button, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .nav-item > a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .nav-item > a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .nav-item > button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .nav-item > button, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .nav-trigger, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .nav-trigger {
   color: #F4F7FC;
 }
 
-html.a11y-hc #iloilo-proto-root #nav .item > a:hover, body.contrast #iloilo-proto-root #nav .item > a:hover, html.a11y-hc #iloilo-proto-root #nav .item > button:hover, body.contrast #iloilo-proto-root #nav .item > button:hover, html.a11y-hc #iloilo-proto-root #nav .nav-item > a:hover, body.contrast #iloilo-proto-root #nav .nav-item > a:hover, html.a11y-hc #iloilo-proto-root #nav .nav-item > button:hover, body.contrast #iloilo-proto-root #nav .nav-item > button:hover, html.a11y-hc #iloilo-proto-root #nav .item.open > button, body.contrast #iloilo-proto-root #nav .item.open > button, html.a11y-hc #iloilo-proto-root #nav .nav-item.open > button, body.contrast #iloilo-proto-root #nav .nav-item.open > button {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .item > a:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .item > a:hover, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .item > button:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .item > button:hover, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .nav-item > a:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .nav-item > a:hover, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .nav-item > button:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .nav-item > button:hover, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .item.open > button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .item.open > button, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .nav-item.open > button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .nav-item.open > button {
   background-color: #1E355B;
   color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root #nav .item.on > a, body.contrast #iloilo-proto-root #nav .item.on > a, html.a11y-hc #iloilo-proto-root #nav .item.on > button, body.contrast #iloilo-proto-root #nav .item.on > button, html.a11y-hc #iloilo-proto-root #nav .item.active > a, body.contrast #iloilo-proto-root #nav .item.active > a, html.a11y-hc #iloilo-proto-root #nav .item.active > button, body.contrast #iloilo-proto-root #nav .item.active > button, html.a11y-hc #iloilo-proto-root #nav .item.is-active > a, body.contrast #iloilo-proto-root #nav .item.is-active > a, html.a11y-hc #iloilo-proto-root #nav .item.is-active > button, body.contrast #iloilo-proto-root #nav .item.is-active > button, html.a11y-hc #iloilo-proto-root #nav .item > a[aria-current="page"], body.contrast #iloilo-proto-root #nav .item > a[aria-current="page"], html.a11y-hc #iloilo-proto-root #nav .nav-item.on > a, body.contrast #iloilo-proto-root #nav .nav-item.on > a, html.a11y-hc #iloilo-proto-root #nav .nav-item.on > button, body.contrast #iloilo-proto-root #nav .nav-item.on > button, html.a11y-hc #iloilo-proto-root #nav .nav-item.active > a, body.contrast #iloilo-proto-root #nav .nav-item.active > a, html.a11y-hc #iloilo-proto-root #nav .nav-item.active > button, body.contrast #iloilo-proto-root #nav .nav-item.active > button, html.a11y-hc #iloilo-proto-root #nav .nav-item.is-active > a, body.contrast #iloilo-proto-root #nav .nav-item.is-active > a, html.a11y-hc #iloilo-proto-root #nav .nav-item.is-active > button, body.contrast #iloilo-proto-root #nav .nav-item.is-active > button, html.a11y-hc #iloilo-proto-root #nav .nav-item > a[aria-current="page"], body.contrast #iloilo-proto-root #nav .nav-item > a[aria-current="page"] {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .item.on > a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .item.on > a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .item.on > button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .item.on > button, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .item.active > a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .item.active > a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .item.active > button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .item.active > button, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .item.is-active > a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .item.is-active > a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .item.is-active > button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .item.is-active > button, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .item > a[aria-current="page"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .item > a[aria-current="page"], html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .nav-item.on > a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .nav-item.on > a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .nav-item.on > button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .nav-item.on > button, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .nav-item.active > a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .nav-item.active > a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .nav-item.active > button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .nav-item.active > button, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .nav-item.is-active > a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .nav-item.is-active > a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .nav-item.is-active > button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .nav-item.is-active > button, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .nav-item > a[aria-current="page"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .nav-item > a[aria-current="page"] {
   background-color: #F0C76E;
   color: #081224;
   border-color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root #nav .menu, body.contrast #iloilo-proto-root #nav .menu, html.a11y-hc #iloilo-proto-root #nav .dropdown, body.contrast #iloilo-proto-root #nav .dropdown, html.a11y-hc #iloilo-proto-root #search-suggest, body.contrast #iloilo-proto-root #search-suggest, html.a11y-hc #iloilo-proto-root .search-suggest, body.contrast #iloilo-proto-root .search-suggest, html.a11y-hc #iloilo-proto-root .a11y-pop, body.contrast #iloilo-proto-root .a11y-pop, html.a11y-hc #iloilo-proto-root .mob-drawer, body.contrast #iloilo-proto-root .mob-drawer {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .menu, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .menu, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .dropdown, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .dropdown, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #search-suggest, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #search-suggest, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .search-suggest, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .search-suggest, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .a11y-pop, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .a11y-pop, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .mob-drawer, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .mob-drawer {
   background: #122340;
   color: #F4F7FC;
   border: 1px solid #4A6BA0;
 }
 
-html.a11y-hc #iloilo-proto-root #nav .menu a, body.contrast #iloilo-proto-root #nav .menu a, html.a11y-hc #iloilo-proto-root #nav .dropdown a, body.contrast #iloilo-proto-root #nav .dropdown a, html.a11y-hc #iloilo-proto-root .search-suggest-item, body.contrast #iloilo-proto-root .search-suggest-item, html.a11y-hc #iloilo-proto-root .mob-drawer a, body.contrast #iloilo-proto-root .mob-drawer a, html.a11y-hc #iloilo-proto-root .a11y-pop button[data-a11y], body.contrast #iloilo-proto-root .a11y-pop button[data-a11y], html.a11y-hc #iloilo-proto-root .a11y-opt, body.contrast #iloilo-proto-root .a11y-opt {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .menu a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .menu a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #nav .dropdown a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #nav .dropdown a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .search-suggest-item, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .search-suggest-item, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .mob-drawer a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .mob-drawer a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .a11y-pop button[data-a11y], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .a11y-pop button[data-a11y], html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .a11y-opt, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .a11y-opt {
   color: #F4F7FC;
 }
 
-html.a11y-hc #iloilo-proto-root .a11y-pop a, body.contrast #iloilo-proto-root .a11y-pop a {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .a11y-pop a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .a11y-pop a {
   color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root #site-search, body.contrast #iloilo-proto-root #site-search, html.a11y-hc #iloilo-proto-root .srch, body.contrast #iloilo-proto-root .srch, html.a11y-hc #iloilo-proto-root .sb, body.contrast #iloilo-proto-root .sb, html.a11y-hc #iloilo-proto-root .mob-drawer > form, body.contrast #iloilo-proto-root .mob-drawer > form {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #site-search, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #site-search, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .srch, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .srch, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .sb, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .sb, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .mob-drawer > form, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .mob-drawer > form {
   background: #081224;
   color: #F4F7FC;
   border: 1px solid #4A6BA0;
 }
 
-html.a11y-hc #iloilo-proto-root #site-search input, body.contrast #iloilo-proto-root #site-search input, html.a11y-hc #iloilo-proto-root .sb input, body.contrast #iloilo-proto-root .sb input, html.a11y-hc #iloilo-proto-root .mob-drawer > form input, body.contrast #iloilo-proto-root .mob-drawer > form input {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #site-search input, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #site-search input, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .sb input, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .sb input, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .mob-drawer > form input, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .mob-drawer > form input {
   color: #F4F7FC;
 }
 
-html.a11y-hc #iloilo-proto-root #site-search button[type="submit"], body.contrast #iloilo-proto-root #site-search button[type="submit"], html.a11y-hc #iloilo-proto-root #a11y-btn, body.contrast #iloilo-proto-root #a11y-btn, html.a11y-hc #iloilo-proto-root #burger-btn, body.contrast #iloilo-proto-root #burger-btn {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #site-search button[type="submit"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #site-search button[type="submit"], html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #a11y-btn, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #a11y-btn, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #burger-btn, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #burger-btn {
   background: #182E52;
   color: #F4F7FC;
   border: 1px solid #4A6BA0;
 }
 
-html.a11y-hc #iloilo-proto-root #a11y-btn[aria-expanded="true"], body.contrast #iloilo-proto-root #a11y-btn[aria-expanded="true"], html.a11y-hc #iloilo-proto-root #burger-btn[aria-expanded="true"], body.contrast #iloilo-proto-root #burger-btn[aria-expanded="true"], html.a11y-hc #iloilo-proto-root .a11y-opt[aria-pressed="true"], body.contrast #iloilo-proto-root .a11y-opt[aria-pressed="true"] {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #a11y-btn[aria-expanded="true"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #a11y-btn[aria-expanded="true"], html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #burger-btn[aria-expanded="true"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #burger-btn[aria-expanded="true"], html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .a11y-opt[aria-pressed="true"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .a11y-opt[aria-pressed="true"] {
   background: #F0C76E;
   color: #081224;
   border-color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .hero-bg::after, body.contrast #iloilo-proto-root .hero-bg::after {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .hero-bg::after, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .hero-bg::after {
   background: linear-gradient(
     102deg,
     rgba(8, 18, 36, 0.96) 0%,
@@ -3639,301 +3639,301 @@ html.a11y-hc #iloilo-proto-root .hero-bg::after, body.contrast #iloilo-proto-roo
   );
 }
 
-html.a11y-hc #iloilo-proto-root .btn-p, body.contrast #iloilo-proto-root .btn-p, html.a11y-hc #iloilo-proto-root .view[data-v="sub"] .btn-p, body.contrast #iloilo-proto-root .view[data-v="sub"] .btn-p, html.a11y-hc #iloilo-proto-root section:not(.hero) .btn-p, body.contrast #iloilo-proto-root section:not(.hero) .btn-p, html.a11y-hc #iloilo-proto-root .view[data-v="sub"] .org-node--mayor .btn-p, body.contrast #iloilo-proto-root .view[data-v="sub"] .org-node--mayor .btn-p, html.a11y-hc #iloilo-proto-root .view[data-v="sub"] .org-node--vm .btn-p, body.contrast #iloilo-proto-root .view[data-v="sub"] .org-node--vm .btn-p {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .btn-p, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .btn-p, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .view[data-v="sub"] .btn-p, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .view[data-v="sub"] .btn-p, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root section:not(.hero) .btn-p, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root section:not(.hero) .btn-p, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .view[data-v="sub"] .org-node--mayor .btn-p, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .view[data-v="sub"] .org-node--mayor .btn-p, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .view[data-v="sub"] .org-node--vm .btn-p, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .view[data-v="sub"] .org-node--vm .btn-p {
   background: #F0C76E;
   color: #081224;
   border-color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .btn-p:hover, body.contrast #iloilo-proto-root .btn-p:hover, html.a11y-hc #iloilo-proto-root .view[data-v="sub"] .btn-p:hover, body.contrast #iloilo-proto-root .view[data-v="sub"] .btn-p:hover, html.a11y-hc #iloilo-proto-root section:not(.hero) .btn-p:hover, body.contrast #iloilo-proto-root section:not(.hero) .btn-p:hover {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .btn-p:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .btn-p:hover, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .view[data-v="sub"] .btn-p:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .view[data-v="sub"] .btn-p:hover, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root section:not(.hero) .btn-p:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root section:not(.hero) .btn-p:hover {
   background: #F5D487;
   color: #081224;
 }
 
-html.a11y-hc #iloilo-proto-root .btn-p .btn-ico, body.contrast #iloilo-proto-root .btn-p .btn-ico, html.a11y-hc #iloilo-proto-root .view[data-v="sub"] .btn-p .btn-ico, body.contrast #iloilo-proto-root .view[data-v="sub"] .btn-p .btn-ico, html.a11y-hc #iloilo-proto-root section:not(.hero) .btn-p .btn-ico, body.contrast #iloilo-proto-root section:not(.hero) .btn-p .btn-ico, html.a11y-hc #iloilo-proto-root .view[data-v="sub"] .org-node--mayor .btn-p .btn-ico, body.contrast #iloilo-proto-root .view[data-v="sub"] .org-node--mayor .btn-p .btn-ico, html.a11y-hc #iloilo-proto-root .view[data-v="sub"] .org-node--vm .btn-p .btn-ico, body.contrast #iloilo-proto-root .view[data-v="sub"] .org-node--vm .btn-p .btn-ico {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .btn-p .btn-ico, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .btn-p .btn-ico, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .view[data-v="sub"] .btn-p .btn-ico, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .view[data-v="sub"] .btn-p .btn-ico, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root section:not(.hero) .btn-p .btn-ico, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root section:not(.hero) .btn-p .btn-ico, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .view[data-v="sub"] .org-node--mayor .btn-p .btn-ico, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .view[data-v="sub"] .org-node--mayor .btn-p .btn-ico, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .view[data-v="sub"] .org-node--vm .btn-p .btn-ico, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .view[data-v="sub"] .org-node--vm .btn-p .btn-ico {
   background: #081224;
   color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .btn-s, body.contrast #iloilo-proto-root .btn-s {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .btn-s, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .btn-s {
   background: #182E52;
   color: #F4F7FC;
   border: 1px solid #4A6BA0;
 }
 
-html.a11y-hc #iloilo-proto-root .btn-s:hover, body.contrast #iloilo-proto-root .btn-s:hover {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .btn-s:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .btn-s:hover {
   background: #1E355B;
   border-color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .bezel, body.contrast #iloilo-proto-root .bezel, html.a11y-hc #iloilo-proto-root section:not(.hero) .bezel, body.contrast #iloilo-proto-root section:not(.hero) .bezel, html.a11y-hc #iloilo-proto-root .view[data-v="sub"] .bezel, body.contrast #iloilo-proto-root .view[data-v="sub"] .bezel {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bezel, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bezel, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root section:not(.hero) .bezel, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root section:not(.hero) .bezel, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .view[data-v="sub"] .bezel, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .view[data-v="sub"] .bezel {
   background: #0C1A32;
   border: 1px solid #4A6BA0;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
-html.a11y-hc #iloilo-proto-root .bezel-in, body.contrast #iloilo-proto-root .bezel-in {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bezel-in, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bezel-in {
   background: #122340;
   color: #F4F7FC;
   border: 1px solid #33507E;
 }
 
-html.a11y-hc #iloilo-proto-root .adv, body.contrast #iloilo-proto-root .adv, html.a11y-hc #iloilo-proto-root .hero-panel .adv-status, body.contrast #iloilo-proto-root .hero-panel .adv-status {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .adv, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .adv, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .hero-panel .adv-status, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .hero-panel .adv-status {
   background: #102D29;
   border-bottom: 1px solid #2E6F5E;
 }
 
-html.a11y-hc #iloilo-proto-root .adv strong, body.contrast #iloilo-proto-root .adv strong, html.a11y-hc #iloilo-proto-root .adv-status strong, body.contrast #iloilo-proto-root .adv-status strong {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .adv strong, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .adv strong, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .adv-status strong, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .adv-status strong {
   color: #F4F7FC;
 }
 
-html.a11y-hc #iloilo-proto-root .adv small, body.contrast #iloilo-proto-root .adv small, html.a11y-hc #iloilo-proto-root .adv-status small, body.contrast #iloilo-proto-root .adv-status small {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .adv small, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .adv small, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .adv-status small, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .adv-status small {
   color: #C4D1E6;
 }
 
-html.a11y-hc #iloilo-proto-root .quick-list li a svg:first-child, body.contrast #iloilo-proto-root .quick-list li a svg:first-child, html.a11y-hc #iloilo-proto-root .qa-list li a svg:first-child, body.contrast #iloilo-proto-root .qa-list li a svg:first-child, html.a11y-hc #iloilo-proto-root .pc .pi, body.contrast #iloilo-proto-root .pc .pi, html.a11y-hc #iloilo-proto-root .ico, body.contrast #iloilo-proto-root .ico, html.a11y-hc #iloilo-proto-root .cm-ico, body.contrast #iloilo-proto-root .cm-ico, html.a11y-hc #iloilo-proto-root .dr .di, body.contrast #iloilo-proto-root .dr .di, html.a11y-hc #iloilo-proto-root .ix svg, body.contrast #iloilo-proto-root .ix svg {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .quick-list li a svg:first-child, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .quick-list li a svg:first-child, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .qa-list li a svg:first-child, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .qa-list li a svg:first-child, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .pc .pi, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .pc .pi, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .ico, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .ico, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .cm-ico, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .cm-ico, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .dr .di, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .dr .di, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .ix svg, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .ix svg {
   color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .pc .pi, body.contrast #iloilo-proto-root .pc .pi, html.a11y-hc #iloilo-proto-root .ico, body.contrast #iloilo-proto-root .ico, html.a11y-hc #iloilo-proto-root .cm-ico, body.contrast #iloilo-proto-root .cm-ico {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .pc .pi, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .pc .pi, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .ico, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .ico, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .cm-ico, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .cm-ico {
   background: #182E52;
   border-color: #4A6BA0;
 }
 
-html.a11y-hc #iloilo-proto-root #officials, body.contrast #iloilo-proto-root #officials, html.a11y-hc #iloilo-proto-root #bantay, body.contrast #iloilo-proto-root #bantay, html.a11y-hc #iloilo-proto-root .bulletin, body.contrast #iloilo-proto-root .bulletin, html.a11y-hc #iloilo-proto-root .bulletin-wrap, body.contrast #iloilo-proto-root .bulletin-wrap {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #officials, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #officials, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #bantay, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #bantay, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bulletin, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bulletin, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bulletin-wrap, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bulletin-wrap {
   background: #0C1A32;
   border-color: #33507E;
 }
 
-html.a11y-hc #iloilo-proto-root #news, body.contrast #iloilo-proto-root #news, html.a11y-hc #iloilo-proto-root .services-sec, body.contrast #iloilo-proto-root .services-sec, html.a11y-hc #iloilo-proto-root .view[data-v="sub"], body.contrast #iloilo-proto-root .view[data-v="sub"] {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #news, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #news, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .services-sec, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .services-sec, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .view[data-v="sub"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .view[data-v="sub"] {
   background: #081224;
 }
 
-html.a11y-hc #iloilo-proto-root .card, body.contrast #iloilo-proto-root .card, html.a11y-hc #iloilo-proto-root .leader-card.vm, body.contrast #iloilo-proto-root .leader-card.vm, html.a11y-hc #iloilo-proto-root #og .oc, body.contrast #iloilo-proto-root #og .oc, html.a11y-hc #iloilo-proto-root .news-card, body.contrast #iloilo-proto-root .news-card, html.a11y-hc #iloilo-proto-root .pn, body.contrast #iloilo-proto-root .pn, html.a11y-hc #iloilo-proto-root .org-tree, body.contrast #iloilo-proto-root .org-tree, html.a11y-hc #iloilo-proto-root .org-node--vm, body.contrast #iloilo-proto-root .org-node--vm, html.a11y-hc #iloilo-proto-root .org-node--vm .bezel-in, body.contrast #iloilo-proto-root .org-node--vm .bezel-in, html.a11y-hc #iloilo-proto-root .org-branch, body.contrast #iloilo-proto-root .org-branch, html.a11y-hc #iloilo-proto-root .svc-card, body.contrast #iloilo-proto-root .svc-card, html.a11y-hc #iloilo-proto-root .ac, body.contrast #iloilo-proto-root .ac, html.a11y-hc #iloilo-proto-root .dr, body.contrast #iloilo-proto-root .dr, html.a11y-hc #iloilo-proto-root .pc, body.contrast #iloilo-proto-root .pc, html.a11y-hc #iloilo-proto-root #pc, body.contrast #iloilo-proto-root #pc, html.a11y-hc #iloilo-proto-root .tbl-wrap, body.contrast #iloilo-proto-root .tbl-wrap, html.a11y-hc #iloilo-proto-root .tbl, body.contrast #iloilo-proto-root .tbl {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .card, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .card, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .leader-card.vm, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .leader-card.vm, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #og .oc, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #og .oc, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .news-card, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .news-card, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .pn, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .pn, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-tree, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-tree, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-node--vm, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-node--vm, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-node--vm .bezel-in, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-node--vm .bezel-in, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-branch, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-branch, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .svc-card, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .svc-card, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .ac, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .ac, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .dr, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .dr, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .pc, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .pc, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #pc, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #pc, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tbl-wrap, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tbl-wrap, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tbl, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tbl {
   background: #122340;
   color: #F4F7FC;
   border: 1px solid #33507E;
 }
 
-html.a11y-hc #iloilo-proto-root .leader-card.mayor, body.contrast #iloilo-proto-root .leader-card.mayor, html.a11y-hc #iloilo-proto-root .org-node--mayor, body.contrast #iloilo-proto-root .org-node--mayor, html.a11y-hc #iloilo-proto-root .org-node--mayor .bezel-in, body.contrast #iloilo-proto-root .org-node--mayor .bezel-in, html.a11y-hc #iloilo-proto-root #bantay-status, body.contrast #iloilo-proto-root #bantay-status, html.a11y-hc #iloilo-proto-root .bantay-status, body.contrast #iloilo-proto-root .bantay-status, html.a11y-hc #iloilo-proto-root .hl, body.contrast #iloilo-proto-root .hl, html.a11y-hc #iloilo-proto-root .assist, body.contrast #iloilo-proto-root .assist {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .leader-card.mayor, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .leader-card.mayor, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-node--mayor, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-node--mayor, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-node--mayor .bezel-in, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-node--mayor .bezel-in, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #bantay-status, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #bantay-status, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bantay-status, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bantay-status, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .hl, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .hl, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .assist, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .assist {
   background: linear-gradient(155deg, #0C1A32 0%, #182E52 100%);
   color: #F4F7FC;
   border: 1px solid #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .sec h2, body.contrast #iloilo-proto-root .sec h2, html.a11y-hc #iloilo-proto-root .card h2, body.contrast #iloilo-proto-root .card h2, html.a11y-hc #iloilo-proto-root .card h3, body.contrast #iloilo-proto-root .card h3, html.a11y-hc #iloilo-proto-root .view[data-v="sub"] .bezel > .bezel-in h2, body.contrast #iloilo-proto-root .view[data-v="sub"] .bezel > .bezel-in h2, html.a11y-hc #iloilo-proto-root .view[data-v="sub"] .bezel > .bezel-in h3, body.contrast #iloilo-proto-root .view[data-v="sub"] .bezel > .bezel-in h3, html.a11y-hc #iloilo-proto-root .leader-card.vm h3, body.contrast #iloilo-proto-root .leader-card.vm h3, html.a11y-hc #iloilo-proto-root .pn .pt, body.contrast #iloilo-proto-root .pn .pt, html.a11y-hc #iloilo-proto-root #news-media-body h3, body.contrast #iloilo-proto-root #news-media-body h3, html.a11y-hc #iloilo-proto-root .pc h4, body.contrast #iloilo-proto-root .pc h4, html.a11y-hc #iloilo-proto-root .bantay-id strong, body.contrast #iloilo-proto-root .bantay-id strong, html.a11y-hc #iloilo-proto-root .bantay-shell .bh b, body.contrast #iloilo-proto-root .bantay-shell .bh b, html.a11y-hc #iloilo-proto-root .org-node--vm h2, body.contrast #iloilo-proto-root .org-node--vm h2, html.a11y-hc #iloilo-proto-root .org-branches h3, body.contrast #iloilo-proto-root .org-branches h3, html.a11y-hc #iloilo-proto-root .org-checks > h2, body.contrast #iloilo-proto-root .org-checks > h2, html.a11y-hc #iloilo-proto-root .sp > h2, body.contrast #iloilo-proto-root .sp > h2, html.a11y-hc #iloilo-proto-root .cm h3, body.contrast #iloilo-proto-root .cm h3, html.a11y-hc #iloilo-proto-root .cm b, body.contrast #iloilo-proto-root .cm b, html.a11y-hc #iloilo-proto-root .cn h3, body.contrast #iloilo-proto-root .cn h3, html.a11y-hc #iloilo-proto-root .cn b, body.contrast #iloilo-proto-root .cn b, html.a11y-hc #iloilo-proto-root .cn-group h2, body.contrast #iloilo-proto-root .cn-group h2, html.a11y-hc #iloilo-proto-root .nl strong, body.contrast #iloilo-proto-root .nl strong, html.a11y-hc #iloilo-proto-root .ix strong, body.contrast #iloilo-proto-root .ix strong, html.a11y-hc #iloilo-proto-root .ac summary, body.contrast #iloilo-proto-root .ac summary, html.a11y-hc #iloilo-proto-root .officials-subhead h3, body.contrast #iloilo-proto-root .officials-subhead h3, html.a11y-hc #iloilo-proto-root .pn .post b, body.contrast #iloilo-proto-root .pn .post b, html.a11y-hc #iloilo-proto-root .news-post strong, body.contrast #iloilo-proto-root .news-post strong, html.a11y-hc #iloilo-proto-root .bid b, body.contrast #iloilo-proto-root .bid b {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .sec h2, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .sec h2, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .card h2, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .card h2, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .card h3, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .card h3, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .view[data-v="sub"] .bezel > .bezel-in h2, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .view[data-v="sub"] .bezel > .bezel-in h2, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .view[data-v="sub"] .bezel > .bezel-in h3, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .view[data-v="sub"] .bezel > .bezel-in h3, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .leader-card.vm h3, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .leader-card.vm h3, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .pn .pt, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .pn .pt, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #news-media-body h3, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #news-media-body h3, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .pc h4, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .pc h4, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bantay-id strong, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bantay-id strong, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bantay-shell .bh b, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bantay-shell .bh b, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-node--vm h2, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-node--vm h2, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-branches h3, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-branches h3, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-checks > h2, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-checks > h2, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .sp > h2, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .sp > h2, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .cm h3, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .cm h3, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .cm b, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .cm b, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .cn h3, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .cn h3, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .cn b, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .cn b, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .cn-group h2, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .cn-group h2, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .nl strong, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .nl strong, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .ix strong, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .ix strong, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .ac summary, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .ac summary, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .officials-subhead h3, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .officials-subhead h3, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .pn .post b, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .pn .post b, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .news-post strong, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .news-post strong, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bid b, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bid b {
   color: #F4F7FC;
 }
 
-html.a11y-hc #iloilo-proto-root a.lk, body.contrast #iloilo-proto-root a.lk, html.a11y-hc #iloilo-proto-root .leader-link, body.contrast #iloilo-proto-root .leader-link, html.a11y-hc #iloilo-proto-root .leader-link-sec, body.contrast #iloilo-proto-root .leader-link-sec, html.a11y-hc #iloilo-proto-root .org-link, body.contrast #iloilo-proto-root .org-link, html.a11y-hc #iloilo-proto-root .org-checks a, body.contrast #iloilo-proto-root .org-checks a, html.a11y-hc #iloilo-proto-root .pc a, body.contrast #iloilo-proto-root .pc a, html.a11y-hc #iloilo-proto-root .dp .ln a, body.contrast #iloilo-proto-root .dp .ln a, html.a11y-hc #iloilo-proto-root .dp-actions a, body.contrast #iloilo-proto-root .dp-actions a, html.a11y-hc #iloilo-proto-root .tbl a, body.contrast #iloilo-proto-root .tbl a, html.a11y-hc #iloilo-proto-root .bid a.f, body.contrast #iloilo-proto-root .bid a.f, html.a11y-hc #iloilo-proto-root .cnt a, body.contrast #iloilo-proto-root .cnt a, html.a11y-hc #iloilo-proto-root .officials-subhead a, body.contrast #iloilo-proto-root .officials-subhead a, html.a11y-hc #iloilo-proto-root .pn .pt small a, body.contrast #iloilo-proto-root .pn .pt small a, html.a11y-hc #iloilo-proto-root .news-meta a, body.contrast #iloilo-proto-root .news-meta a, html.a11y-hc #iloilo-proto-root .dr .dd, body.contrast #iloilo-proto-root .dr .dd {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root a.lk, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root a.lk, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .leader-link, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .leader-link, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .leader-link-sec, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .leader-link-sec, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-link, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-link, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-checks a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-checks a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .pc a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .pc a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .dp .ln a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .dp .ln a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .dp-actions a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .dp-actions a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tbl a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tbl a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bid a.f, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bid a.f, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .cnt a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .cnt a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .officials-subhead a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .officials-subhead a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .pn .pt small a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .pn .pt small a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .news-meta a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .news-meta a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .dr .dd, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .dr .dd {
   color: #F0C76E;
 }
 
 /* Badges, Tags, Pills & Headers in Dark Mode */
-html.a11y-hc #iloilo-proto-root .tag, body.contrast #iloilo-proto-root .tag, html.a11y-hc #iloilo-proto-root .news-tag, body.contrast #iloilo-proto-root .news-tag, html.a11y-hc #iloilo-proto-root .dp-cat, body.contrast #iloilo-proto-root .dp-cat, html.a11y-hc #iloilo-proto-root .pr, body.contrast #iloilo-proto-root .pr, html.a11y-hc #iloilo-proto-root .leader-role, body.contrast #iloilo-proto-root .leader-role, html.a11y-hc #iloilo-proto-root .org-tag, body.contrast #iloilo-proto-root .org-tag, html.a11y-hc #iloilo-proto-root .search-suggest-cat, body.contrast #iloilo-proto-root .search-suggest-cat, html.a11y-hc #iloilo-proto-root .search-suggest-badge, body.contrast #iloilo-proto-root .search-suggest-badge, html.a11y-hc #iloilo-proto-root .bulletin-badge, body.contrast #iloilo-proto-root .bulletin-badge, html.a11y-hc #iloilo-proto-root .pill, body.contrast #iloilo-proto-root .pill, html.a11y-hc #iloilo-proto-root .badge, body.contrast #iloilo-proto-root .badge {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tag, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tag, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .news-tag, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .news-tag, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .dp-cat, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .dp-cat, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .pr, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .pr, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .leader-role, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .leader-role, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-tag, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-tag, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .search-suggest-cat, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .search-suggest-cat, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .search-suggest-badge, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .search-suggest-badge, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bulletin-badge, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bulletin-badge, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .pill, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .pill, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .badge, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .badge {
   background: #1E355B;
   color: #F5D487;
   border: 1px solid #4A6BA0;
 }
 
-html.a11y-hc #iloilo-proto-root .news-card-hd, body.contrast #iloilo-proto-root .news-card-hd, html.a11y-hc #iloilo-proto-root .pn > header, body.contrast #iloilo-proto-root .pn > header, html.a11y-hc #iloilo-proto-root .tbl th, body.contrast #iloilo-proto-root .tbl th, html.a11y-hc #iloilo-proto-root .ac[open] summary, body.contrast #iloilo-proto-root .ac[open] summary {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .news-card-hd, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .news-card-hd, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .pn > header, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .pn > header, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tbl th, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tbl th, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .ac[open] summary, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .ac[open] summary {
   background: #182E52;
   color: #F4F7FC;
   border-bottom: 1px solid #33507E;
 }
 
-html.a11y-hc #iloilo-proto-root .news-tabs, body.contrast #iloilo-proto-root .news-tabs, html.a11y-hc #iloilo-proto-root .lang-toggle, body.contrast #iloilo-proto-root .lang-toggle {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .news-tabs, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .news-tabs, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .lang-toggle, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .lang-toggle {
   background: #081224;
   border-color: #33507E;
 }
 
-html.a11y-hc #iloilo-proto-root .news-tabs button, body.contrast #iloilo-proto-root .news-tabs button, html.a11y-hc #iloilo-proto-root #pulse-tabs button, body.contrast #iloilo-proto-root #pulse-tabs button, html.a11y-hc #iloilo-proto-root .chips button, body.contrast #iloilo-proto-root .chips button, html.a11y-hc #iloilo-proto-root .tabs2 button, body.contrast #iloilo-proto-root .tabs2 button, html.a11y-hc #iloilo-proto-root .lang-toggle button, body.contrast #iloilo-proto-root .lang-toggle button, html.a11y-hc #iloilo-proto-root .bulletin-ctrl-btn, body.contrast #iloilo-proto-root .bulletin-ctrl-btn, html.a11y-hc #iloilo-proto-root .sec-action, body.contrast #iloilo-proto-root .sec-action, html.a11y-hc #iloilo-proto-root .org-links a, body.contrast #iloilo-proto-root .org-links a, html.a11y-hc #iloilo-proto-root .org-branch-links a, body.contrast #iloilo-proto-root .org-branch-links a, html.a11y-hc #iloilo-proto-root .ex a, body.contrast #iloilo-proto-root .ex a {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .news-tabs button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .news-tabs button, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #pulse-tabs button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #pulse-tabs button, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .chips button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .chips button, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tabs2 button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tabs2 button, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .lang-toggle button, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .lang-toggle button, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bulletin-ctrl-btn, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bulletin-ctrl-btn, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .sec-action, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .sec-action, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-links a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-links a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-branch-links a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-branch-links a, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .ex a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .ex a {
   background: #182E52;
   color: #F4F7FC;
   border: 1px solid #33507E;
 }
 
-html.a11y-hc #iloilo-proto-root .news-tabs button[aria-selected="true"], body.contrast #iloilo-proto-root .news-tabs button[aria-selected="true"], html.a11y-hc #iloilo-proto-root #pulse-tabs button[aria-selected="true"], body.contrast #iloilo-proto-root #pulse-tabs button[aria-selected="true"], html.a11y-hc #iloilo-proto-root #pulse-tabs button[aria-pressed="true"], body.contrast #iloilo-proto-root #pulse-tabs button[aria-pressed="true"], html.a11y-hc #iloilo-proto-root .chips button[aria-pressed="true"], body.contrast #iloilo-proto-root .chips button[aria-pressed="true"], html.a11y-hc #iloilo-proto-root .tabs2 button[aria-selected="true"], body.contrast #iloilo-proto-root .tabs2 button[aria-selected="true"], html.a11y-hc #iloilo-proto-root .lang-toggle button[aria-pressed="true"], body.contrast #iloilo-proto-root .lang-toggle button[aria-pressed="true"], html.a11y-hc #iloilo-proto-root .lang-toggle button.on, body.contrast #iloilo-proto-root .lang-toggle button.on, html.a11y-hc #iloilo-proto-root .bulletin-ctrl-btn[aria-pressed="true"], body.contrast #iloilo-proto-root .bulletin-ctrl-btn[aria-pressed="true"] {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .news-tabs button[aria-selected="true"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .news-tabs button[aria-selected="true"], html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #pulse-tabs button[aria-selected="true"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #pulse-tabs button[aria-selected="true"], html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #pulse-tabs button[aria-pressed="true"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #pulse-tabs button[aria-pressed="true"], html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .chips button[aria-pressed="true"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .chips button[aria-pressed="true"], html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tabs2 button[aria-selected="true"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tabs2 button[aria-selected="true"], html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .lang-toggle button[aria-pressed="true"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .lang-toggle button[aria-pressed="true"], html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .lang-toggle button.on, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .lang-toggle button.on, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bulletin-ctrl-btn[aria-pressed="true"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bulletin-ctrl-btn[aria-pressed="true"] {
   background: #F0C76E;
   color: #081224;
   border-color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .bt, body.contrast #iloilo-proto-root .bt, html.a11y-hc #iloilo-proto-root .news-btn, body.contrast #iloilo-proto-root .news-btn, html.a11y-hc #iloilo-proto-root .b2, body.contrast #iloilo-proto-root .b2, html.a11y-hc #iloilo-proto-root .hl .b2, body.contrast #iloilo-proto-root .hl .b2 {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bt, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bt, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .news-btn, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .news-btn, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .b2, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .b2, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .hl .b2, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .hl .b2 {
   background: #F0C76E;
   color: #081224;
   border-color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .bt:hover, body.contrast #iloilo-proto-root .bt:hover, html.a11y-hc #iloilo-proto-root .news-btn:hover, body.contrast #iloilo-proto-root .news-btn:hover, html.a11y-hc #iloilo-proto-root .b2:hover, body.contrast #iloilo-proto-root .b2:hover, html.a11y-hc #iloilo-proto-root .hl .b2:hover, body.contrast #iloilo-proto-root .hl .b2:hover {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .bt:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .bt:hover, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .news-btn:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .news-btn:hover, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .b2:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .b2:hover, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .hl .b2:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .hl .b2:hover {
   background: #F5D487;
   color: #081224;
 }
 
-html.a11y-hc #iloilo-proto-root .monogram, body.contrast #iloilo-proto-root .monogram {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .monogram, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .monogram {
   background: #1E355B;
   color: #F5D487;
   border-color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .leader-card.mayor .monogram, body.contrast #iloilo-proto-root .leader-card.mayor .monogram, html.a11y-hc #iloilo-proto-root .org-node--mayor .monogram, body.contrast #iloilo-proto-root .org-node--mayor .monogram {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .leader-card.mayor .monogram, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .leader-card.mayor .monogram, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-node--mayor .monogram, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-node--mayor .monogram {
   background: #F0C76E;
   color: #081224;
   border-color: #F4F7FC;
 }
 
-html.a11y-hc #iloilo-proto-root .tl::before, body.contrast #iloilo-proto-root .tl::before {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tl::before, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tl::before {
   background: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .tl .card::before, body.contrast #iloilo-proto-root .tl .card::before {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tl .card::before, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tl .card::before {
   background: #F0C76E;
   border-color: #081224;
 }
 
-html.a11y-hc #iloilo-proto-root .org-connectors, body.contrast #iloilo-proto-root .org-connectors, html.a11y-hc #iloilo-proto-root .org-connectors::before, body.contrast #iloilo-proto-root .org-connectors::before, html.a11y-hc #iloilo-proto-root .org-connectors--split::after, body.contrast #iloilo-proto-root .org-connectors--split::after {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-connectors, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-connectors, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-connectors::before, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-connectors::before, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-connectors--split::after, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-connectors--split::after {
   border-color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .org-connectors::before, body.contrast #iloilo-proto-root .org-connectors::before {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .org-connectors::before, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .org-connectors::before {
   background: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .media-tile, body.contrast #iloilo-proto-root .media-tile, html.a11y-hc #iloilo-proto-root .thumbs i, body.contrast #iloilo-proto-root .thumbs i {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .media-tile, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .media-tile, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .thumbs i, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .thumbs i {
   background: #182E52;
   color: #F4F7FC;
   border-color: #33507E;
 }
 
-html.a11y-hc #iloilo-proto-root #back-to-top, body.contrast #iloilo-proto-root #back-to-top, html.a11y-hc #iloilo-proto-root .back-to-top, body.contrast #iloilo-proto-root .back-to-top {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root #back-to-top, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root #back-to-top, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .back-to-top, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .back-to-top {
   background: #F0C76E;
   color: #081224;
   border: 2px solid #F4F7FC;
 }
 
-html.a11y-hc #iloilo-proto-root .tr-sidebar, body.contrast #iloilo-proto-root .tr-sidebar {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tr-sidebar, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tr-sidebar {
   background: #0B182E;
   border-color: #33507E;
 }
 
-html.a11y-hc #iloilo-proto-root .tr-nav a:hover, body.contrast #iloilo-proto-root .tr-nav a:hover, html.a11y-hc #iloilo-proto-root .tr-sidebar nav a:hover, body.contrast #iloilo-proto-root .tr-sidebar nav a:hover, html.a11y-hc #iloilo-proto-root .tr-link:hover, body.contrast #iloilo-proto-root .tr-link:hover, html.a11y-hc #iloilo-proto-root .tr-nav a.is-active, body.contrast #iloilo-proto-root .tr-nav a.is-active, html.a11y-hc #iloilo-proto-root .tr-sidebar nav a.is-active, body.contrast #iloilo-proto-root .tr-sidebar nav a.is-active, html.a11y-hc #iloilo-proto-root .tr-link.is-active, body.contrast #iloilo-proto-root .tr-link.is-active, html.a11y-hc #iloilo-proto-root .tr-sidebar a[aria-current="page"], body.contrast #iloilo-proto-root .tr-sidebar a[aria-current="page"] {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tr-nav a:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tr-nav a:hover, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tr-sidebar nav a:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tr-sidebar nav a:hover, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tr-link:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tr-link:hover, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tr-nav a.is-active, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tr-nav a.is-active, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tr-sidebar nav a.is-active, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tr-sidebar nav a.is-active, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tr-link.is-active, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tr-link.is-active, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tr-sidebar a[aria-current="page"], body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tr-sidebar a[aria-current="page"] {
   background: #1E355B;
   color: #F4F7FC;
   border-left-color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .tr-toggle, body.contrast #iloilo-proto-root .tr-toggle {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tr-toggle, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tr-toggle {
   background: #182E52;
   color: #F4F7FC;
   border-color: #4A6BA0;
 }
 
-html.a11y-hc #iloilo-proto-root .tr-toggle:hover, body.contrast #iloilo-proto-root .tr-toggle:hover {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .tr-toggle:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .tr-toggle:hover {
   background: #1E355B;
   border-color: #F0C76E;
   color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .emg-ico--alert, body.contrast #iloilo-proto-root .emg-ico--alert {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .emg-ico--alert, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .emg-ico--alert {
   background: #3B1820;
   color: #FF9E9E;
   border-color: #8C3B47;
 }
 
-html.a11y-hc #iloilo-proto-root .emg-ico--fire, body.contrast #iloilo-proto-root .emg-ico--fire {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .emg-ico--fire, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .emg-ico--fire {
   background: #3B2314;
   color: #FFB57A;
   border-color: #8C5530;
 }
 
-html.a11y-hc #iloilo-proto-root .emg-ico--police, body.contrast #iloilo-proto-root .emg-ico--police {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .emg-ico--police, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .emg-ico--police {
   background: #1E355B;
   color: #9EC2FF;
   border-color: #4A6BA0;
 }
 
-html.a11y-hc #iloilo-proto-root .emg-ico--med, body.contrast #iloilo-proto-root .emg-ico--med {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .emg-ico--med, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .emg-ico--med {
   background: #102D29;
   color: #6CE8A9;
   border-color: #2E6F5E;
 }
 
-html.a11y-hc #iloilo-proto-root .emg-ico--coast, body.contrast #iloilo-proto-root .emg-ico--coast {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .emg-ico--coast, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .emg-ico--coast {
   background: #122E3D;
   color: #7FD4F2;
   border-color: #36718E;
 }
 
-html.a11y-hc #iloilo-proto-root .emg-phone-ico, body.contrast #iloilo-proto-root .emg-phone-ico {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .emg-phone-ico, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .emg-phone-ico {
   color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .cn--link:hover, body.contrast #iloilo-proto-root .cn--link:hover, html.a11y-hc #iloilo-proto-root .cn--link:focus-visible, body.contrast #iloilo-proto-root .cn--link:focus-visible {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .cn--link:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .cn--link:hover, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .cn--link:focus-visible, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .cn--link:focus-visible {
   background: #182E52;
   border-color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .profile-hero, body.contrast #iloilo-proto-root .profile-hero {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .profile-hero, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .profile-hero {
   background: #122340;
   color: #F4F7FC;
   border: 1px solid #33507E;
 }
 
-html.a11y-hc #iloilo-proto-root .profile-avatar, body.contrast #iloilo-proto-root .profile-avatar {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .profile-avatar, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .profile-avatar {
   background: #1E355B;
   color: #F5D487;
   border-color: #F0C76E;
   box-shadow: 0 0 0 3px #182E52;
 }
 
-html.a11y-hc #iloilo-proto-root .profile-meta h2, body.contrast #iloilo-proto-root .profile-meta h2 {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .profile-meta h2, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .profile-meta h2 {
   color: #F4F7FC;
 }
 
-html.a11y-hc #iloilo-proto-root .profile-meta p, body.contrast #iloilo-proto-root .profile-meta p {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .profile-meta p, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .profile-meta p {
   color: #D8E2F2;
 }
 
-html.a11y-hc #iloilo-proto-root .profile-detail-list li, body.contrast #iloilo-proto-root .profile-detail-list li {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .profile-detail-list li, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .profile-detail-list li {
   border-bottom-color: #33507E;
   color: #D8E2F2;
 }
 
-html.a11y-hc #iloilo-proto-root .profile-detail-list li strong, body.contrast #iloilo-proto-root .profile-detail-list li strong, html.a11y-hc #iloilo-proto-root .profile-detail-list li dt, body.contrast #iloilo-proto-root .profile-detail-list li dt, html.a11y-hc #iloilo-proto-root .profile-detail-list li a, body.contrast #iloilo-proto-root .profile-detail-list li a {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .profile-detail-list li strong, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .profile-detail-list li strong, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .profile-detail-list li dt, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .profile-detail-list li dt, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .profile-detail-list li a, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .profile-detail-list li a {
   color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .map-card, body.contrast #iloilo-proto-root .map-card {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .map-card, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .map-card {
   background: #122340;
   border-color: #33507E;
 }
 
-html.a11y-hc #iloilo-proto-root .map-card h3, body.contrast #iloilo-proto-root .map-card h3 {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .map-card h3, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .map-card h3 {
   color: #F4F7FC;
 }
 
-html.a11y-hc #iloilo-proto-root .map-card p, body.contrast #iloilo-proto-root .map-card p {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .map-card p, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .map-card p {
   color: #C4D1E6;
 }
 
-html.a11y-hc #iloilo-proto-root .map-frame, body.contrast #iloilo-proto-root .map-frame {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .map-frame, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .map-frame {
   border-color: #33507E;
   background: #0C1A32;
 }
 
-html.a11y-hc #iloilo-proto-root .fb-contact-card, body.contrast #iloilo-proto-root .fb-contact-card {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .fb-contact-card, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .fb-contact-card {
   background: #122340;
   border-color: #33507E;
   color: #F4F7FC;
 }
 
-html.a11y-hc #iloilo-proto-root .fb-contact-card:hover, body.contrast #iloilo-proto-root .fb-contact-card:hover, html.a11y-hc #iloilo-proto-root .fb-contact-card:focus-visible, body.contrast #iloilo-proto-root .fb-contact-card:focus-visible {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .fb-contact-card:hover, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .fb-contact-card:hover, html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .fb-contact-card:focus-visible, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .fb-contact-card:focus-visible {
   background: #182E52;
   border-color: #F0C76E;
 }
 
-html.a11y-hc #iloilo-proto-root .fb-contact-card > svg, body.contrast #iloilo-proto-root .fb-contact-card > svg {
+html[data-iloilo-theme="dark"]:not(.gwt-hc-active) #iloilo-proto-root .fb-contact-card > svg, body.iloilo-dark-mode:not(.contrast) #iloilo-proto-root .fb-contact-card > svg {
   color: #F0C76E;
 }
 
