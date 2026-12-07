@@ -452,3 +452,204 @@ body.admin-bar #off-canvas-container {
     font-size: 0.8rem;
   }
 }
+
+/* ==========================================================================
+   Skip Links & Auto-Seeded Masthead Flex Alignment
+   ========================================================================== */
+#accessibility-shortcuts,
+#accessibility-shortcuts ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#accessibility-shortcuts {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: 100000;
+}
+
+#accessibility-shortcuts:focus-within,
+#accessibility-shortcuts a:focus {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  background: #0E2447;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(14, 36, 71, 0.28);
+  outline: 3px solid #E7C885;
+  outline-offset: 2px;
+}
+
+body.admin-bar #accessibility-shortcuts:focus-within,
+body.admin-bar #accessibility-shortcuts a:focus {
+  top: 48px;
+}
+
+.container-masthead {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid rgba(14, 36, 71, 0.1);
+  padding: 14px 20px;
+}
+
+.container-masthead > .row {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.container-masthead > .row::before,
+.container-masthead > .row::after {
+  display: none !important;
+  content: none !important;
+}
+
+.container-masthead > .row > .columns {
+  float: none !important;
+  padding-left: 0;
+  padding-right: 0;
+  width: auto;
+}
+
+.container-masthead > .row > .columns:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.container-masthead > .row > .columns:not(:first-child) {
+  flex: 0 0 auto;
+  margin-left: auto;
+  text-align: right;
+}
+
+.container-masthead h1.logo {
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+}
+
+.container-masthead h1.logo a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #0E2447;
+}
+
+#textlogo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+}
+
+#textlogo-image {
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#textlogo-image img,
+.container-masthead h1.logo img {
+  width: 68px;
+  height: 68px;
+  max-height: 68px;
+  object-fit: contain;
+  display: block;
+}
+
+#textlogo-inner-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+#agency-heading {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8C631E;
+  line-height: 1.2;
+}
+
+#agency-name {
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: #0E2447;
+  line-height: 1.18;
+}
+
+#agency-tagline {
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: #4A5568;
+  line-height: 1.35;
+}
+
+#pst-container {
+  text-align: right;
+  color: #0E2447;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+#pst-container #pst-time {
+  font-weight: 700;
+  color: #0E2447;
+}
+
+@media screen and (max-width: 768px) {
+  .container-masthead {
+    padding: 12px 14px;
+  }
+
+  .container-masthead > .row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .container-masthead > .row > .columns:not(:first-child) {
+    width: 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  #textlogo-image,
+  #textlogo-image img,
+  .container-masthead h1.logo img {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+  }
+
+  #agency-name {
+    font-size: 1.08rem;
+  }
+
+  #pst-container {
+    text-align: left;
+    white-space: normal;
+  }
+}

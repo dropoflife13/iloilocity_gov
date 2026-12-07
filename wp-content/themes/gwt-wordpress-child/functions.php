@@ -91,6 +91,64 @@ function iloilocity_enqueue_child_assets() {
 add_action( 'wp_enqueue_scripts', 'iloilocity_enqueue_child_assets', 20 );
 
 /**
- * Load Iloilo City REST API endpoints stub.
+ * Enqueue the scoped Iloilo City prototype styles and ES6 module script on the front page only.
+ */
+function iloilocity_enqueue_front_page_prototype() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+
+	wp_enqueue_style(
+		'iloilocity-proto-fonts',
+		'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+		array(),
+		null
+	);
+
+	$proto_css_rel = 'assets/prototype/styles/prototype-scoped.css';
+	wp_enqueue_style(
+		'iloilocity-proto-css',
+		get_stylesheet_directory_uri() . '/' . $proto_css_rel,
+		array( 'iloilocity-overrides-a11y', 'iloilocity-proto-fonts' ),
+		iloilocity_asset_version( $proto_css_rel )
+	);
+
+	$proto_js_rel = 'assets/prototype/src/main.js';
+	wp_enqueue_script(
+		'iloilocity-proto-main',
+		get_stylesheet_directory_uri() . '/' . $proto_js_rel,
+		array(),
+		iloilocity_asset_version( $proto_js_rel ),
+		true
+	);
+
+	$proto_base_url = esc_url_raw( get_stylesheet_directory_uri() . '/assets/prototype' );
+	wp_add_inline_script(
+		'iloilocity-proto-main',
+		'window.ILOILO_PROTO_BASE = ' . wp_json_encode( $proto_base_url ) . ';',
+		'before'
+	);
+}
+add_action( 'wp_enqueue_scripts', 'iloilocity_enqueue_front_page_prototype', 30 );
+
+/**
+ * Output type="module" on the front-page prototype ES6 module entry script.
+ *
+ * @param string $tag    The generated script tag HTML.
+ * @param string $handle The registered script handle.
+ * @param string $src    The script source URL.
+ * @return string
+ */
+function iloilocity_proto_script_module_type( $tag, $handle, $src ) {
+	if ( 'iloilocity-proto-main' !== $handle ) {
+		return $tag;
+	}
+	return '<script type="module" src="' . esc_url( $src ) . '" id="' . esc_attr( $handle ) . '-js"></script>' . "\n";
+}
+add_filter( 'script_loader_tag', 'iloilocity_proto_script_module_type', 10, 3 );
+
+/**
+ * Load Iloilo City REST API endpoints stub and GWT auto-setup.
  */
 require_once get_stylesheet_directory() . '/inc/rest-api.php';
+require_once get_stylesheet_directory() . '/inc/auto-setup.php';
