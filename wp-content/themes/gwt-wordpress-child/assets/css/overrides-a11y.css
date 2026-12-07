@@ -330,7 +330,33 @@ body.contrast #main-nav #accessibility-button + ul.menu li a i.fa {
 
 #tp-seal,
 #foi-logo {
-  max-width: 140px;
+  max-width: 160px;
+  width: 160px;
   height: auto;
   display: inline-block;
+}
+
+/* Keep Accessibility Statement modal (#a11y-modal) cleanly above fixed #main-nav and WP admin bar */
+.reveal-overlay {
+  z-index: 100050 !important;
+  background-color: rgba(11, 27, 54, 0.58) !important;
+}
+
+#a11y-modal {
+  z-index: 100060 !important;
+  top: 76px !important;
+  max-height: calc(100vh - 104px) !important;
+  overflow-y: auto !important;
+  border-radius: 12px !important;
+  padding: 28px 24px 24px !important;
+  box-shadow: 0 24px 64px rgba(11, 27, 54, 0.34) !important;
+}
+
+#a11y-modal .close-button {
+  top: 10px !important;
+  right: 14px !important;
+  z-index: 100070 !important;
+  color: #0E2447 !important;
+  font-size: 1.8rem !important;
+  line-height: 1 !important;
 }

@@ -31,7 +31,7 @@ function iloilocity_seed_govph_options() {
 		'govph_logo_enable'       => '0',
 		'govph_logo'              => $seal_url,
 		'govph_agency_name'       => 'City Government of Iloilo',
-		'govph_agency_tagline'    => 'Pamilyang Ilonggo, ang una kag sentro sa aton nga serbisyo',
+		'govph_agency_tagline'    => '',
 		'govph_logo_position'     => 'left',
 		'govph_header_font_color' => '#0E2447',
 		'govph_headercolor'       => '#FFFFFF',
@@ -64,6 +64,11 @@ function iloilocity_seed_govph_options() {
 			$existing[ $key ] = $value;
 			$updated          = true;
 		}
+	}
+
+	if ( isset( $existing['govph_agency_tagline'] ) && false !== strpos( (string) $existing['govph_agency_tagline'], 'Pamilyang Ilonggo' ) ) {
+		$existing['govph_agency_tagline'] = '';
+		$updated                          = true;
 	}
 
 	if ( $updated ) {
@@ -222,7 +227,7 @@ function iloilocity_run_auto_setup() {
 	iloilocity_seed_govph_options();
 	iloilocity_seed_starter_pages();
 	iloilocity_seed_primary_menu();
-	update_option( 'iloilocity_gwt_seeded_v4', '1', false );
+	update_option( 'iloilocity_gwt_seeded_v5', '1', false );
 }
 add_action( 'after_switch_theme', 'iloilocity_run_auto_setup' );
 
@@ -230,7 +235,7 @@ add_action( 'after_switch_theme', 'iloilocity_run_auto_setup' );
  * Trigger once on init for already-active LocalWP or staging installs.
  */
 function iloilocity_maybe_run_auto_setup() {
-	if ( '1' === get_option( 'iloilocity_gwt_seeded_v4' ) ) {
+	if ( '1' === get_option( 'iloilocity_gwt_seeded_v5' ) ) {
 		return;
 	}
 	iloilocity_run_auto_setup();

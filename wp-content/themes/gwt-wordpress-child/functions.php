@@ -141,7 +141,20 @@ function iloilocity_enqueue_front_page_prototype() {
 add_action( 'wp_enqueue_scripts', 'iloilocity_enqueue_front_page_prototype', 30 );
 
 /**
- * Output type="module" on the front-page prototype ES6 module entry script.
+ * Output the official Iloilo City seal favicon and early window.ILOILO_PROTO_BASE in <head>.
+ */
+function iloilocity_output_head_assets() {
+	$seal_url       = get_stylesheet_directory_uri() . '/assets/prototype/assets/iloilo-city-seal.png';
+	$proto_base_url = get_stylesheet_directory_uri() . '/assets/prototype';
+	echo '<link rel="icon" type="image/png" href="' . esc_url( $seal_url ) . '">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . esc_url( $seal_url ) . '">' . "\n";
+	echo '<script>window.ILOILO_PROTO_BASE = ' . wp_json_encode( esc_url_raw( $proto_base_url ) ) . ';</script>' . "\n";
+}
+add_action( 'wp_head', 'iloilocity_output_head_assets', 2 );
+
+/**
+ * Output type="module" on the front-page prototype ES6 module entry script
+ * while preserving any inline before/after scripts attached by WordPress.
  *
  * @param string $tag    The generated script tag HTML.
  * @param string $handle The registered script handle.
@@ -152,7 +165,10 @@ function iloilocity_proto_script_module_type( $tag, $handle, $src ) {
 	if ( 'iloilocity-proto-main' !== $handle ) {
 		return $tag;
 	}
-	return '<script type="module" src="' . esc_url( $src ) . '" id="' . esc_attr( $handle ) . '-js"></script>' . "\n";
+	if ( false !== strpos( $tag, 'type="module"' ) || false !== strpos( $tag, "type='module'" ) ) {
+		return $tag;
+	}
+	return str_replace( ' src=', ' type="module" src=', $tag );
 }
 add_filter( 'script_loader_tag', 'iloilocity_proto_script_module_type', 10, 3 );
 

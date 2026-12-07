@@ -37,7 +37,6 @@ get_header();
 						<span class="hero-agency-text">
 							<span class="hero-agency-republic">Republic of the Philippines</span>
 							<span class="hero-agency-name">City Government of Iloilo</span>
-							<span class="hero-agency-tagline">Pamilyang Ilonggo, ang una kag sentro sa aton nga serbisyo</span>
 						</span>
 					</a>
 					<div class="hero-pst-box" aria-label="Philippine Standard Time">

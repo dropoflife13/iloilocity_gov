@@ -44,6 +44,17 @@ if ( 'seal' === $wp_route ) :
 				</a>
 				<p><strong>Freedom of Information</strong><br><small>Request public records at foi.gov.ph</small></p>
 			</div>
+			<nav class="wp-dict-nav" aria-label="Transparency Quick Access">
+				<div class="wp-dict-nav-hd">
+					<strong>Quick Access</strong>
+					<span>Transparency sections</span>
+				</div>
+				<a class="wp-dict-nav-link is-active" href="<?php echo esc_url( home_url( '/transparency-seal/' ) ); ?>" aria-current="page">Transparency Seal</a>
+				<a class="wp-dict-nav-link" href="<?php echo esc_url( home_url( '/#lgsf' ) ); ?>">Full Disclosure / LGSF</a>
+				<a class="wp-dict-nav-link" href="<?php echo esc_url( home_url( '/citizens-charter/' ) ); ?>">Citizen’s Charter</a>
+				<a class="wp-dict-nav-link" href="<?php echo esc_url( home_url( '/bids-and-awards-committee/' ) ); ?>">Bids and Awards Committee</a>
+				<a class="wp-dict-nav-link" href="<?php echo esc_url( home_url( '/#ppp' ) ); ?>">Public-Private Partnership</a>
+			</nav>
 		</aside>
 		<div id="iloilo-proto-root">
 			<main id="app" tabindex="-1">

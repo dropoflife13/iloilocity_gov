@@ -498,3 +498,100 @@ body.contrast .wp-dict-sidebar .widget {
   background-color: #000000 !important;
   border-color: #FFFFFF !important;
 }
+
+/* Smooth GPU-composited page transition */
+@keyframes wp-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#main-content,
+#iloilo-proto-root .view:not([hidden]) {
+  animation: wp-page-enter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main-content,
+  #iloilo-proto-root .view:not([hidden]) {
+    animation: none !important;
+  }
+}
+
+/* Transparency Seal Quick Access Sidebar Navigation */
+.wp-dict-sidebar {
+  position: sticky;
+  top: 76px;
+  align-self: flex-start;
+}
+
+body.admin-bar .wp-dict-sidebar {
+  top: 108px;
+}
+
+.wp-dict-nav {
+  background: #0E2447;
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 10px 24px rgba(14, 36, 71, 0.14);
+}
+
+.wp-dict-nav-hd {
+  padding: 0 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  margin-bottom: 4px;
+}
+
+.wp-dict-nav-hd strong {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #E7C885;
+}
+
+.wp-dict-nav-hd span {
+  display: block;
+  font-size: 0.82rem;
+  color: rgba(244, 247, 252, 0.82);
+}
+
+.wp-dict-nav-link {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #F4F7FC !important;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.wp-dict-nav-link:hover,
+.wp-dict-nav-link:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF !important;
+}
+
+.wp-dict-nav-link.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  border-left-color: #E7C885;
+  color: #FFFFFF !important;
+  font-weight: 700;
+}
+
+@media screen and (max-width: 900px) {
+  .wp-dict-sidebar {
+    position: static;
+  }
+}
