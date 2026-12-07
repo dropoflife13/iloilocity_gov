@@ -1,0 +1,45 @@
+# WordPress core files
+wp-admin/
+wp-includes/
+wp-*.php
+xmlrpc.php
+readme.html
+license.txt
+wp-config.php
+
+# WordPress runtime & generated content
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backup-db/
+wp-content/advanced-cache.php
+wp-content/wp-cache-config.php
+
+# Parent theme reference copy & build artifacts
+_ref-gwt-parent/
+dist/
+node_modules/
+*.sql
+*.sql.gz
+*.zip
+
+# Keep child theme & CI workflow tracked
+!wp-content/
+!wp-content/themes/
+!wp-content/themes/gwt-wordpress-child/
+!.github/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+~$*
+
+# Internal notes, AI agent configs, and legacy backups
+GEMINI.md
+agents/
+docs/
+ILOILO-CITY-FEEDBACK-MANUSCRIPT.md
+iloilocity-website-review.md
+prototype-v7.html
+/styles.css
+/js/

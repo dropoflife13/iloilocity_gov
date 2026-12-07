@@ -1,0 +1,14 @@
+/*
+ * Theme Name:   Iloilo City Government (GWT Child)
+ * Theme URI:    https://iloilocity.gov.ph/
+ * Description:  DICT-compliant Government Website Template (GWT 27.0.0) child theme for the City Government of Iloilo. Preserves all mandatory GOVPH, PST, Transparency Seal, FOI, and accessibility hooks while fixing header clipping, dropdown wrapping, Accessibility menu positioning, and search result contrast.
+ * Author:       City Government of Iloilo Digital Team
+ * Author URI:   https://iloilocity.gov.ph/
+ * Template:     gwt-wordpress-27.0.0
+ * Version:      1.0.0
+ * License:      MIT License
+ * License URI:  https://opensource.org/licenses/MIT
+ * Text Domain:  gwt-wordpress-child
+ */
+
+/* Child theme overrides are modularized under assets/css/ and enqueued via functions.php. */

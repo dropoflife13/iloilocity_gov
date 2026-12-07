@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>City Government of Iloilo</title>
+  <meta name="description" content="Official digital portal of the City Government of Iloilo. Access citizen services, business permits, transparency records, procurement notices, and civic updates.">
+  <meta name="theme-color" content="#0E2447">
+  <link rel="canonical" href="https://iloilocity.gov.ph/">
+  <link rel="icon" type="image/png" href="assets/iloilo-city-seal.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="City Government of Iloilo — Official Portal">
+  <meta property="og:description" content="Official digital portal of the City Government of Iloilo. Access citizen services, business permits, transparency records, procurement notices, and civic updates.">
+  <meta property="og:url" content="https://iloilocity.gov.ph/">
+  <meta property="og:image" content="https://iloilocity.gov.ph/assets/hero-city-hall.jpg">
+  <meta property="og:locale" content="en_PH">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="City Government of Iloilo — Official Portal">
+  <meta name="twitter:description" content="Official digital portal of the City Government of Iloilo. Access citizen services, business permits, transparency records, procurement notices, and civic updates.">
+  <meta name="twitter:image" content="https://iloilocity.gov.ph/assets/hero-city-hall.jpg">
+  <link rel="preload" as="image" href="assets/hero-city-hall.jpg" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/home.css">
+  <link rel="stylesheet" href="styles/pages.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GovernmentOrganization",
+    "name": "City Government of Iloilo",
+    "url": "https://iloilocity.gov.ph/",
+    "logo": "https://iloilocity.gov.ph/assets/iloilo-city-seal.png",
+    "telephone": "+63-33-333-1111",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Iloilo City Hall, Plaza Libertad",
+      "addressLocality": "Iloilo City",
+      "postalCode": "5000",
+      "addressCountry": "PH"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#app">Skip to main content</a>
+
+  <div data-component="components/gov-bar.html"></div>
+  <div data-component="components/header.html"></div>
+
+  <main id="app" tabindex="-1">
+    <div class="view" data-v="home">
+      <div data-component="components/hero.html"></div>
+      <div data-component="components/bulletin.html"></div>
+      <div data-component="components/officials.html"></div>
+      <div data-component="components/news.html"></div>
+      <div data-component="components/bantay.html"></div>
+      <div data-component="components/services.html"></div>
+    </div>
+
+    <div class="view" data-v="sub" id="sub-view" hidden></div>
+  </main>
+
+  <div data-component="components/footer.html"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

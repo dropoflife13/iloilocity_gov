@@ -1,0 +1,79 @@
+name: WordPress Child Theme CI
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  lint-and-package:
+    name: Lint PHP & Package Child Theme
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+
+      - name: Lint child theme PHP files
+        run: |
+          find wp-content/themes/gwt-wordpress-child -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Package installable gwt-wordpress-child.zip
+        run: |
+          cd wp-content/themes
+          zip -r "${{ github.workspace }}/gwt-wordpress-child.zip" gwt-wordpress-child -x "*.DS_Store"
+          unzip -l "${{ github.workspace }}/gwt-wordpress-child.zip"
+
+      - name: Upload child theme artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gwt-wordpress-child
+          path: gwt-wordpress-child.zip
+          retention-days: 30
+
+  # ---------------------------------------------------------------------------
+  # Optional SFTP/SSH Deploy Job (uncomment and configure repository secrets)
+  # Required GitHub Secrets:
+  #   - WP_SFTP_HOST   : Production server hostname or IP
+  #   - WP_SFTP_USER   : SFTP/SSH deployment username
+  #   - WP_SFTP_KEY    : Private SSH key (PEM/OpenSSH format)
+  #   - WP_THEME_PATH  : Remote themes path (e.g. /var/www/html/wp-content/themes)
+  # ---------------------------------------------------------------------------
+  # deploy-sftp:
+  #   name: Deploy Child Theme via SFTP/SSH
+  #   needs: lint-and-package
+  #   if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: Download packaged child theme artifact
+  #       uses: actions/download-artifact@v4
+  #       with:
+  #         name: gwt-wordpress-child
+  #
+  #     - name: Deploy gwt-wordpress-child via rsync over SSH
+  #       env:
+  #         WP_SFTP_HOST: ${{ secrets.WP_SFTP_HOST }}
+  #         WP_SFTP_USER: ${{ secrets.WP_SFTP_USER }}
+  #         WP_SFTP_KEY: ${{ secrets.WP_SFTP_KEY }}
+  #         WP_THEME_PATH: ${{ secrets.WP_THEME_PATH }}
+  #       run: |
+  #         mkdir -p ~/.ssh
+  #         printf '%s\n' "$WP_SFTP_KEY" > ~/.ssh/deploy_key
+  #         chmod 600 ~/.ssh/deploy_key
+  #         ssh-keyscan -H "$WP_SFTP_HOST" >> ~/.ssh/known_hosts
+  #         unzip -q gwt-wordpress-child.zip -d /tmp/deploy-theme
+  #         rsync -avz --delete \
+  #           -e "ssh -i ~/.ssh/deploy_key" \
+  #           /tmp/deploy-theme/gwt-wordpress-child/ \
+  #           "${WP_SFTP_USER}@${WP_SFTP_HOST}:${WP_THEME_PATH%/}/gwt-wordpress-child/"
+  #         rm -f ~/.ssh/deploy_key

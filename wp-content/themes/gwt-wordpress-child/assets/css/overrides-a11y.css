@@ -1,0 +1,316 @@
+/* ==========================================================================
+   ILOILO CITY GOVERNMENT (GWT-WORDPRESS 27.0.0 CHILD THEME)
+   Accessibility Positioning, Button Labels, Mobile Restoration & Monochrome Footer
+   Preserves native GWT hooks: body.contrast (a11y-contrast.css),
+   body.desaturated (a11y-desaturate.css), body.fontsize (a11y-fontsize.css)
+   ========================================================================== */
+
+/* 1. Accessibility Dropdown Positioning — Never Overlap #pst-container */
+#main-nav .top-bar-right > ul > li:has(#accessibility-button),
+#main-nav .top-bar-right > ul > li.gwt-a11y-item {
+  position: relative;
+}
+
+#accessibility-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 12px;
+  margin: 4px 6px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  color: #0E2447;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+#accessibility-button:hover,
+#accessibility-button:focus-visible,
+#accessibility-button[aria-expanded="true"] {
+  background-color: #EFF4FB;
+  border-color: #0E2447;
+  color: #0E2447;
+}
+
+#accessibility-button:focus-visible {
+  outline: 2px solid #0E2447;
+  outline-offset: 2px;
+}
+
+#accessibility-button .fa {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* Anchor menu cleanly downward right-aligned within header chrome without floating over PST text */
+#main-nav #accessibility-button + ul.menu,
+#main-nav #accessibility-button + ul.is-dropdown-submenu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  left: auto;
+  min-width: 240px;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 24px));
+  padding: 8px;
+  margin: 0;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+  z-index: 1050;
+  list-style: none;
+}
+
+/* Allow js-dropdown-active / is-active / open / is-open / focus-within to display cleanly without sticking over PST */
+#main-nav li:has(#accessibility-button):not(.open):not(.is-active):not(.is-open):not(.opens-left):not(.opens-right):not(:focus-within) > ul.menu:not(.js-dropdown-active) {
+  display: none;
+}
+
+#main-nav li:has(#accessibility-button).open > ul.menu,
+#main-nav li:has(#accessibility-button).is-active > ul.menu,
+#main-nav li:has(#accessibility-button).is-open > ul.menu,
+#main-nav li:has(#accessibility-button):focus-within > ul.menu,
+#main-nav #accessibility-button[aria-expanded="true"] + ul.menu {
+  display: block;
+}
+
+/* 2. Visible Text Labels & Tooltips for Icon-Only GWT Accessibility Buttons
+   Targets native GWT #accessibility-statement, #accessibility-contrast,
+   #accessibility-skip-content, #accessibility-skip-footer, #accessibility-grayscale, #accessibility-fontsize */
+#main-nav #accessibility-button + ul.menu li {
+  display: block;
+  width: 100%;
+  margin: 0 0 4px;
+  border: 0;
+}
+
+#main-nav #accessibility-button + ul.menu li:last-child {
+  margin-bottom: 0;
+}
+
+#main-nav #accessibility-button + ul.menu li a,
+#main-nav #accessibility-button + ul.menu li button,
+.gwt-mobile-a11y a,
+.gwt-mobile-a11y button {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px !important;
+  line-height: 1.35 !important;
+  border-radius: 6px;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: #111827 !important;
+  background-color: transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+#main-nav #accessibility-button + ul.menu li a:hover,
+#main-nav #accessibility-button + ul.menu li a:focus-visible,
+#main-nav #accessibility-button + ul.menu li button:hover,
+#main-nav #accessibility-button + ul.menu li button:focus-visible,
+.gwt-mobile-a11y a:hover,
+.gwt-mobile-a11y button:hover {
+  background-color: #EFF4FB !important;
+  border-color: #BFDBFE;
+  color: #0E2447 !important;
+}
+
+#main-nav #accessibility-button + ul.menu li a.active,
+#main-nav #accessibility-button + ul.menu li a[aria-checked="true"],
+.gwt-mobile-a11y a.active,
+.gwt-mobile-a11y a[aria-checked="true"] {
+  background-color: #0E2447 !important;
+  border-color: #0E2447;
+  color: #FFFFFF !important;
+}
+
+#main-nav #accessibility-button + ul.menu li a i.fa,
+#main-nav #accessibility-button + ul.menu li button i.fa,
+.gwt-mobile-a11y a i.fa,
+.gwt-mobile-a11y button i.fa {
+  width: 20px;
+  text-align: center;
+  font-size: 1rem;
+  flex: 0 0 20px;
+  color: #0E2447;
+}
+
+#main-nav #accessibility-button + ul.menu li a.active i.fa,
+#main-nav #accessibility-button + ul.menu li a[aria-checked="true"] i.fa {
+  color: #FFFFFF;
+}
+
+/* Reveal built-in .show-for-sr labels inside the accessibility menu only when JS hasn't injected .gwt-a11y-label */
+#main-nav #accessibility-button + ul.menu li a:not(:has(.gwt-a11y-label)) .show-for-sr,
+.gwt-a11y-label {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  clip: auto !important;
+  clip-path: none !important;
+  white-space: nowrap !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+/* Accessible hover/focus tooltip support for icon controls */
+.gwt-a11y-tooltip,
+.gwt-a11y-item[data-a11y-tooltip] {
+  position: relative;
+}
+
+.gwt-a11y-tooltip[data-a11y-tooltip]:hover::after,
+.gwt-a11y-tooltip[data-a11y-tooltip]:focus-visible::after,
+.gwt-a11y-item[data-a11y-tooltip]:focus-visible::after {
+  content: attr(data-a11y-tooltip);
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: #0E2447;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1060;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+}
+
+/* 3. Hide Empty Auxiliary Menu Headings (:empty + Empty #aux-offmenu) */
+#aux-offmenu:empty,
+#aux-offmenu:last-child,
+#aux-offmenu.is-empty,
+#aux-main ul:empty,
+#auxiliary:has(nav > ul:empty),
+#offCanvasRight .list-item:empty,
+.widget-title:empty,
+.widgettitle:empty,
+.aux-heading:empty {
+  display: none !important;
+}
+
+/* 4. Restore Accessibility Controls on Mobile Viewports (320px - 430px) */
+#off-canvas-container .title-bar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.gwt-mobile-a11y-trigger,
+#mobile-accessibility-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 4px 10px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  color: #0E2447;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.gwt-mobile-a11y {
+  padding: 10px 12px;
+  border-top: 1px solid #E5E7EB;
+  background-color: #F8FAFC;
+}
+
+.gwt-mobile-a11y-heading {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+@media screen and (max-width: 430px) {
+  #off-canvas-container {
+    padding-inline: 10px;
+  }
+
+  #offCanvasRight {
+    max-width: min(290px, 86vw);
+  }
+
+  .gwt-mobile-a11y a,
+  .gwt-mobile-a11y button {
+    font-size: 0.85rem !important;
+    min-height: 44px;
+    white-space: normal;
+  }
+}
+
+/* 5. Respect GWT High Contrast, Grayscale & Font-Size Modes + Monochrome Footer */
+body.contrast #main-nav,
+body.contrast #off-canvas-container,
+body.contrast #main-nav #accessibility-button + ul.menu {
+  background-color: #000000 !important;
+  border-color: #FFFFFF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.contrast #accessibility-button {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+}
+
+body.contrast #main-nav #accessibility-button + ul.menu li a,
+body.contrast #main-nav #accessibility-button + ul.menu li a i.fa {
+  color: #FFFFFF !important;
+}
+
+/* Monochrome Government Standard Footer Compliance */
+#footer {
+  background-color: #2B2B2B;
+  color: #E5E7EB;
+  border-top: 1px solid #3F3F46;
+}
+
+#footer a {
+  color: #F3F4F6;
+}
+
+#footer a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+#gwt-standard-footer {
+  filter: grayscale(100%);
+  -webkit-filter: grayscale(100%);
+  margin-top: 0;
+}
+
+#tp-seal,
+#foi-logo {
+  max-width: 140px;
+  height: auto;
+  display: inline-block;
+}
