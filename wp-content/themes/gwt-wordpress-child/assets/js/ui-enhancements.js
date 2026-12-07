@@ -196,10 +196,199 @@
     );
   }
 
+  function getTargetNavGroup(pathname, hash) {
+    var path = String(pathname || "/").toLowerCase();
+    var rawHash = String(hash || "").toLowerCase();
+    var hashKey = rawHash.replace(/^#/, "").split("?")[0].trim();
+
+    if (
+      hashKey === "governance" ||
+      hashKey === "departments" ||
+      hashKey === "councilors" ||
+      hashKey === "committees" ||
+      hashKey === "official"
+    ) {
+      return "governance";
+    }
+    if (hashKey === "bac" || hashKey === "ppp" || hashKey === "lgsf") {
+      return "procurement";
+    }
+    if (hashKey === "seal") {
+      return "transparency";
+    }
+    if (
+      hashKey === "services" ||
+      hashKey === "permits" ||
+      hashKey === "obo" ||
+      hashKey === "charter"
+    ) {
+      return "services";
+    }
+    if (hashKey === "contact") {
+      return "contact";
+    }
+    if (
+      hashKey === "officials" ||
+      hashKey === "news" ||
+      hashKey === "bantay" ||
+      hashKey === "hero" ||
+      hashKey === "bulletin"
+    ) {
+      return "home";
+    }
+
+    if (path.indexOf("/bids-and-awards-committee") !== -1) return "procurement";
+    if (path.indexOf("/transparency-seal") !== -1) return "transparency";
+    if (
+      path.indexOf("/business-permit") !== -1 ||
+      path.indexOf("/citizens-charter") !== -1
+    ) {
+      return "services";
+    }
+    if (path.indexOf("/contact-us") !== -1) return "contact";
+
+    return "home";
+  }
+
+  function matchNavGroupForItem(li, group) {
+    var directLink = null;
+    for (var i = 0; i < li.children.length; i += 1) {
+      if (li.children[i].tagName === "A") {
+        directLink = li.children[i];
+        break;
+      }
+    }
+    if (!directLink) return false;
+
+    var label = (directLink.textContent || "").trim().toLowerCase();
+    var href = (directLink.getAttribute("href") || "").toLowerCase();
+
+    if (group === "home") {
+      return label === "home" || (href !== "" && href.slice(-1) === "/" && href.indexOf("#") === -1);
+    }
+    if (group === "governance") {
+      return label.indexOf("governance") !== -1 || href.indexOf("#governance") !== -1;
+    }
+    if (group === "transparency") {
+      return (
+        label.indexOf("transparency") !== -1 ||
+        href.indexOf("transparency-seal") !== -1 ||
+        href.indexOf("#seal") !== -1
+      );
+    }
+    if (group === "procurement") {
+      return (
+        label.indexOf("procurement") !== -1 ||
+        href.indexOf("bids-and-awards-committee") !== -1 ||
+        href.indexOf("#bac") !== -1
+      );
+    }
+    if (group === "services") {
+      return (
+        label.indexOf("services") !== -1 ||
+        href.indexOf("#services") !== -1 ||
+        href.indexOf("business-permit") !== -1 ||
+        href.indexOf("citizens-charter") !== -1
+      );
+    }
+    if (group === "contact") {
+      return (
+        label.indexOf("contact") !== -1 ||
+        href.indexOf("contact-us") !== -1 ||
+        href.indexOf("#contact") !== -1
+      );
+    }
+    return false;
+  }
+
+  function syncWordPressNavActive(overrideHash) {
+    var mainNav = document.getElementById("main-nav");
+    if (!mainNav) return;
+
+    var activeHash =
+      typeof overrideHash === "string" ? overrideHash : window.location.hash;
+    var group = getTargetNavGroup(window.location.pathname, activeHash);
+
+    var allItems = mainNav.querySelectorAll("li");
+    for (var i = 0; i < allItems.length; i += 1) {
+      allItems[i].classList.remove("is-wp-active", "current-menu-item");
+    }
+
+    var allLinks = mainNav.querySelectorAll("a[aria-current]");
+    for (var j = 0; j < allLinks.length; j += 1) {
+      allLinks[j].removeAttribute("aria-current");
+    }
+
+    var topItems = mainNav.querySelectorAll(
+      ".top-bar-left > ul > li, .top-bar-right > ul > li"
+    );
+    for (var k = 0; k < topItems.length; k += 1) {
+      var li = topItems[k];
+      if (
+        li.classList.contains("name") ||
+        li.classList.contains("search") ||
+        (typeof li.querySelector === "function" && li.querySelector("#accessibility-button"))
+      ) {
+        continue;
+      }
+
+      if (matchNavGroupForItem(li, group)) {
+        li.classList.add("is-wp-active");
+        for (var c = 0; c < li.children.length; c += 1) {
+          if (li.children[c].tagName === "A") {
+            li.children[c].setAttribute("aria-current", "page");
+            break;
+          }
+        }
+        break;
+      }
+    }
+  }
+
+  function initWordPressNavSync() {
+    var mainNav = document.getElementById("main-nav");
+    if (!mainNav) return;
+
+    syncWordPressNavActive();
+    window.addEventListener("hashchange", function () {
+      syncWordPressNavActive();
+    });
+
+    mainNav.addEventListener("click", function (e) {
+      var link = e.target && typeof e.target.closest === "function" ? e.target.closest("a") : null;
+      if (!link) return;
+
+      var href = link.getAttribute("href") || "";
+      var hashIdx = href.indexOf("#");
+      if (hashIdx === -1) return;
+
+      var targetHash = href.slice(hashIdx);
+      if (targetHash === "#") return;
+
+      if (targetHash === "#services") {
+        var homeView = document.querySelector('[data-v="home"]');
+        var servicesEl = document.getElementById("services");
+        if (homeView && servicesEl) {
+          e.preventDefault();
+          if (window.location.hash !== "#services") {
+            window.location.hash = "#services";
+          } else {
+            servicesEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }
+
+      window.requestAnimationFrame(function () {
+        syncWordPressNavActive(targetHash);
+      });
+    });
+  }
+
   function boot() {
     enhanceAccessibilityControls();
     hideEmptyAuxiliaryHeadings();
     initStickyNavState();
+    initWordPressNavSync();
   }
 
   if (document.readyState === "loading") {

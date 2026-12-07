@@ -4318,10 +4318,20 @@ html.a11y-hc #iloilo-proto-root .fb-contact-card > svg, body.contrast #iloilo-pr
   }
 }
 
-/* Guarantee Immediate Visibility for Reveal Sections & Clean Bulletin Padding */
+/* Guarantee Immediate Full-Width Visibility for Reveal Sections (Neutralize Foundation .reveal modal CSS) & Clean Bulletin Padding */
 #iloilo-proto-root [data-reveal],
 #iloilo-proto-root .reveal {
   display: block !important;
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
   opacity: 1 !important;
   transform: none !important;
   visibility: visible !important;

@@ -136,9 +136,23 @@ body.admin-bar #off-canvas-container {
 }
 
 #main-nav li.current-menu-item:not(.has-form) > a:not(.button),
-#aux-main li.current-menu-item:not(.has-form) > a:not(.button) {
-  background-color: #0E2447;
-  color: #FFFFFF;
+#aux-main li.current-menu-item:not(.has-form) > a:not(.button),
+#main-nav li.is-wp-active:not(.has-form) > a:not(.button),
+#main-nav .is-wp-active > a {
+  background-color: #0E2447 !important;
+  color: #FFFFFF !important;
+}
+
+/* Neutralize stale WP current-menu-item once JS marks .is-wp-active on another route */
+#main-nav:has(.is-wp-active) li.current-menu-item:not(.is-wp-active):not(.has-form) > a:not(.button) {
+  background-color: transparent !important;
+  color: #111827 !important;
+}
+
+#main-nav:has(.is-wp-active) li.current-menu-item:not(.is-wp-active):not(.has-form) > a:not(.button):hover,
+#main-nav:has(.is-wp-active) li.current-menu-item:not(.is-wp-active):not(.has-form) > a:not(.button):focus-visible {
+  background-color: #EFF4FB !important;
+  color: #0E2447 !important;
 }
 
 /* Prevent hash-anchor nav items (e.g. /#services) from duplicating Home active highlight */
@@ -722,13 +736,15 @@ body.admin-bar #accessibility-shortcuts a:focus {
   display: block !important;
   visibility: visible !important;
   color: #8C631E !important;
-  line-height: 1.35 !important;
-  margin: 0 0 4px !important;
+  font-size: 0.74rem !important;
+  line-height: 1.3 !important;
+  margin: 0 0 3px !important;
   padding: 0 !important;
   border: 0 !important;
 }
 
-/* Front Page: Seal, Agency Title & PST Clock move cleanly inside the Hero section */
-body.home .container-masthead {
-  display: none !important;
+#agency-name {
+  border: 0 !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
 }
