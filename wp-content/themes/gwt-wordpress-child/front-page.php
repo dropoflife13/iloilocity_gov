@@ -29,9 +29,25 @@ get_header();
 					<img src="<?php echo esc_url( $proto_assets . '/hero-city-hall.jpg' ); ?>" alt="Iloilo City Hall civic facade at Plaza Libertad, Iloilo City" decoding="async" fetchpriority="high">
 				</div>
 
+				<div class="w hero-masthead-bar">
+					<a class="hero-agency-lockup" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+						<span class="hero-agency-seal">
+							<img src="<?php echo esc_url( $proto_assets . '/iloilo-city-seal.png' ); ?>" alt="Official Seal of the City of Iloilo" width="60" height="60" decoding="async">
+						</span>
+						<span class="hero-agency-text">
+							<span class="hero-agency-republic">Republic of the Philippines</span>
+							<span class="hero-agency-name">City Government of Iloilo</span>
+							<span class="hero-agency-tagline">Pamilyang Ilonggo, ang una kag sentro sa aton nga serbisyo</span>
+						</span>
+					</a>
+					<div class="hero-pst-box" aria-label="Philippine Standard Time">
+						<span class="hero-pst-label">Philippine Standard Time</span>
+						<span id="clock" class="clock" aria-live="off">Philippine Standard Time</span>
+					</div>
+				</div>
+
 				<div class="w hero-grid">
 					<div class="hero-copy">
-						<p class="hero-eyebrow">Republic of the Philippines · City Government of Iloilo</p>
 						<h1 id="hero-title">Serving the people of Iloilo City</h1>
 						<p class="hero-lead">Access online citizen services, business permits, procurement records, and official advisories in one place. Pamilyang Ilonggo, ang una kag sentro sa aton nga serbisyo.</p>
 						<div class="hero-cta">

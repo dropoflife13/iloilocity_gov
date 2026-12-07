@@ -153,7 +153,8 @@ function iloilocity_add_menu_item( $menu_id, $title, $url, $parent_id = 0 ) {
 }
 
 /**
- * Create `Iloilo City Main Menu` and assign it to GWT's `topbar_left` location if unassigned.
+ * Create or upgrade `Iloilo City Main Menu` matching the clean prototype section structure
+ * (`Home`, `Governance`, `Transparency`, `Services`, `More`) and assign it to `topbar_left`.
  */
 function iloilocity_seed_primary_menu() {
 	$locations = get_theme_mod( 'nav_menu_locations', array() );
@@ -161,41 +162,53 @@ function iloilocity_seed_primary_menu() {
 		$locations = array();
 	}
 
-	if ( ! empty( $locations['topbar_left'] ) && wp_get_nav_menu_object( (int) $locations['topbar_left'] ) ) {
-		return;
-	}
-
 	$menu_name = 'Iloilo City Main Menu';
 	$menu_obj  = wp_get_nav_menu_object( $menu_name );
 
-	if ( ! $menu_obj ) {
+	if ( $menu_obj ) {
+		$menu_id = (int) $menu_obj->term_id;
+		$old_items = wp_get_nav_menu_items( $menu_id );
+		if ( is_array( $old_items ) ) {
+			foreach ( $old_items as $item ) {
+				wp_delete_post( (int) $item->ID, true );
+			}
+		}
+	} else {
 		$menu_id = wp_create_nav_menu( $menu_name );
 		if ( is_wp_error( $menu_id ) ) {
 			return;
 		}
+	}
 
-		iloilocity_add_menu_item( $menu_id, 'Home', home_url( '/' ) );
+	iloilocity_add_menu_item( $menu_id, 'Home', home_url( '/' ) );
 
-		$gov_id = iloilocity_add_menu_item( $menu_id, 'Governance', '#' );
-		if ( ! is_wp_error( $gov_id ) ) {
-			iloilocity_add_menu_item( $menu_id, 'City Mayor', home_url( '/#official?slug=mayor-raisa-trenas' ), $gov_id );
-			iloilocity_add_menu_item( $menu_id, 'Vice Mayor & Sangguniang Panlungsod', home_url( '/#councilors' ), $gov_id );
-			iloilocity_add_menu_item( $menu_id, 'Departments & Offices', home_url( '/#departments' ), $gov_id );
-		}
+	$gov_id = iloilocity_add_menu_item( $menu_id, 'Governance', '#' );
+	if ( ! is_wp_error( $gov_id ) ) {
+		iloilocity_add_menu_item( $menu_id, 'Governance Overview', home_url( '/#governance' ), $gov_id );
+		iloilocity_add_menu_item( $menu_id, 'Departments & Offices', home_url( '/#departments' ), $gov_id );
+		iloilocity_add_menu_item( $menu_id, 'City Councilors', home_url( '/#councilors' ), $gov_id );
+		iloilocity_add_menu_item( $menu_id, 'SP Standing Committees', home_url( '/#committees' ), $gov_id );
+	}
 
-		iloilocity_add_menu_item( $menu_id, 'Transparency', home_url( '/transparency-seal/' ) );
+	$tr_id = iloilocity_add_menu_item( $menu_id, 'Transparency', '#' );
+	if ( ! is_wp_error( $tr_id ) ) {
+		iloilocity_add_menu_item( $menu_id, 'Transparency Seal', home_url( '/transparency-seal/' ), $tr_id );
+		iloilocity_add_menu_item( $menu_id, 'Bids and Awards Committee', home_url( '/bids-and-awards-committee/' ), $tr_id );
+		iloilocity_add_menu_item( $menu_id, 'Local Government Support Funds', home_url( '/#lgsf' ), $tr_id );
+		iloilocity_add_menu_item( $menu_id, 'Public-Private Partnership Projects', home_url( '/#ppp' ), $tr_id );
+	}
 
-		$proc_id = iloilocity_add_menu_item( $menu_id, 'Procurement Projects', '#' );
-		if ( ! is_wp_error( $proc_id ) ) {
-			iloilocity_add_menu_item( $menu_id, 'Bids and Awards Committee', home_url( '/bids-and-awards-committee/' ), $proc_id );
-			iloilocity_add_menu_item( $menu_id, 'Public-Private Partnership Projects', home_url( '/#ppp' ), $proc_id );
-			iloilocity_add_menu_item( $menu_id, 'Local Government Support Funds', home_url( '/#lgsf' ), $proc_id );
-		}
+	$svc_id = iloilocity_add_menu_item( $menu_id, 'Services', '#' );
+	if ( ! is_wp_error( $svc_id ) ) {
+		iloilocity_add_menu_item( $menu_id, 'Business Permits & Licensing', home_url( '/business-permit/' ), $svc_id );
+		iloilocity_add_menu_item( $menu_id, 'OBO Downloadable Forms', home_url( '/#obo' ), $svc_id );
+		iloilocity_add_menu_item( $menu_id, 'Citizen\'s Charter', home_url( '/citizens-charter/' ), $svc_id );
+	}
 
-		iloilocity_add_menu_item( $menu_id, 'Services', home_url( '/#services' ) );
-		iloilocity_add_menu_item( $menu_id, 'Contact Us', home_url( '/contact-us/' ) );
-	} else {
-		$menu_id = (int) $menu_obj->term_id;
+	$more_id = iloilocity_add_menu_item( $menu_id, 'More', '#' );
+	if ( ! is_wp_error( $more_id ) ) {
+		iloilocity_add_menu_item( $menu_id, 'History of Iloilo City', home_url( '/#history' ), $more_id );
+		iloilocity_add_menu_item( $menu_id, 'Contact & Hotlines', home_url( '/contact-us/' ), $more_id );
 	}
 
 	$locations['topbar_left'] = (int) $menu_id;
@@ -209,7 +222,7 @@ function iloilocity_run_auto_setup() {
 	iloilocity_seed_govph_options();
 	iloilocity_seed_starter_pages();
 	iloilocity_seed_primary_menu();
-	update_option( 'iloilocity_gwt_seeded_v3', '1', false );
+	update_option( 'iloilocity_gwt_seeded_v4', '1', false );
 }
 add_action( 'after_switch_theme', 'iloilocity_run_auto_setup' );
 
@@ -217,7 +230,7 @@ add_action( 'after_switch_theme', 'iloilocity_run_auto_setup' );
  * Trigger once on init for already-active LocalWP or staging installs.
  */
 function iloilocity_maybe_run_auto_setup() {
-	if ( '1' === get_option( 'iloilocity_gwt_seeded_v3' ) ) {
+	if ( '1' === get_option( 'iloilocity_gwt_seeded_v4' ) ) {
 		return;
 	}
 	iloilocity_run_auto_setup();

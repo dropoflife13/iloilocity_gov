@@ -748,3 +748,27 @@ body.admin-bar #accessibility-shortcuts a:focus {
   padding-top: 0 !important;
   margin-top: 0 !important;
 }
+
+/* Homepage uses integrated hero masthead; inner pages show unclipped white masthead below sticky navbar */
+#main-nav {
+  position: sticky !important;
+  top: 0 !important;
+}
+
+body.admin-bar #main-nav {
+  top: 32px !important;
+}
+
+body.home .container-masthead {
+  display: none !important;
+}
+
+body:not(.home) .container-masthead {
+  display: block !important;
+  position: relative !important;
+  top: 0 !important;
+  margin-top: 0 !important;
+  padding: 24px 20px 18px !important;
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid rgba(14, 36, 71, 0.1) !important;
+}

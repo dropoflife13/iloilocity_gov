@@ -210,10 +210,7 @@
     ) {
       return "governance";
     }
-    if (hashKey === "bac" || hashKey === "ppp" || hashKey === "lgsf") {
-      return "procurement";
-    }
-    if (hashKey === "seal") {
+    if (hashKey === "bac" || hashKey === "ppp" || hashKey === "lgsf" || hashKey === "seal") {
       return "transparency";
     }
     if (
@@ -224,8 +221,8 @@
     ) {
       return "services";
     }
-    if (hashKey === "contact") {
-      return "contact";
+    if (hashKey === "contact" || hashKey === "history") {
+      return "more";
     }
     if (
       hashKey === "officials" ||
@@ -237,15 +234,16 @@
       return "home";
     }
 
-    if (path.indexOf("/bids-and-awards-committee") !== -1) return "procurement";
-    if (path.indexOf("/transparency-seal") !== -1) return "transparency";
+    if (path.indexOf("/bids-and-awards-committee") !== -1 || path.indexOf("/transparency-seal") !== -1) {
+      return "transparency";
+    }
     if (
       path.indexOf("/business-permit") !== -1 ||
       path.indexOf("/citizens-charter") !== -1
     ) {
       return "services";
     }
-    if (path.indexOf("/contact-us") !== -1) return "contact";
+    if (path.indexOf("/contact-us") !== -1) return "more";
 
     return "home";
   }
@@ -291,8 +289,10 @@
         href.indexOf("citizens-charter") !== -1
       );
     }
-    if (group === "contact") {
+    if (group === "more" || group === "contact") {
       return (
+        label === "more" ||
+        label.indexOf("more") === 0 ||
         label.indexOf("contact") !== -1 ||
         href.indexOf("contact-us") !== -1 ||
         href.indexOf("#contact") !== -1
