@@ -796,25 +796,29 @@ body.admin-bar #main-nav {
 }
 
 #agency-tagline {
-  display: none !important;
+  display: block !important;
+  visibility: visible !important;
+  font-size: clamp(0.82rem, 1vw, 0.92rem) !important;
+  font-weight: 500 !important;
+  color: #475569 !important;
+  margin-top: 3px !important;
+  line-height: 1.35 !important;
+  overflow-wrap: break-word;
 }
 
 html.is-subpage-boot body.home [data-v="home"] {
   display: none !important;
 }
 
-html:not(.is-subpage-boot) body.home:not(.is-subpage) .container-masthead {
-  display: none !important;
-}
-
-body:not(.home) .container-masthead,
-body.home.is-subpage .container-masthead,
-html.is-subpage-boot body.home .container-masthead {
+/* Official white GWT masthead renders consistently on both Home and all inner pages */
+.container-masthead,
+body.home .container-masthead,
+body:not(.home) .container-masthead {
   display: block !important;
   position: relative !important;
   top: 0 !important;
   margin-top: 0 !important;
-  padding: 20px 20px 18px !important;
+  padding: 18px 20px !important;
   background-color: #FFFFFF !important;
   border-bottom: 1px solid rgba(14, 36, 71, 0.1) !important;
 }

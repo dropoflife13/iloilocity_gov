@@ -14,8 +14,8 @@
     },
     {
       selector: "#accessibility-contrast, .toggle-contrast",
-      label: "Dark Mode",
-      title: "Toggle Dark Mode"
+      label: "High Contrast",
+      title: "Toggle High Contrast"
     },
     {
       selector: "#accessibility-grayscale, .toggle-grayscale",
@@ -407,83 +407,102 @@
   }
 
   function initDarkModeSync() {
-    var A11Y_KEY = "iloilo_a11y_v1";
+    var THEME_KEY = "iloilo_theme_v1";
 
-    function disableLegacyContrastSheet() {
-      var links = document.querySelectorAll('link[href*="a11y-contrast"]');
-      for (var i = 0; i < links.length; i += 1) {
-        links[i].disabled = true;
+    function readSavedTheme() {
+      try {
+        return window.localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+      } catch (_err) {
+        return "light";
       }
     }
 
-    function readSavedPrefs() {
+    function writeSavedTheme(mode) {
       try {
-        var raw = window.localStorage.getItem(A11Y_KEY);
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") {
-            return { lg: Boolean(parsed.lg), hc: Boolean(parsed.hc) };
-          }
-        }
+        window.localStorage.setItem(THEME_KEY, mode);
       } catch (_err) {
         /* ignore storage errors */
       }
-      return { lg: false, hc: false };
     }
 
-    function writeSavedPrefs(prefs) {
-      try {
-        window.localStorage.setItem(
-          A11Y_KEY,
-          JSON.stringify({ lg: Boolean(prefs.lg), hc: Boolean(prefs.hc) })
-        );
-      } catch (_err) {
-        /* ignore storage errors */
-      }
+    function syncGwtHighContrastGuard() {
+      if (!document.body) return;
+      var hasGwtContrast = document.body.classList.contains("contrast");
+      document.documentElement.classList.toggle("gwt-hc-active", hasGwtContrast);
     }
 
     function applyDarkMode(enabled) {
-      disableLegacyContrastSheet();
-      document.documentElement.classList.toggle("a11y-hc", enabled);
+      if (enabled) {
+        document.documentElement.setAttribute("data-iloilo-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-iloilo-theme");
+      }
       if (document.body) {
-        document.body.classList.toggle("contrast", enabled);
+        document.body.classList.toggle("iloilo-dark-mode", enabled);
       }
-      var toggles = document.querySelectorAll("#accessibility-contrast, .toggle-contrast");
-      for (var i = 0; i < toggles.length; i += 1) {
-        toggles[i].classList.toggle("active", enabled);
-        toggles[i].setAttribute("aria-checked", enabled ? "true" : "false");
-        toggles[i].setAttribute("aria-pressed", enabled ? "true" : "false");
+      var btn = document.getElementById("iloilo-dark-mode-toggle");
+      if (btn) {
+        btn.setAttribute("aria-pressed", enabled ? "true" : "false");
+        btn.setAttribute("title", enabled ? "Switch to Daylight Mode" : "Switch to Dark Mode");
+        btn.setAttribute("aria-label", enabled ? "Switch to Daylight Mode" : "Switch to Dark Mode");
+        var txt = btn.querySelector(".iloilo-theme-label");
+        var ico = btn.querySelector(".iloilo-theme-icon");
+        if (txt) txt.textContent = enabled ? "Daylight" : "Dark";
+        if (ico) ico.textContent = enabled ? "\u2600" : "\u263E";
       }
+      syncGwtHighContrastGuard();
     }
 
-    var initial = readSavedPrefs();
-    var startDark =
-      initial.hc ||
-      document.documentElement.classList.contains("a11y-hc") ||
-      (document.body && document.body.classList.contains("contrast"));
-    applyDarkMode(startDark);
+    function injectDarkModeButton() {
+      if (document.getElementById("iloilo-dark-mode-toggle")) return;
+      var rightList = document.querySelector("#main-nav .top-bar-right > ul");
+      if (!rightList) return;
 
-    document.addEventListener(
-      "click",
-      function (e) {
-        var trigger =
-          e.target && typeof e.target.closest === "function"
-            ? e.target.closest("#accessibility-contrast, .toggle-contrast")
-            : null;
-        if (!trigger) return;
-        e.preventDefault();
-        e.stopPropagation();
-        if (typeof e.stopImmediatePropagation === "function") {
-          e.stopImmediatePropagation();
-        }
-        var nextDark = !document.documentElement.classList.contains("a11y-hc");
-        var prefs = readSavedPrefs();
-        prefs.hc = nextDark;
-        writeSavedPrefs(prefs);
+      var li = document.createElement("li");
+      li.className = "iloilo-theme-item";
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "iloilo-dark-mode-toggle";
+      btn.className = "iloilo-theme-btn";
+      btn.setAttribute("aria-pressed", "false");
+
+      var ico = document.createElement("span");
+      ico.className = "iloilo-theme-icon";
+      ico.setAttribute("aria-hidden", "true");
+      ico.textContent = "\u263E";
+
+      var lbl = document.createElement("span");
+      lbl.className = "iloilo-theme-label";
+      lbl.textContent = "Dark";
+
+      btn.appendChild(ico);
+      btn.appendChild(lbl);
+      li.appendChild(btn);
+
+      var a11yLi = rightList.querySelector("li:has(#accessibility-button)");
+      if (a11yLi && a11yLi.parentNode === rightList) {
+        rightList.insertBefore(li, a11yLi);
+      } else {
+        rightList.appendChild(li);
+      }
+
+      btn.addEventListener("click", function () {
+        var nextDark = document.documentElement.getAttribute("data-iloilo-theme") !== "dark";
+        writeSavedTheme(nextDark ? "dark" : "light");
         applyDarkMode(nextDark);
-      },
-      true
-    );
+      });
+    }
+
+    injectDarkModeButton();
+    applyDarkMode(readSavedTheme() === "dark");
+
+    if (typeof window.MutationObserver === "function" && document.body) {
+      var observer = new window.MutationObserver(function () {
+        syncGwtHighContrastGuard();
+      });
+      observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    }
   }
 
   function boot() {

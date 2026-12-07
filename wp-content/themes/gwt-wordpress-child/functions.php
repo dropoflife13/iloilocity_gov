@@ -146,7 +146,7 @@ add_action( 'wp_enqueue_scripts', 'iloilocity_enqueue_front_page_prototype', 30 
 function iloilocity_output_head_assets() {
 	$proto_base_url = get_stylesheet_directory_uri() . '/assets/prototype';
 	echo '<script>window.ILOILO_PROTO_BASE = ' . wp_json_encode( esc_url_raw( $proto_base_url ) ) . ';';
-	echo '(function(){var h=(window.location.hash||"").slice(1).split("?")[0].trim().toLowerCase();var hk={"":1,"home":1,"services":1,"officials":1,"news":1,"bantay":1,"hero":1,"bulletin":1,"main":1};if(h&&!hk[h]){document.documentElement.classList.add("is-subpage-boot");}try{var r=window.localStorage.getItem("iloilo_a11y_v1");if(r){var p=JSON.parse(r);if(p&&p.hc){document.documentElement.classList.add("a11y-hc");}if(p&&p.lg){document.documentElement.classList.add("a11y-lg");}}}catch(e){}})();';
+	echo '(function(){var h=(window.location.hash||"").slice(1).split("?")[0].trim().toLowerCase();var hk={"":1,"home":1,"services":1,"officials":1,"news":1,"bantay":1,"hero":1,"bulletin":1,"main":1};if(h&&!hk[h]){document.documentElement.classList.add("is-subpage-boot");}try{if(window.localStorage.getItem("iloilo_theme_v1")==="dark"){document.documentElement.setAttribute("data-iloilo-theme","dark");}}catch(e){}})();';
 	echo '</script>' . "\n";
 }
 add_action( 'wp_head', 'iloilocity_output_head_assets', 2 );
@@ -154,14 +154,22 @@ add_action( 'wp_head', 'iloilocity_output_head_assets', 2 );
 /**
  * Override parent GWT favicon.ico with the official Iloilo City seal favicon.
  */
+function iloilocity_get_favicon_url() {
+	$ver = iloilocity_asset_version( 'assets/prototype/assets/favicon.png' );
+	return get_stylesheet_directory_uri() . '/assets/prototype/assets/favicon.png?v=' . rawurlencode( (string) $ver );
+}
+
+function iloilocity_filter_site_icon_url( $url ) {
+	return iloilocity_get_favicon_url();
+}
+add_filter( 'get_site_icon_url', 'iloilocity_filter_site_icon_url', 99 );
+
 function iloilocity_output_favicon() {
-	$ver         = iloilocity_asset_version( 'assets/prototype/assets/favicon.png' );
-	$favicon_url = get_stylesheet_directory_uri() . '/assets/prototype/assets/favicon.png?v=' . rawurlencode( (string) $ver );
-	echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url( $favicon_url ) . '">' . "\n";
-	echo '<link rel="icon" type="image/png" sizes="192x192" href="' . esc_url( $favicon_url ) . '">' . "\n";
+	$favicon_url = iloilocity_get_favicon_url();
+	echo '<link rel="icon" type="image/png" href="' . esc_url( $favicon_url ) . '">' . "\n";
 	echo '<link rel="shortcut icon" type="image/png" href="' . esc_url( $favicon_url ) . '">' . "\n";
 	echo '<link rel="apple-touch-icon" href="' . esc_url( $favicon_url ) . '">' . "\n";
-	echo '<script>(function(){var old=document.querySelectorAll("link[rel*=icon][href*=favicon\\.ico]");for(var i=0;i<old.length;i++){old[i].parentNode.removeChild(old[i]);}})();</script>' . "\n";
+	echo '<script>(function(){var u=' . wp_json_encode( esc_url_raw( $favicon_url ) ) . ';var old=document.querySelectorAll(\'link[rel*="icon"]\');for(var i=0;i<old.length;i++){if(old[i].parentNode){old[i].parentNode.removeChild(old[i]);}}var l=document.createElement("link");l.rel="icon";l.type="image/png";l.href=u;document.head.appendChild(l);})();</script>' . "\n";
 }
 add_action( 'wp_head', 'iloilocity_output_favicon', 99 );
 

@@ -43,6 +43,12 @@ if ( 'seal' === $wp_route ) :
 				<a class="wp-dict-nav-link" href="<?php echo esc_url( home_url( '/bids-and-awards-committee/' ) ); ?>">Bids and Awards Committee</a>
 				<a class="wp-dict-nav-link" href="<?php echo esc_url( home_url( '/#ppp' ) ); ?>">Public-Private Partnership</a>
 			</nav>
+			<div class="wp-dict-seal-card foi_widget">
+				<a href="https://www.foi.gov.ph" target="_blank" rel="noopener noreferrer">
+					<img id="foi-logo" src="<?php echo esc_url( $parent_images . '/foi-logo-160x160.png' ); ?>" alt="Freedom of Information (FOI) Philippines Logo" width="160" height="160" decoding="async">
+				</a>
+				<p><strong>Freedom of Information</strong><br><small>Request public records at foi.gov.ph</small></p>
+			</div>
 		</aside>
 		<div id="iloilo-proto-root">
 			<main id="app" tabindex="-1">

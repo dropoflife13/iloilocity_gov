@@ -3,9 +3,9 @@
  * Front Page Template — Iloilo City Government (GWT Child Theme)
  *
  * Renders the modernized Iloilo City civic sections inside #iloilo-proto-root
- * between GWT 27.0.0's mandatory corporate header (GOVPH bar, accessibility tools)
- * and monochrome GOVPH footer, housing the City Seal lockup and live PST clock
- * cleanly inside the Hero masthead bar on the front page.
+ * between GWT 27.0.0's mandatory corporate header (GOVPH bar, official white
+ * masthead with City Seal, tagline, and live PST clock, accessibility tools)
+ * and monochrome GOVPH footer.
  *
  * @package gwt-wordpress-child
  */
@@ -27,22 +27,6 @@ get_header();
 			<section class="hero" aria-labelledby="hero-title">
 				<div class="hero-bg">
 					<img src="<?php echo esc_url( $proto_assets . '/hero-city-hall.jpg' ); ?>" alt="Iloilo City Hall civic facade at Plaza Libertad, Iloilo City" decoding="async" fetchpriority="high">
-				</div>
-
-				<div class="w hero-masthead-bar">
-					<a class="hero-agency-lockup" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-						<span class="hero-agency-seal">
-							<img src="<?php echo esc_url( $proto_assets . '/iloilo-city-seal.png' ); ?>" alt="Official Seal of the City of Iloilo" width="60" height="60" decoding="async">
-						</span>
-						<span class="hero-agency-text">
-							<span class="hero-agency-republic">Republic of the Philippines</span>
-							<span class="hero-agency-name">City Government of Iloilo</span>
-						</span>
-					</a>
-					<div class="hero-pst-box" aria-label="Philippine Standard Time">
-						<span class="hero-pst-label">Philippine Standard Time</span>
-						<span id="clock" class="clock" aria-live="off">Philippine Standard Time</span>
-					</div>
 				</div>
 
 				<div class="w hero-grid">
