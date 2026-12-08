@@ -4,10 +4,10 @@
  *
  * Maps primary portal WordPress pages (`transparency-seal`, `contact-us`,
  * `citizens-charter`, `business-permit`, `bids-and-awards-committee`)
- * directly to their rich interactive prototype views inside #iloilo-proto-root,
- * displays the official DICT Transparency Seal and FOI sidebar on
- * `/transparency-seal/`, and falls back cleanly to GWT 27.0.0's standard
- * page layout for all other pages.
+ * directly to their rich interactive views inside #iloilo-proto-root,
+ * loads `template-parts/transparency-seal.php` on `/transparency-seal/`,
+ * and falls back cleanly to GWT 27.0.0's standard page layout for all
+ * other pages.
  *
  * @package gwt-wordpress-child
  */
@@ -28,41 +28,7 @@ $current_slug = (string) get_post_field( 'post_name', get_queried_object_id() );
 $wp_route     = isset( $route_map[ $current_slug ] ) ? $route_map[ $current_slug ] : '';
 
 if ( 'seal' === $wp_route ) :
-	$parent_images = get_template_directory_uri() . '/images';
-	?>
-	<div id="main-content" class="wp-transparency-layout">
-		<aside class="wp-dict-sidebar" aria-label="Transparency Quick Access">
-			<nav class="wp-dict-nav" aria-label="Transparency Quick Access">
-				<div class="wp-dict-nav-hd">
-					<strong>Quick Access</strong>
-					<span>Transparency &amp; Disclosures</span>
-				</div>
-				<a class="wp-dict-nav-link is-active" href="<?php echo esc_url( home_url( '/transparency-seal/' ) ); ?>" aria-current="page">Transparency Seal</a>
-				<a class="wp-dict-nav-link" href="<?php echo esc_url( home_url( '/#lgsf' ) ); ?>">Full Disclosure / LGSF</a>
-				<a class="wp-dict-nav-link" href="<?php echo esc_url( home_url( '/citizens-charter/' ) ); ?>">Citizen’s Charter</a>
-				<a class="wp-dict-nav-link" href="<?php echo esc_url( home_url( '/bids-and-awards-committee/' ) ); ?>">Bids and Awards Committee</a>
-				<a class="wp-dict-nav-link" href="<?php echo esc_url( home_url( '/#ppp' ) ); ?>">Public-Private Partnership</a>
-			</nav>
-			<div class="wp-dict-seal-card foi_widget">
-				<a href="https://www.foi.gov.ph" target="_blank" rel="noopener noreferrer">
-					<img id="foi-logo" src="<?php echo esc_url( $parent_images . '/foi-logo-160x160.png' ); ?>" alt="Freedom of Information (FOI) Philippines Logo" width="160" height="160" decoding="async">
-				</a>
-				<p><strong>Freedom of Information</strong><br><small>Request public records at foi.gov.ph</small></p>
-			</div>
-		</aside>
-		<div id="iloilo-proto-root">
-			<main id="app" tabindex="-1">
-				<div
-					class="view"
-					data-v="sub"
-					id="sub-view"
-					data-wp-route="<?php echo esc_attr( $wp_route ); ?>"
-					data-tp-seal-url="<?php echo esc_url( $parent_images . '/transparency-seal-160x160.png' ); ?>"
-				></div>
-			</main>
-		</div>
-	</div>
-	<?php
+	get_template_part( 'template-parts/transparency-seal', null, array( 'wp_route' => $wp_route ) );
 elseif ( '' !== $wp_route ) :
 	?>
 	<div id="main-content" class="wp-proto-main">

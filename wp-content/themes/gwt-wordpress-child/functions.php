@@ -114,7 +114,7 @@ function iloilocity_enqueue_front_page_prototype() {
 		null
 	);
 
-	$proto_css_rel = 'assets/prototype/styles/prototype-scoped.css';
+	$proto_css_rel = 'assets/css/portal-scoped.css';
 	wp_enqueue_style(
 		'iloilocity-proto-css',
 		get_stylesheet_directory_uri() . '/' . $proto_css_rel,
@@ -122,7 +122,7 @@ function iloilocity_enqueue_front_page_prototype() {
 		iloilocity_asset_version( $proto_css_rel )
 	);
 
-	$proto_js_rel = 'assets/prototype/src/main.js';
+	$proto_js_rel = 'assets/js/portal/main.js';
 	wp_enqueue_script(
 		'iloilocity-proto-main',
 		get_stylesheet_directory_uri() . '/' . $proto_js_rel,
@@ -131,7 +131,7 @@ function iloilocity_enqueue_front_page_prototype() {
 		true
 	);
 
-	$proto_base_url = esc_url_raw( get_stylesheet_directory_uri() . '/assets/prototype' );
+	$proto_base_url = esc_url_raw( get_stylesheet_directory_uri() . '/assets' );
 	wp_add_inline_script(
 		'iloilocity-proto-main',
 		'window.ILOILO_PROTO_BASE = ' . wp_json_encode( $proto_base_url ) . ';',
@@ -144,7 +144,7 @@ add_action( 'wp_enqueue_scripts', 'iloilocity_enqueue_front_page_prototype', 30 
  * Output the official Iloilo City seal favicon and early window.ILOILO_PROTO_BASE in <head>.
  */
 function iloilocity_output_head_assets() {
-	$proto_base_url = get_stylesheet_directory_uri() . '/assets/prototype';
+	$proto_base_url = get_stylesheet_directory_uri() . '/assets';
 	echo '<script>window.ILOILO_PROTO_BASE = ' . wp_json_encode( esc_url_raw( $proto_base_url ) ) . ';';
 	echo '(function(){var h=(window.location.hash||"").slice(1).split("?")[0].trim().toLowerCase();var hk={"":1,"home":1,"services":1,"officials":1,"news":1,"bantay":1,"hero":1,"bulletin":1,"main":1};if(h&&!hk[h]){document.documentElement.classList.add("is-subpage-boot");}try{if(window.localStorage.getItem("iloilo_theme_v1")==="dark"){document.documentElement.setAttribute("data-iloilo-theme","dark");}}catch(e){}})();';
 	echo '</script>' . "\n";
@@ -155,8 +155,8 @@ add_action( 'wp_head', 'iloilocity_output_head_assets', 2 );
  * Override parent GWT favicon.ico with the official Iloilo City seal favicon.
  */
 function iloilocity_get_favicon_url() {
-	$ver = iloilocity_asset_version( 'assets/prototype/assets/favicon.png' );
-	return get_stylesheet_directory_uri() . '/assets/prototype/assets/favicon.png?v=' . rawurlencode( (string) $ver );
+	$ver = iloilocity_asset_version( 'assets/img/favicon.png' );
+	return get_stylesheet_directory_uri() . '/assets/img/favicon.png?v=' . rawurlencode( (string) $ver );
 }
 
 function iloilocity_filter_site_icon_url( $url ) {
@@ -194,7 +194,8 @@ function iloilocity_proto_script_module_type( $tag, $handle, $src ) {
 add_filter( 'script_loader_tag', 'iloilocity_proto_script_module_type', 10, 3 );
 
 /**
- * Load Iloilo City REST API endpoints stub and GWT auto-setup.
+ * Load Iloilo City REST API endpoints, search prioritization, and GWT auto-setup.
  */
 require_once get_stylesheet_directory() . '/inc/rest-api.php';
+require_once get_stylesheet_directory() . '/inc/search.php';
 require_once get_stylesheet_directory() . '/inc/auto-setup.php';

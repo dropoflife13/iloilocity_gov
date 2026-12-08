@@ -179,7 +179,7 @@ function filterDepartments(query, category) {
 }
 
 function renderSingleDepartmentCard(d) {
-  const badgeSrc = assetUrl(d.badge || "assets/offices/city-of-iloilo.jpg");
+  const badgeSrc = assetUrl(d.badge || "img/offices/city-of-iloilo.jpg");
   return (
     `<article class="card dp" data-dept-id="${esc(d.id)}" data-category="${esc(d.category)}">` +
     '<div class="dp-hd">' +

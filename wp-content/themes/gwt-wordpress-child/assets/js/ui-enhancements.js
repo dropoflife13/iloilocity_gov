@@ -505,9 +505,49 @@
     }
   }
 
+  function initTransparencySectionTabs() {
+    var layout = document.querySelector(".wp-transparency-layout");
+    if (!layout) return;
+
+    var buttons = layout.querySelectorAll(".wp-dict-nav-link[data-ts-panel]");
+    var panels = layout.querySelectorAll(".wp-transparency-main > [data-ts-panel]");
+    if (!buttons.length || !panels.length) return;
+
+    function activatePanel(targetKey) {
+      for (var i = 0; i < buttons.length; i += 1) {
+        var btn = buttons[i];
+        var isMatch = btn.getAttribute("data-ts-panel") === targetKey;
+        btn.classList.toggle("is-active", isMatch);
+        if (isMatch) {
+          btn.setAttribute("aria-current", "page");
+        } else {
+          btn.removeAttribute("aria-current");
+        }
+      }
+
+      for (var j = 0; j < panels.length; j += 1) {
+        var panel = panels[j];
+        var show = panel.getAttribute("data-ts-panel") === targetKey;
+        if (show) {
+          panel.removeAttribute("hidden");
+        } else {
+          panel.setAttribute("hidden", "");
+        }
+      }
+    }
+
+    for (var k = 0; k < buttons.length; k += 1) {
+      buttons[k].addEventListener("click", function () {
+        var key = this.getAttribute("data-ts-panel") || "seal";
+        activatePanel(key);
+      });
+    }
+  }
+
   function boot() {
     enhanceAccessibilityControls();
     initDarkModeSync();
+    initTransparencySectionTabs();
     hideEmptyAuxiliaryHeadings();
     initStickyNavState();
     initWordPressNavSync();

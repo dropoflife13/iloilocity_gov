@@ -14,7 +14,7 @@ export const TRANSPARENCY_PAGES = {
           : "";
       const sealUrl =
         (subViewEl && subViewEl.getAttribute("data-tp-seal-url")) ||
-        fallbackBase + "assets/iloilo-city-seal.png";
+        fallbackBase + "img/iloilo-city-seal.png";
 
       const disclosures = [
         ["The agency’s mandates and functions, names of officials with their position and designation, and contact information", "#governance", "View Governance & Directory"],

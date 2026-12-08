@@ -9,7 +9,7 @@ export const LEADERSHIP = {
     name: "Hon. Raisa S. Treñas",
     title: "City Mayor of Iloilo",
     branch: "Executive Branch",
-    photo: "assets/officials/mayor-raisa-trenas.jpg",
+    photo: "img/officials/mayor-raisa-trenas.jpg",
     office: "Office of the City Mayor · 7th Floor, Iloilo City Hall, Plaza Libertad",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
@@ -46,7 +46,7 @@ export const DEPARTMENTS = [
     head: "Hon. Raisa S. Treñas",
     location: "7th Floor, Iloilo City Hall",
     category: "Executive",
-    badge: "assets/offices/city-of-iloilo.jpg",
+    badge: "img/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -60,7 +60,7 @@ export const DEPARTMENTS = [
     location: "6th Floor, Legislative Building",
     category: "Executive",
     building: "legislative",
-    badge: "assets/offices/city-council.jpg",
+    badge: "img/offices/city-council.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -73,7 +73,7 @@ export const DEPARTMENTS = [
     head: "Mr. Melchor U. Tan",
     location: "7th Floor, Iloilo City Hall",
     category: "Executive",
-    badge: "assets/offices/city-of-iloilo.jpg",
+    badge: "img/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -86,7 +86,7 @@ export const DEPARTMENTS = [
     head: "Office of the City Mayor",
     location: "7th Floor, City Hall Main Building",
     category: "Executive",
-    badge: "assets/offices/city-of-iloilo.jpg",
+    badge: "img/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -99,7 +99,7 @@ export const DEPARTMENTS = [
     head: "Rain Vincent J. Dayot",
     location: "7th Floor, City Hall Main Building",
     category: "Executive",
-    badge: "assets/offices/city-of-iloilo.jpg",
+    badge: "img/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -112,7 +112,7 @@ export const DEPARTMENTS = [
     head: "Ms. Ma. Luoy M. Sinay",
     location: "5th Floor, Iloilo City Hall",
     category: "Executive",
-    badge: "assets/offices/pio.png",
+    badge: "img/offices/pio.png",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -125,7 +125,7 @@ export const DEPARTMENTS = [
     head: "Leslie J. Nacionales",
     location: "City Hall Main Building",
     category: "Infrastructure",
-    badge: "assets/offices/city-of-iloilo.jpg",
+    badge: "img/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -138,7 +138,7 @@ export const DEPARTMENTS = [
     head: "Marion V. Aguirre",
     location: "Iloilo City",
     category: "Social & Health",
-    badge: "assets/offices/city-of-iloilo.jpg",
+    badge: "img/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -151,7 +151,7 @@ export const DEPARTMENTS = [
     head: "Mr. Rudiver R. Jungco, Sr.",
     location: "5th Floor, Iloilo City Hall",
     category: "Social & Health",
-    badge: "assets/offices/sports-development.jpg",
+    badge: "img/offices/sports-development.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -164,7 +164,7 @@ export const DEPARTMENTS = [
     head: "Ms. Jeorah P. Malones",
     location: "6th Floor, Iloilo City Hall",
     category: "Social & Health",
-    badge: "assets/offices/city-of-iloilo.jpg",
+    badge: "img/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -177,7 +177,7 @@ export const DEPARTMENTS = [
     head: "Ms. Consuelo Rico-Geduspan",
     location: "5th Floor, Iloilo City Hall",
     category: "Social & Health",
-    badge: "assets/offices/community-development.jpg",
+    badge: "img/offices/community-development.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -190,7 +190,7 @@ export const DEPARTMENTS = [
     head: "Iloilo City Government",
     location: "Iloilo City Hall",
     category: "Infrastructure",
-    badge: "assets/offices/greening-beautification.jpg",
+    badge: "img/offices/greening-beautification.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -203,7 +203,7 @@ export const DEPARTMENTS = [
     head: "PIPSM Office",
     location: "Iloilo City Hall",
     category: "Executive",
-    badge: "assets/offices/pipsm.png",
+    badge: "img/offices/pipsm.png",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -216,7 +216,7 @@ export const DEPARTMENTS = [
     head: "Iloilo City Government",
     location: "Iloilo City Hall",
     category: "Infrastructure",
-    badge: "assets/offices/infra-facility-conservation.jpg",
+    badge: "img/offices/infra-facility-conservation.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -229,7 +229,7 @@ export const DEPARTMENTS = [
     head: "Eleanor P. Gregorio",
     location: "Ground Floor, City Hall Main Building",
     category: "Social & Health",
-    badge: "assets/offices/city-of-iloilo.jpg",
+    badge: "img/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -242,7 +242,7 @@ export const DEPARTMENTS = [
     head: "Eleanor P. Gregorio",
     location: "Ground Floor, City Hall Main Building",
     category: "Social & Health",
-    badge: "assets/offices/city-of-iloilo.jpg",
+    badge: "img/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -255,7 +255,7 @@ export const DEPARTMENTS = [
     head: "City Procurement Services",
     location: "City Hall Main Building",
     category: "Finance",
-    badge: "assets/offices/city-of-iloilo.jpg",
+    badge: "img/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -268,7 +268,7 @@ export const DEPARTMENTS = [
     head: "Gabriel Felix M. Umadhay",
     location: "6th Floor, City Hall Main Building",
     category: "Finance",
-    badge: "assets/offices/city-of-iloilo.jpg",
+    badge: "img/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -281,7 +281,7 @@ export const DEPARTMENTS = [
     head: "Mr. Rammy J. Quintibano",
     location: "Iloilo City",
     category: "Public Safety",
-    badge: "assets/offices/boarding-house-commission.jpg",
+    badge: "img/offices/boarding-house-commission.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -294,7 +294,7 @@ export const DEPARTMENTS = [
     head: "City of Iloilo",
     location: "Iloilo City Hall",
     category: "Social & Health",
-    badge: "assets/offices/tfmvf.jpg",
+    badge: "img/offices/tfmvf.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -307,7 +307,7 @@ export const DEPARTMENTS = [
     head: "Iloilo City Government",
     location: "Iloilo City Hall",
     category: "Social & Health",
-    badge: "assets/offices/uswag-scholarship.jpg",
+    badge: "img/offices/uswag-scholarship.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -320,7 +320,7 @@ export const DEPARTMENTS = [
     head: "City Health Office",
     location: "Iloilo City Hall",
     category: "Social & Health",
-    badge: "assets/offices/city-health-office.png",
+    badge: "img/offices/city-health-office.png",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -333,7 +333,7 @@ export const DEPARTMENTS = [
     head: "CSWDO Iloilo City",
     location: "Iloilo City Hall",
     category: "Social & Health",
-    badge: "assets/offices/cswdo.jpg",
+    badge: "img/offices/cswdo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -346,7 +346,7 @@ export const DEPARTMENTS = [
     head: "City Treasurer’s Office",
     location: "Ground Floor, Iloilo City Hall",
     category: "Finance",
-    badge: "assets/offices/city-treasurer.jpg",
+    badge: "img/offices/city-treasurer.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -359,7 +359,7 @@ export const DEPARTMENTS = [
     head: "City Assessor’s Office",
     location: "Iloilo City Hall",
     category: "Finance",
-    badge: "assets/offices/city-assessor.png",
+    badge: "img/offices/city-assessor.png",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -372,7 +372,7 @@ export const DEPARTMENTS = [
     head: "Iloilo City Business Center",
     location: "Ground Floor, Iloilo City Hall",
     category: "Finance",
-    badge: "assets/offices/bpld.jpg",
+    badge: "img/offices/bpld.jpg",
     phone: "0909 760 7108",
     telHref: "tel:+639097607108",
     description:
@@ -385,7 +385,7 @@ export const DEPARTMENTS = [
     head: "City ENRO",
     location: "Iloilo City Hall",
     category: "Infrastructure",
-    badge: "assets/offices/city-enro.jpg",
+    badge: "img/offices/city-enro.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -398,7 +398,7 @@ export const DEPARTMENTS = [
     head: "Iloilo City TTMO",
     location: "Iloilo City",
     category: "Public Safety",
-    badge: "assets/offices/ttmo.jpg",
+    badge: "img/offices/ttmo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -411,7 +411,7 @@ export const DEPARTMENTS = [
     head: "Iloilo City Tourism Office",
     location: "Iloilo City Hall",
     category: "Executive",
-    badge: "assets/offices/city-tourism.jpg",
+    badge: "img/offices/city-tourism.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -424,7 +424,7 @@ export const DEPARTMENTS = [
     head: "City Population Office",
     location: "Iloilo City Hall",
     category: "Social & Health",
-    badge: "assets/offices/city-population.png",
+    badge: "img/offices/city-population.png",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -437,7 +437,7 @@ export const DEPARTMENTS = [
     head: "City General Services Office",
     location: "Iloilo City Hall",
     category: "Infrastructure",
-    badge: "assets/offices/cgso.png",
+    badge: "img/offices/cgso.png",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -450,7 +450,7 @@ export const DEPARTMENTS = [
     head: "City Civil Registrar",
     location: "Iloilo City Hall",
     category: "Executive",
-    badge: "assets/offices/city-civil-registry.jpg",
+    badge: "img/offices/city-civil-registry.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -463,7 +463,7 @@ export const DEPARTMENTS = [
     head: "Iloilo City POSMO",
     location: "Iloilo City Hall",
     category: "Public Safety",
-    badge: "assets/offices/posmo.jpg",
+    badge: "img/offices/posmo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -476,7 +476,7 @@ export const DEPARTMENTS = [
     head: "Local Housing Office",
     location: "Iloilo City Hall",
     category: "Social & Health",
-    badge: "assets/offices/iclho.png",
+    badge: "img/offices/iclho.png",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -489,7 +489,7 @@ export const DEPARTMENTS = [
     head: "Iloilo City DASMO",
     location: "Iloilo City Hall",
     category: "Executive",
-    badge: "assets/offices/dasmo.png",
+    badge: "img/offices/dasmo.png",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -502,7 +502,7 @@ export const DEPARTMENTS = [
     head: "Iloilo City Government",
     location: "Iloilo City",
     category: "Social & Health",
-    badge: "assets/offices/atipan-center.png",
+    badge: "img/offices/atipan-center.png",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -515,7 +515,7 @@ export const DEPARTMENTS = [
     head: "City Planning & Development Coordinator",
     location: "Iloilo City Hall",
     category: "Infrastructure",
-    badge: "assets/offices/cpdo-zoning.jpg",
+    badge: "img/offices/cpdo-zoning.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -528,7 +528,7 @@ export const DEPARTMENTS = [
     head: "DILG Iloilo City Field Office",
     location: "Iloilo City",
     category: "Executive",
-    badge: "assets/offices/dilg.png",
+    badge: "img/offices/dilg.png",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -542,7 +542,7 @@ export const DEPARTMENTS = [
     location: "Ground Floor, Legislative Building",
     category: "Infrastructure",
     building: "legislative",
-    badge: "assets/offices/obo.jpg",
+    badge: "img/offices/obo.jpg",
     phone: "0966-987-1104",
     telHref: "tel:+639669871104",
     description:
@@ -556,7 +556,7 @@ export const DEPARTMENTS = [
     location: "2nd Floor, Legislative Building",
     category: "Executive",
     building: "legislative",
-    badge: "assets/offices/liga-ng-mga-barangay.png",
+    badge: "img/offices/liga-ng-mga-barangay.png",
     phone: "(033) 320-9857",
     telHref: "tel:+63333209857",
     description:
@@ -570,7 +570,7 @@ export const DEPARTMENTS = [
     location: "Legislative Building, Iloilo City Hall",
     category: "Social & Health",
     building: "legislative",
-    badge: "assets/offices/city-agriculturist.png",
+    badge: "img/offices/city-agriculturist.png",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -584,7 +584,7 @@ export const DEPARTMENTS = [
     location: "2nd Floor, Legislative Building",
     category: "Executive",
     building: "legislative",
-    badge: "assets/offices/city-council.jpg",
+    badge: "img/offices/city-council.jpg",
     phone: "(033) 320-7512",
     telHref: "tel:+63333207512",
     description:
@@ -598,7 +598,7 @@ export const DEPARTMENTS = [
     location: "Legislative Building",
     category: "Executive",
     building: "legislative",
-    badge: "assets/offices/city-council.jpg",
+    badge: "img/offices/city-council.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -612,7 +612,7 @@ export const DEPARTMENTS = [
     location: "Legislative Building",
     category: "Social & Health",
     building: "legislative",
-    badge: "assets/offices/city-council.jpg",
+    badge: "img/offices/city-council.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -626,7 +626,7 @@ export const DEPARTMENTS = [
     location: "Legislative Building",
     category: "Executive",
     building: "legislative",
-    badge: "assets/offices/city-council.jpg",
+    badge: "img/offices/city-council.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
     description:
@@ -651,7 +651,7 @@ export const COUNCILORS = [
     role: "City Councilor",
     type: "elected",
     leadership: "",
-    photo: "assets/officials/sedfrey-cabaluna.jpg",
+    photo: "img/officials/sedfrey-cabaluna.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
     office: "Legislative Building, Iloilo City Hall"
   },
@@ -662,7 +662,7 @@ export const COUNCILORS = [
     role: "City Councilor",
     type: "elected",
     leadership: "",
-    photo: "assets/officials/jose-maria-miguel-trenas.jpg",
+    photo: "img/officials/jose-maria-miguel-trenas.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
     office: "Legislative Building, Iloilo City Hall"
   },
@@ -673,7 +673,7 @@ export const COUNCILORS = [
     role: "City Councilor",
     type: "elected",
     leadership: "Floor Leader",
-    photo: "assets/officials/rex-marcus-sarabia.jpg",
+    photo: "img/officials/rex-marcus-sarabia.jpg",
     committees: "Floor Leader · 2025–2028 Sangguniang Panlungsod",
     office: "Legislative Building, Iloilo City Hall"
   },
@@ -684,7 +684,7 @@ export const COUNCILORS = [
     role: "City Councilor",
     type: "elected",
     leadership: "",
-    photo: "assets/officials/alan-zaldivar.jpg",
+    photo: "img/officials/alan-zaldivar.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
     office: "Legislative Building, Iloilo City Hall"
   },
@@ -695,7 +695,7 @@ export const COUNCILORS = [
     role: "City Councilor",
     type: "elected",
     leadership: "",
-    photo: "assets/officials/lyndon-acap.jpg",
+    photo: "img/officials/lyndon-acap.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
     office: "Legislative Building, Iloilo City Hall"
   },
@@ -706,7 +706,7 @@ export const COUNCILORS = [
     role: "City Councilor",
     type: "elected",
     leadership: "",
-    photo: "assets/officials/nene-dela-llana.jpg",
+    photo: "img/officials/nene-dela-llana.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
     office: "Legislative Building, Iloilo City Hall"
   },
@@ -717,7 +717,7 @@ export const COUNCILORS = [
     role: "City Councilor",
     type: "elected",
     leadership: "",
-    photo: "assets/officials/mandrie-malabor.jpg",
+    photo: "img/officials/mandrie-malabor.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
     office: "Legislative Building, Iloilo City Hall"
   },
@@ -728,7 +728,7 @@ export const COUNCILORS = [
     role: "City Councilor",
     type: "elected",
     leadership: "",
-    photo: "assets/officials/frances-grace-parcon-torres.jpg",
+    photo: "img/officials/frances-grace-parcon-torres.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
     office: "Legislative Building, Iloilo City Hall"
   },
@@ -739,7 +739,7 @@ export const COUNCILORS = [
     role: "City Councilor",
     type: "elected",
     leadership: "Assistant Floor Leader",
-    photo: "assets/officials/romel-duron.jpg",
+    photo: "img/officials/romel-duron.jpg",
     committees: "Assistant Floor Leader · 2025–2028 Sangguniang Panlungsod",
     office: "Legislative Building, Iloilo City Hall"
   },
@@ -750,7 +750,7 @@ export const COUNCILORS = [
     role: "City Councilor",
     type: "elected",
     leadership: "",
-    photo: "assets/officials/johnny-young.jpg",
+    photo: "img/officials/johnny-young.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
     office: "Legislative Building, Iloilo City Hall"
   },
@@ -761,7 +761,7 @@ export const COUNCILORS = [
     role: "City Councilor",
     type: "elected",
     leadership: "",
-    photo: "assets/officials/rudolph-jeffrey-ganzon.jpg",
+    photo: "img/officials/rudolph-jeffrey-ganzon.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
     office: "Legislative Building, Iloilo City Hall"
   },
@@ -772,7 +772,7 @@ export const COUNCILORS = [
     role: "City Councilor",
     type: "elected",
     leadership: "",
-    photo: "assets/officials/sheen-marie-mabilog.jpg",
+    photo: "img/officials/sheen-marie-mabilog.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
     office: "Legislative Building, Iloilo City Hall"
   },
@@ -783,7 +783,7 @@ export const COUNCILORS = [
     role: "Liga ng mga Barangay President",
     type: "ex-officio",
     leadership: "Ex-Officio Member",
-    photo: "assets/officials/irene-ong.jpg",
+    photo: "img/officials/irene-ong.jpg",
     committees: "Barangay Sector Representative · SP Standing Committees",
     office: "Liga ng mga Barangay Office, Iloilo City"
   },
@@ -794,7 +794,7 @@ export const COUNCILORS = [
     role: "Sangguniang Kabataan Federation President",
     type: "ex-officio",
     leadership: "Ex-Officio Member",
-    photo: "assets/officials/jelma-crystel-implica.jpg",
+    photo: "img/officials/jelma-crystel-implica.jpg",
     committees: "Youth Sector Representative · SP Standing Committees",
     office: "SK Federation Office, Iloilo City"
   }

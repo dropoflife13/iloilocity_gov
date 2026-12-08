@@ -25,7 +25,7 @@ function iloilocity_seed_govph_options() {
 		$existing = array();
 	}
 
-	$seal_url = esc_url_raw( get_stylesheet_directory_uri() . '/assets/prototype/assets/iloilo-city-seal.png' );
+	$seal_url = esc_url_raw( get_stylesheet_directory_uri() . '/assets/img/iloilo-city-seal.png' );
 
 	$defaults = array(
 		'govph_logo_enable'       => '0',
@@ -42,7 +42,8 @@ function iloilocity_seed_govph_options() {
 	$is_default_gwt_logo = ( '' === trim( $current_logo ) )
 		|| ( false !== strpos( $current_logo, 'logo-masthead-large' ) )
 		|| ( false !== strpos( $current_logo, 'seal-govph' ) )
-		|| ( false !== strpos( $current_logo, 'gwt-wordpress-27.0.0/images/' ) );
+		|| ( false !== strpos( $current_logo, 'gwt-wordpress-27.0.0/images/' ) )
+		|| ( false !== strpos( $current_logo, 'assets/prototype/' ) );
 
 	$updated = false;
 	if ( $is_default_gwt_logo ) {
@@ -229,7 +230,7 @@ function iloilocity_run_auto_setup() {
 	iloilocity_seed_govph_options();
 	iloilocity_seed_starter_pages();
 	iloilocity_seed_primary_menu();
-	update_option( 'iloilocity_gwt_seeded_v7', '1', false );
+	update_option( 'iloilocity_gwt_seeded_v8', '1', false );
 }
 add_action( 'after_switch_theme', 'iloilocity_run_auto_setup' );
 
@@ -237,7 +238,7 @@ add_action( 'after_switch_theme', 'iloilocity_run_auto_setup' );
  * Trigger once on init for already-active LocalWP or staging installs.
  */
 function iloilocity_maybe_run_auto_setup() {
-	if ( '1' === get_option( 'iloilocity_gwt_seeded_v7' ) ) {
+	if ( '1' === get_option( 'iloilocity_gwt_seeded_v8' ) ) {
 		return;
 	}
 	iloilocity_run_auto_setup();
