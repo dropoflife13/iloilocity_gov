@@ -47,8 +47,9 @@ export const DEPARTMENTS = [
     location: "7th Floor, Iloilo City Hall",
     category: "Executive",
     badge: "img/offices/city-of-iloilo.jpg",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "(033) 335-0689",
+    telHref: "tel:+63333350689",
+    facebook: "https://www.facebook.com/profile.php?id=61553662959404",
     description:
       "Chief executive leadership, city-wide policy direction, inter-agency coordination, and executive oversight."
   },
@@ -61,8 +62,9 @@ export const DEPARTMENTS = [
     category: "Executive",
     building: "legislative",
     badge: "img/offices/city-council.jpg",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "(033) 351-0376",
+    telHref: "tel:+63333510376",
+    facebook: "https://www.facebook.com/CongJamJam/",
     description:
       "Presiding office of the Sangguniang Panlungsod, legislative agenda coordination, and council secretariat support."
   },
@@ -74,8 +76,9 @@ export const DEPARTMENTS = [
     location: "7th Floor, Iloilo City Hall",
     category: "Executive",
     badge: "img/offices/city-of-iloilo.jpg",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "(033) 337-6748",
+    telHref: "tel:+63333376748",
+    facebook: "https://www.facebook.com/iloilocitygov/",
     description:
       "General city administration, operational coordination across departments, and implementation of executive directives."
   },
@@ -89,6 +92,7 @@ export const DEPARTMENTS = [
     badge: "img/offices/city-of-iloilo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/iloilocitygov/",
     description:
       "Executive scheduling, intergovernmental liaison, special civic initiatives, and citizen correspondence handling."
   },
@@ -100,8 +104,9 @@ export const DEPARTMENTS = [
     location: "7th Floor, City Hall Main Building",
     category: "Executive",
     badge: "img/offices/city-of-iloilo.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 703",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/iloilocitygov/",
     description:
       "Internal administrative services, records workflow, personnel coordination, and City Hall operations support."
   },
@@ -113,8 +118,9 @@ export const DEPARTMENTS = [
     location: "5th Floor, Iloilo City Hall",
     category: "Executive",
     badge: "img/offices/pio.png",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 515",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/iloilocitygov",
     description:
       "Official civic bulletins, public advisories, media relations, and transparent city government communications."
   },
@@ -126,7 +132,7 @@ export const DEPARTMENTS = [
     location: "City Hall Main Building",
     category: "Infrastructure",
     badge: "img/offices/city-of-iloilo.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 857",
     telHref: "tel:+63333331111",
     description:
       "Inventory, custodianship, maintenance, and asset lifecycle tracking for city-owned facilities and equipment."
@@ -139,8 +145,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City",
     category: "Social & Health",
     badge: "img/offices/city-of-iloilo.jpg",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "(033) 335-40-78",
+    telHref: "tel:+63333354078",
+    facebook: "https://www.facebook.com/iloilocitypubliclibrary/",
     description:
       "Public reading rooms, digital literacy resources, archival collections, and community learning programs."
   },
@@ -152,8 +159,9 @@ export const DEPARTMENTS = [
     location: "5th Floor, Iloilo City Hall",
     category: "Social & Health",
     badge: "img/offices/sports-development.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 522",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/iloilocitysports",
     description:
       "Grassroots athletics, Iloilo City Sports Academy clinics, city tournaments, and public sports facility programming."
   },
@@ -165,7 +173,7 @@ export const DEPARTMENTS = [
     location: "6th Floor, Iloilo City Hall",
     category: "Social & Health",
     badge: "img/offices/city-of-iloilo.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 519",
     telHref: "tel:+63333331111",
     description:
       "Youth leadership formation, Sangguniang Kabataan coordination, scholarships, and civic engagement programs."
@@ -178,8 +186,9 @@ export const DEPARTMENTS = [
     location: "5th Floor, Iloilo City Hall",
     category: "Social & Health",
     badge: "img/offices/community-development.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 502",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/profile.php?id=100084825126699",
     description:
       "Barangay Secretariat coordination, grassroots organizing, livelihood support, and community resilience across all 7 districts."
   },
@@ -191,8 +200,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Infrastructure",
     badge: "img/offices/greening-beautification.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 843",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/p/Office-of-the-Greening-and-Beautification-Division-100095609880863/",
     description:
       "Urban forestry, public plazas landscaping, river esplanade greenery, and citywide civic beautification programs."
   },
@@ -204,8 +214,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Executive",
     badge: "img/offices/pipsm.png",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 / local 837",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/iloilocitygov",
     description:
       "Human resource information systems, municipal payroll operations, and personnel records management."
   },
@@ -217,8 +228,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Infrastructure",
     badge: "img/offices/infra-facility-conservation.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 / local 878 & 863",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/IloiloCityFCO/",
     description:
       "Upkeep, preventive maintenance, and conservation of city public buildings, streetlighting, and civic infrastructure."
   },
@@ -230,8 +242,9 @@ export const DEPARTMENTS = [
     location: "Ground Floor, City Hall Main Building",
     category: "Social & Health",
     badge: "img/offices/city-of-iloilo.jpg",
-    phone: "(033) 333-1111",
+    phone: "333-1111 local 111 & 812",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/p/Iloilo-City-Office-for-Senior-Citizens-Affairs-OSCA-100064902661638/",
     description:
       "Senior citizen ID issuance, social pension assistance, wellness activities, and elder welfare advocacy."
   },
@@ -243,8 +256,9 @@ export const DEPARTMENTS = [
     location: "Ground Floor, City Hall Main Building",
     category: "Social & Health",
     badge: "img/offices/city-of-iloilo.jpg",
-    phone: "(033) 333-1111",
+    phone: "333-1111 local 111 & 812",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/PDAOIloiloCity/",
     description:
       "PWD ID registration, accessibility advocacy, inclusive livelihood referrals, and assistive support services."
   },
@@ -256,8 +270,9 @@ export const DEPARTMENTS = [
     location: "City Hall Main Building",
     category: "Finance",
     badge: "img/offices/city-of-iloilo.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 704",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/iloilocitygov/",
     description:
       "Procurement planning, bid documentation coordination, and compliance support for the Bids and Awards Committee."
   },
@@ -269,8 +284,9 @@ export const DEPARTMENTS = [
     location: "6th Floor, City Hall Main Building",
     category: "Finance",
     badge: "img/offices/city-of-iloilo.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 517",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/PesoIloiloCityOfficial/",
     description:
       "Job matching, career fairs, skills training referrals, and local employment facilitation for Ilonggo jobseekers."
   },
@@ -284,6 +300,7 @@ export const DEPARTMENTS = [
     badge: "img/offices/boarding-house-commission.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/IloiloBHC",
     description:
       "Inspection, safety compliance, and regulatory standards for student dormitories and boarding houses across Iloilo City."
   },
@@ -295,8 +312,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Social & Health",
     badge: "img/offices/tfmvf.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 / local 516",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/TFMVFoffice",
     description:
       "Community values formation, family welfare education, and civic character-building partnerships across barangays."
   },
@@ -308,8 +326,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Social & Health",
     badge: "img/offices/uswag-scholarship.jpg",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "09457327616",
+    telHref: "tel:+639457327616",
+    facebook: "https://www.facebook.com/uswagscholarship",
     description:
       "City educational grants, college scholarship screening, and academic support for deserving Ilonggo students."
   },
@@ -321,8 +340,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Social & Health",
     badge: "img/offices/city-health-office.png",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "(033) 337-5074",
+    telHref: "tel:+63333375074",
+    facebook: "https://www.facebook.com/IloiloCityHealthOffice/",
     description:
       "Primary healthcare, environmental health and sanitation inspections, district health centers, and public immunization."
   },
@@ -336,6 +356,7 @@ export const DEPARTMENTS = [
     badge: "img/offices/cswdo.jpg",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/IloiloCitySocialWelfareandDevelopmentOffice/",
     description:
       "Crisis intervention, family and child protection, social assistance, and disaster relief coordination for Ilonggo families."
   },
@@ -347,8 +368,9 @@ export const DEPARTMENTS = [
     location: "Ground Floor, Iloilo City Hall",
     category: "Finance",
     badge: "img/offices/city-treasurer.jpg",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "(033) 337-6748",
+    telHref: "tel:+63333376748",
+    facebook: "https://www.facebook.com/profile.php?id=100064911511775",
     description:
       "Local tax collection, real property and business tax assessment payments, revenue custody, and offsite payment centers."
   },
@@ -362,6 +384,7 @@ export const DEPARTMENTS = [
     badge: "img/offices/city-assessor.png",
     phone: "(033) 333-1111",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/iloilocityassessor",
     description:
       "Real property appraisal, tax declarations, cadastral mapping, and assessment records across all seven city districts."
   },
@@ -373,8 +396,9 @@ export const DEPARTMENTS = [
     location: "Ground Floor, Iloilo City Hall",
     category: "Finance",
     badge: "img/offices/bpld.jpg",
-    phone: "0909 760 7108",
-    telHref: "tel:+639097607108",
+    phone: "(033) 333-0059",
+    telHref: "tel:+63333330059",
+    facebook: "https://www.facebook.com/iloilocity.bpld",
     description:
       "Business registration, annual permit renewals, eLGU-BPLS online processing, and regulatory compliance for enterprises."
   },
@@ -386,8 +410,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Infrastructure",
     badge: "img/offices/city-enro.jpg",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "(033) 337-0076",
+    telHref: "tel:+63333370076",
+    facebook: "https://www.facebook.com/profile.php?id=61566646858542",
     description:
       "Solid waste management, river and coastal protection, environmental clearances, and climate resilience initiatives."
   },
@@ -399,8 +424,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City",
     category: "Public Safety",
     badge: "img/offices/ttmo.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 504",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/Icttmo-Iloilo-City-Traffic-and-Transportation-Management-Office-61554139828177/",
     description:
       "Traffic engineering, road discipline enforcement, transport route management, and active-mobility safety."
   },
@@ -412,8 +438,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Executive",
     badge: "img/offices/city-tourism.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 869",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/iloilocitytourism",
     description:
       "Heritage tourism promotion, Dinagyang Festival coordination, gastronomy initiatives, and visitor information services."
   },
@@ -425,8 +452,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Social & Health",
     badge: "img/offices/city-population.png",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 513 & 514",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/iloilocitypopulationoffice",
     description:
       "Population data management, responsible parenthood counseling, family welfare programs, and demographic planning."
   },
@@ -438,8 +466,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Infrastructure",
     badge: "img/offices/cgso.png",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 / local 525",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/IloCGSO",
     description:
       "City Hall logistics, municipal supplies custody, fleet support, and public property maintenance."
   },
@@ -451,8 +480,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Executive",
     badge: "img/offices/city-civil-registry.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 853",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/IloiloCityLCR",
     description:
       "Registration and certification of birth, marriage, and death records along with civil registry corrections."
   },
@@ -464,8 +494,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Public Safety",
     badge: "img/offices/posmo.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 851 & 503",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/pstmoiloilocity",
     description:
       "Citywide peace and order operations, ordinance enforcement, public market security, and crowd safety management."
   },
@@ -477,8 +508,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Social & Health",
     badge: "img/offices/iclho.png",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "(033) 337-2059",
+    telHref: "tel:+63333372059",
+    facebook: "https://www.facebook.com/IloiloCityHousing",
     description:
       "Socialized housing programs, resettlement site management, urban poor shelter assistance, and homeownership support."
   },
@@ -490,8 +522,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Executive",
     badge: "img/offices/dasmo.png",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 local 899",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/icgdasmo",
     description:
       "Municipal data analytics, digital systems architecture, information security, and e-governance modernization."
   },
@@ -503,8 +536,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City",
     category: "Social & Health",
     badge: "img/offices/atipan-center.png",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "09475833564",
+    telHref: "tel:+639475833564",
+    facebook: "https://www.facebook.com/people/Atipan-Center/61584172473770/",
     description:
       "Integrated citizen care hub providing health referrals, educational aid, senior and PWD assistance, and social services."
   },
@@ -516,8 +550,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City Hall",
     category: "Infrastructure",
     badge: "img/offices/cpdo-zoning.jpg",
-    phone: "(033) 333-1111",
+    phone: "(033) 333-1111 / local 840",
     telHref: "tel:+63333331111",
+    facebook: "https://www.facebook.com/IloiloCPDO",
     description:
       "Comprehensive land use planning, zoning clearances, urban development blueprints, and socioeconomic investment tracking."
   },
@@ -529,8 +564,9 @@ export const DEPARTMENTS = [
     location: "Iloilo City",
     category: "Executive",
     badge: "img/offices/dilg.png",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "(033) 337-6647 local 506 & 507",
+    telHref: "tel:+63333376647",
+    facebook: "https://www.facebook.com/DILG6IloiloCity",
     description:
       "Local governance oversight, Seal of Good Local Governance compliance, barangay capacity building, and policy coordination."
   },
@@ -545,6 +581,7 @@ export const DEPARTMENTS = [
     badge: "img/offices/obo.jpg",
     phone: "0966-987-1104",
     telHref: "tel:+639669871104",
+    facebook: "https://www.facebook.com/p/Office-of-the-Building-Official-Iloilo-City-100068871023971/",
     description:
       "Building permits, occupancy certificates, structural safety inspections, and National Building Code enforcement."
   },
@@ -559,6 +596,7 @@ export const DEPARTMENTS = [
     badge: "img/offices/liga-ng-mga-barangay.png",
     phone: "(033) 320-9857",
     telHref: "tel:+63333209857",
+    facebook: "https://www.facebook.com/lnbiloilocity",
     description:
       "Coordination of all 180 barangays in Iloilo City, grassroots legislative representation, and community governance support."
   },
@@ -571,8 +609,9 @@ export const DEPARTMENTS = [
     category: "Social & Health",
     building: "legislative",
     badge: "img/offices/city-agriculturist.png",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "(033) 335-0841",
+    telHref: "tel:+63333350841",
+    facebook: "https://www.facebook.com/IloiloCityAgriculturist/",
     description:
       "Urban agriculture, coastal fisheries management, food security programs, and technical assistance for farmers and fisherfolk."
   },
@@ -587,6 +626,7 @@ export const DEPARTMENTS = [
     badge: "img/offices/city-council.jpg",
     phone: "(033) 320-7512",
     telHref: "tel:+63333207512",
+    facebook: "https://www.facebook.com/p/Lyndon-Varona-Acap-61558774447105/",
     description:
       "Sangguniang Panlungsod legislative office serving citizens of Iloilo City."
   },
@@ -595,12 +635,13 @@ export const DEPARTMENTS = [
     name: "City Council – Duron Office",
     role: "City Councilor · Assistant Floor Leader",
     head: "Hon. Romel D. Duron",
-    location: "Legislative Building",
+    location: "Room 203, 2nd Floor, New Sanggunian Building",
     category: "Executive",
     building: "legislative",
     badge: "img/offices/city-council.jpg",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "(033) 337-3219",
+    telHref: "tel:+63333373219",
+    facebook: "https://www.facebook.com/CouncilorRomelDuron/",
     description:
       "Sangguniang Panlungsod legislative office and Assistant Floor Leader desk."
   },
@@ -609,12 +650,13 @@ export const DEPARTMENTS = [
     name: "Office of the Sangguniang Kabataan",
     role: "SK Federation President",
     head: "Hon. Jelma Crystel Implica",
-    location: "Legislative Building",
+    location: "Room 206, 2nd Floor, Iloilo City Hall Annex Building",
     category: "Social & Health",
     building: "legislative",
     badge: "img/offices/city-council.jpg",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "(033) 332-4353",
+    telHref: "tel:+63333324353",
+    facebook: "https://www.facebook.com/jelmacrystel/",
     description:
       "Youth legislative representation and Sangguniang Kabataan Federation coordination across Iloilo City."
   },
@@ -627,8 +669,9 @@ export const DEPARTMENTS = [
     category: "Executive",
     building: "legislative",
     badge: "img/offices/city-council.jpg",
-    phone: "(033) 333-1111",
-    telHref: "tel:+63333331111",
+    phone: "(033) 351-0359",
+    telHref: "tel:+63333510359",
+    facebook: "https://www.facebook.com/people/Mandrie-Ticao-Malabor/100068214524911/",
     description:
       "Sangguniang Panlungsod legislative office serving citizens of Iloilo City."
   }
@@ -653,7 +696,9 @@ export const COUNCILORS = [
     leadership: "",
     photo: "img/officials/sedfrey-cabaluna.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
-    office: "Legislative Building, Iloilo City Hall"
+    office: "Room 517, 5th Floor, New Legislative Building, Ortiz Street, Iloilo City",
+    phone: "(033) 337-2722",
+    telHref: "tel:+63333372722"
   },
   {
     slug: "jose-maria-miguel-trenas",
@@ -664,7 +709,9 @@ export const COUNCILORS = [
     leadership: "",
     photo: "img/officials/jose-maria-miguel-trenas.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
-    office: "Legislative Building, Iloilo City Hall"
+    office: "Room 514, 5th Floor, Iloilo City Hall Annex Building, Plaza Libertad",
+    phone: "(033) 320-8364",
+    telHref: "tel:+63333208364"
   },
   {
     slug: "rex-marcus-sarabia",
@@ -675,7 +722,9 @@ export const COUNCILORS = [
     leadership: "Floor Leader",
     photo: "img/officials/rex-marcus-sarabia.jpg",
     committees: "Floor Leader · 2025–2028 Sangguniang Panlungsod",
-    office: "Legislative Building, Iloilo City Hall"
+    office: "Room 513, 5th Floor, Legislative Building, Plaza Libertad, Iloilo City",
+    phone: "(033) 337-4290",
+    telHref: "tel:+63333374290"
   },
   {
     slug: "alan-zaldivar",
@@ -686,7 +735,9 @@ export const COUNCILORS = [
     leadership: "",
     photo: "img/officials/alan-zaldivar.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
-    office: "Legislative Building, Iloilo City Hall"
+    office: "Room 310, 3rd Floor, Annex Building, Iloilo City Hall, Plaza Libertad",
+    phone: "(033) 332-4479",
+    telHref: "tel:+63333324479"
   },
   {
     slug: "lyndon-acap",
@@ -697,7 +748,9 @@ export const COUNCILORS = [
     leadership: "",
     photo: "img/officials/lyndon-acap.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
-    office: "Legislative Building, Iloilo City Hall"
+    office: "2nd Floor, Legislative Building, Iloilo City Hall",
+    phone: "(033) 320-7512 / 0945-873-3554",
+    telHref: "tel:+63333207512"
   },
   {
     slug: "nene-dela-llana",
@@ -708,7 +761,9 @@ export const COUNCILORS = [
     leadership: "",
     photo: "img/officials/nene-dela-llana.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
-    office: "Legislative Building, Iloilo City Hall"
+    office: "Room 309, 3rd Floor, New Legislative Building, Iloilo City",
+    phone: "(033) 320-7582",
+    telHref: "tel:+63333207582"
   },
   {
     slug: "mandrie-malabor",
@@ -719,7 +774,9 @@ export const COUNCILORS = [
     leadership: "",
     photo: "img/officials/mandrie-malabor.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
-    office: "Legislative Building, Iloilo City Hall"
+    office: "Legislative Building, Iloilo City Hall",
+    phone: "(033) 332-4348",
+    telHref: "tel:+63333324348"
   },
   {
     slug: "frances-grace-parcon-torres",
@@ -730,7 +787,9 @@ export const COUNCILORS = [
     leadership: "",
     photo: "img/officials/frances-grace-parcon-torres.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
-    office: "Legislative Building, Iloilo City Hall"
+    office: "3rd Floor, Legislative Building, Iloilo City Hall",
+    phone: "(033) 336-0699",
+    telHref: "tel:+63333360699"
   },
   {
     slug: "romel-duron",
@@ -741,7 +800,9 @@ export const COUNCILORS = [
     leadership: "Assistant Floor Leader",
     photo: "img/officials/romel-duron.jpg",
     committees: "Assistant Floor Leader · 2025–2028 Sangguniang Panlungsod",
-    office: "Legislative Building, Iloilo City Hall"
+    office: "Room 203, 2nd Floor, New Sanggunian Building, Ortiz Street, Iloilo City",
+    phone: "(033) 337-3219",
+    telHref: "tel:+63333373219"
   },
   {
     slug: "johnny-young",
@@ -752,7 +813,9 @@ export const COUNCILORS = [
     leadership: "",
     photo: "img/officials/johnny-young.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
-    office: "Legislative Building, Iloilo City Hall"
+    office: "Room 516, 5th Floor, Legislative Building, Plaza Libertad, Iloilo City",
+    phone: "(033) 337-4147",
+    telHref: "tel:+63333374147"
   },
   {
     slug: "rudolph-jeffrey-ganzon",
@@ -763,7 +826,9 @@ export const COUNCILORS = [
     leadership: "",
     photo: "img/officials/rudolph-jeffrey-ganzon.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
-    office: "Legislative Building, Iloilo City Hall"
+    office: "Room 308, 3rd Floor, New Legislative Building, Plaza Libertad, Iloilo City",
+    phone: "(033) 337-5212",
+    telHref: "tel:+63333375212"
   },
   {
     slug: "sheen-marie-mabilog",
@@ -774,7 +839,9 @@ export const COUNCILORS = [
     leadership: "",
     photo: "img/officials/sheen-marie-mabilog.jpg",
     committees: "Member, 2025–2028 SP Standing Committees",
-    office: "Legislative Building, Iloilo City Hall"
+    office: "Legislative Building, Iloilo City Hall",
+    phone: "(033) 320-5985 / 0916-736-8950",
+    telHref: "tel:+63333205985"
   },
   {
     slug: "irene-ong",
@@ -785,7 +852,9 @@ export const COUNCILORS = [
     leadership: "Ex-Officio Member",
     photo: "img/officials/irene-ong.jpg",
     committees: "Barangay Sector Representative · SP Standing Committees",
-    office: "Liga ng mga Barangay Office, Iloilo City"
+    office: "Unit 1, 2nd Floor, Legislative Building, Ortiz Street, Iloilo City",
+    phone: "(033) 320-9857",
+    telHref: "tel:+63333209857"
   },
   {
     slug: "jelma-crystel-implica",
@@ -796,7 +865,9 @@ export const COUNCILORS = [
     leadership: "Ex-Officio Member",
     photo: "img/officials/jelma-crystel-implica.jpg",
     committees: "Youth Sector Representative · SP Standing Committees",
-    office: "SK Federation Office, Iloilo City"
+    office: "Room 206, 2nd Floor, Iloilo City Hall Annex Building, Plaza Libertad",
+    phone: "(033) 332-4353",
+    telHref: "tel:+63333324353"
   }
 ];
 
@@ -894,8 +965,8 @@ export function findOfficialBySlug(slug) {
         leadership: c.leadership || "",
         photo: c.photo || "",
         office: c.office,
-        phone: "(033) 333-1111",
-        telHref: "tel:+63333331111",
+        phone: c.phone || "(033) 333-1111",
+        telHref: c.telHref || "tel:+63333331111",
         mandate:
           c.type === "ex-officio"
             ? `Represents the ${c.role} constituency in the Sangguniang Panlungsod, advancing ordinances, resolutions, and sector programs for Iloilo City.`

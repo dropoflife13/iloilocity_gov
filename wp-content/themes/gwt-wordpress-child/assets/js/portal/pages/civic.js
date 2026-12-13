@@ -4,10 +4,9 @@ import {
   OBO_FORMS,
   HISTORY_ERAS,
   HISTORY_SIGNIFICANCE,
-  CITY_PROFILE,
-  CITY_RECOGNITIONS,
   EMERGENCY_NUMBERS
 } from "../data/portal.js";
+import { ABOUT_ILOILO } from "../data/about.js";
 import { ICONS, pgHead, docRow, accordion, bindDocNotice } from "../components/ui.js";
 
 export const CIVIC_PAGES = {
@@ -140,49 +139,128 @@ export const CIVIC_PAGES = {
   },
 
   history: {
-    title: "History of Iloilo City",
+    title: "About Iloilo City",
     crumb: "About Iloilo",
     render() {
+      const prof = ABOUT_ILOILO.profile;
+      const vm = ABOUT_ILOILO.visionMission;
+
+      const renderFactCards = (cards) =>
+        '<div class="g3">' +
+        cards.map((c) => (
+          '<div class="card about-card">' +
+          "<h3>" + esc(c.title) + "</h3>" +
+          '<ul class="nl">' +
+          c.facts.map((f) => "<li><strong>" + esc(f[0]) + "</strong><span>" + esc(f[1]) + "</span></li>").join("") +
+          "</ul></div>"
+        )).join("") +
+        "</div>";
+
+      const renderBulletCards = (cards) =>
+        '<div class="g3">' +
+        cards.map((c) => (
+          '<div class="card about-card">' +
+          "<h3>" + esc(c.title) + "</h3>" +
+          '<ul class="about-bullets">' +
+          c.bullets.map((b) => "<li>" + esc(b) + "</li>").join("") +
+          "</ul></div>"
+        )).join("") +
+        "</div>";
+
+      const districtChips = prof.districts.map((dist, idx) => (
+        '<button type="button" class="about-dist-btn' + (idx === 0 ? " is-active" : "") + '" data-dist-id="' + esc(dist.id) + '" aria-pressed="' + (idx === 0 ? "true" : "false") + '">' +
+        "<strong>" + esc(dist.name) + "</strong>" +
+        "<span>" + esc(dist.count) + " barangays</span>" +
+        "<small>" + esc(dist.tagline) + "</small>" +
+        "</button>"
+      )).join("");
+
+      const districtPanels = prof.districts.map((dist, idx) => (
+        '<div class="card about-brgy-panel" data-dist-panel="' + esc(dist.id) + '"' + (idx === 0 ? "" : " hidden") + ">" +
+        "<h3>" + esc(dist.name) + " (" + esc(dist.count) + " Barangays)</h3>" +
+        '<ol class="about-brgy-grid">' +
+        dist.barangays.map((b, bi) => (
+          '<li><span>' + esc(String(bi + 1) + ". " + b) + "</span>" +
+          '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("Barangay " + b + ", " + dist.name + ", Iloilo City, Philippines") + '" target="_blank" rel="noopener noreferrer">Map</a></li>'
+        )).join("") +
+        "</ol></div>"
+      )).join("");
+
       return (
-        pgHead("About Iloilo", "History of Iloilo City", "From Pre-Colonial Irong-Irong and Queen Regent’s Most Loyal City to Modern Smart & Bike Capital") +
-        '<div class="pg">' +
+        pgHead("About Iloilo", "About Iloilo City", "History, City Profile, 180 Barangays, Vision & Mission, and Official Recognitions") +
+        '<div class="pg wide">' +
         '<div class="tabs2" role="tablist" id="ht" aria-label="About Iloilo City tabs">' +
-        '<button type="button" role="tab" aria-selected="true" data-htab="0">Historical Timeline</button>' +
+        '<button type="button" role="tab" aria-selected="true" data-htab="0">History</button>' +
         '<button type="button" role="tab" aria-selected="false" data-htab="1">City Profile</button>' +
         '<button type="button" role="tab" aria-selected="false" data-htab="2">Vision &amp; Mission</button>' +
         '<button type="button" role="tab" aria-selected="false" data-htab="3">Recognitions</button>' +
         "</div>" +
+
         '<div id="hp0">' +
-        '<div class="card"><h3>The Queen City of the South</h3><p>Iloilo City stands at the heart of Panay Island as one of the Philippines’ most storied civic, commercial, and educational capitals—blending centuries-old heritage with sustainable modern urbanism.</p></div>' +
+        '<div class="card about-card"><h3>The Queen City of the South</h3><p>Iloilo City stands at the heart of Panay Island as one of the Philippines’ most storied civic, commercial, and educational capitals—blending centuries-old heritage with sustainable modern urbanism.</p></div>' +
         '<div class="tl">' +
         HISTORY_ERAS.map((item) => (
-          '<div class="card"><h3>' + esc(item.era) + "</h3><p>" + esc(item.text) + "</p></div>"
+          '<div class="card about-card"><h3>' + esc(item.era) + "</h3><p>" + esc(item.text) + "</p></div>"
         )).join("") +
         "</div>" +
-        '<div class="sp"><h2>Pillars of Historical Significance</h2><div class="card">' +
+        '<div class="sp"><h2>Pillars of Historical Significance</h2><div class="card about-card">' +
         HISTORY_SIGNIFICANCE.map((sig) => (
           '<div class="ix">' + ICONS.bldg + "<div><strong>" + esc(sig[0]) + "</strong><p>" + esc(sig[1]) + "</p></div></div>"
         )).join("") +
         "</div></div>" +
         "</div>" +
+
         '<div id="hp1" hidden>' +
-        '<div class="card"><h3>Iloilo City Profile</h3>' +
-        '<ul class="nl">' +
-        CITY_PROFILE.map((r) => "<li><strong>" + esc(r[0]) + "</strong><span>" + esc(r[1]) + "</span></li>").join("") +
-        "</ul></div>" +
+        '<div class="sp"><h2>Geography</h2>' + renderFactCards(prof.geography) + "</div>" +
+        '<div class="sp"><h2>Demographics</h2>' + renderFactCards(prof.demographics) + "</div>" +
+        '<div class="sp"><h2>Economy</h2>' + renderBulletCards(prof.economy) + "</div>" +
+        '<div class="sp">' +
+        "<h2>Districts &amp; Complete List of 180 Barangays</h2>" +
+        '<p style="margin:0 0 14px;color:var(--mut)">Select a district to view its complete barangay directory and Google Maps links.</p>' +
+        '<div class="about-dist-grid" id="about-dist-grid" role="group" aria-label="Iloilo City 7 Districts">' + districtChips + "</div>" +
+        '<div class="sp" id="about-brgy-wrap">' + districtPanels + "</div>" +
         "</div>" +
+        "</div>" +
+
         '<div id="hp2" hidden>' +
         '<div class="g2">' +
-        '<div class="card"><h3>City Vision</h3><p>A premier, livable, resilient, and sustainable heritage city in the Visayas—powered by transparent governance, green mobility, inclusive economic opportunity, and empowered Ilonggo families.</p></div>' +
-        '<div class="card"><h3>City Mission</h3><p>To deliver responsive, citizen-first public services, uphold fiscal accountability, modernize civic infrastructure, and cultivate a safe, educated, and culturally vibrant Iloilo City where every resident thrives.</p></div>' +
+        '<div class="card about-card about-vm-card"><h3>Vision Statement</h3><p>“' + esc(vm.vision) + '”</p></div>' +
+        '<div class="card about-card about-vm-card"><h3>Mission Statement</h3><p>“' + esc(vm.mission) + '”</p></div>' +
         "</div>" +
-        "</div>" +
-        '<div id="hp3" hidden>' +
-        '<div class="g2">' +
-        CITY_RECOGNITIONS.map((rec) => (
-          '<div class="card"><h3>' + esc(rec[0]) + "</h3><p>" + esc(rec[1]) + "</p></div>"
+        '<div class="sp"><h2>Strategic Goals</h2><div class="g3">' +
+        vm.goals.map((g) => (
+          '<div class="card about-card"><h3>' + esc(g[0]) + "</h3><p>" + esc(g[1]) + "</p></div>"
         )).join("") +
+        "</div></div>" +
+        '<div class="sp"><h2>Core Values</h2><div class="card about-card">' +
+        '<p style="margin:0 0 14px">The guiding principles that shape all policies, programs, and actions of the Iloilo City Government:</p>' +
+        '<div class="about-values">' +
+        vm.coreValues.map((v) => '<span class="about-value-pill">' + esc(v) + "</span>").join("") +
+        "</div></div></div>" +
+        '<div class="sp"><h2>Quality Policy</h2><div class="card about-card"><p>' + esc(vm.qualityPolicy) + "</p></div></div>" +
+        '<div class="sp"><h2>To Realize Commitment, We Shall RISE</h2><div class="g2">' +
+        vm.rise.map((r) => (
+          '<div class="card about-card about-rise-card">' +
+          '<span class="about-rise-letter" aria-hidden="true">' + esc(r[0]) + "</span>" +
+          "<div><h3>" + esc(r[1]) + "</h3><p>" + esc(r[2]) + "</p></div>" +
+          "</div>"
+        )).join("") +
+        "</div></div>" +
         "</div>" +
+
+        '<div id="hp3" hidden>' +
+        '<div class="card about-card"><p>Iloilo City has consistently been recognized for excellence in governance, urban development, sustainability, and quality of life.</p></div>' +
+        ABOUT_ILOILO.awards.map((grp) => (
+          '<div class="sp"><h2>' + esc(grp.category) + '</h2><div class="g2">' +
+          grp.items.map((aw) => (
+            '<div class="card about-card">' +
+            "<h3>" + esc(aw[0]) + "</h3>" +
+            '<p class="about-award-by"><strong>Awarded by:</strong> ' + esc(aw[1]) + "</p>" +
+            "<p>" + esc(aw[2]) + "</p>" +
+            "</div>"
+          )).join("") +
+          "</div></div>"
+        )).join("") +
         "</div>" +
         "</div>"
       );
@@ -196,6 +274,22 @@ export const CIVIC_PAGES = {
             other.setAttribute("aria-selected", selected ? "true" : "false");
             const panel = root.querySelector("#hp" + j);
             if (panel) panel.hidden = !selected;
+          });
+        });
+      });
+
+      const distBtns = root.querySelectorAll("#about-dist-grid button[data-dist-id]");
+      const distPanels = root.querySelectorAll("#about-brgy-wrap [data-dist-panel]");
+      distBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-dist-id");
+          distBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          distPanels.forEach((p) => {
+            p.hidden = p.getAttribute("data-dist-panel") !== id;
           });
         });
       });

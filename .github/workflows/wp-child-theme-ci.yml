@@ -31,7 +31,7 @@ jobs:
       - name: Package installable gwt-wordpress-child.zip
         run: |
           cd wp-content/themes
-          zip -r "${{ github.workspace }}/gwt-wordpress-child.zip" gwt-wordpress-child -x "*.DS_Store"
+          zip -r "${{ github.workspace }}/gwt-wordpress-child.zip" gwt-wordpress-child -x "*.DS_Store" -x "gwt-wordpress-child/inc/vendors/*" -x "gwt-wordpress-child/inc/vendors/**"
           unzip -l "${{ github.workspace }}/gwt-wordpress-child.zip"
 
       - name: Upload child theme artifact

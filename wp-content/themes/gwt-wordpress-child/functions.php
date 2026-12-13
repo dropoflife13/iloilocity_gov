@@ -194,6 +194,19 @@ function iloilocity_proto_script_module_type( $tag, $handle, $src ) {
 add_filter( 'script_loader_tag', 'iloilocity_proto_script_module_type', 10, 3 );
 
 /**
+ * Disable XML-RPC and block unauthenticated `?author=` username enumeration.
+ */
+add_filter( 'xmlrpc_enabled', '__return_false' );
+
+function iloilocity_block_author_enumeration() {
+	if ( ! is_admin() && ! is_user_logged_in() && isset( $_GET['author'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		wp_safe_redirect( home_url( '/' ), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'iloilocity_block_author_enumeration', 1 );
+
+/**
  * Load Iloilo City REST API endpoints, search prioritization, and GWT auto-setup.
  */
 require_once get_stylesheet_directory() . '/inc/rest-api.php';

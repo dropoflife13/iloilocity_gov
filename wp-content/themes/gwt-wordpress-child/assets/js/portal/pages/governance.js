@@ -194,6 +194,7 @@ function renderSingleDepartmentCard(d) {
     `<p><strong>Location:</strong> ${esc(d.location)}</p>` +
     '<div class="ln">' +
     `<a href="${esc(d.telHref)}">${esc(d.phone)}</a>` +
+    (d.facebook ? `<a href="${esc(d.facebook)}" target="_blank" rel="noopener noreferrer">Facebook</a>` : "") +
     '<a href="#contact">Directory</a>' +
     '<a href="#governance">Hierarchy</a>' +
     "</div>" +

@@ -981,3 +981,167 @@ body.contrast .wp-ts-cta {
   color: var(--navy, #0E2447);
   border-bottom: 2px solid var(--navy, #0E2447);
 }
+
+/* About Iloilo City (City Profile, 180 Barangays, Vision/Mission/RISE, Awards) */
+#iloilo-proto-root .about-card {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+#iloilo-proto-root .about-bullets {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.7;
+  color: var(--ink-2, #334155);
+}
+
+#iloilo-proto-root .about-dist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+#iloilo-proto-root .about-dist-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0E2447;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+#iloilo-proto-root .about-dist-btn span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1D4ED8;
+}
+
+#iloilo-proto-root .about-dist-btn small {
+  font-size: 0.78rem;
+  color: #64748B;
+}
+
+#iloilo-proto-root .about-dist-btn.is-active,
+#iloilo-proto-root .about-dist-btn:hover {
+  border-color: #1D4ED8;
+  background: #EFF6FF;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.12);
+}
+
+#iloilo-proto-root .about-brgy-grid {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+#iloilo-proto-root .about-brgy-grid li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  font-size: 0.88rem;
+}
+
+#iloilo-proto-root .about-brgy-grid li a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1D4ED8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+#iloilo-proto-root .about-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#iloilo-proto-root .about-value-pill {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #0E2447;
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+#iloilo-proto-root .about-rise-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+#iloilo-proto-root .about-rise-letter {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #0E2447;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+#iloilo-proto-root .about-award-by {
+  font-size: 0.86rem;
+  color: #475569;
+  margin: 0 0 8px;
+}
+
+html[data-iloilo-theme="dark"] #iloilo-proto-root .about-card,
+body.iloilo-dark-mode #iloilo-proto-root .about-card {
+  background: #10243E;
+  border-color: rgba(148, 163, 184, 0.24);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+html[data-iloilo-theme="dark"] #iloilo-proto-root .about-dist-btn,
+body.iloilo-dark-mode #iloilo-proto-root .about-dist-btn {
+  background: #10243E;
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #F8FAFC;
+}
+
+html[data-iloilo-theme="dark"] #iloilo-proto-root .about-dist-btn span,
+body.iloilo-dark-mode #iloilo-proto-root .about-dist-btn span {
+  color: #93C5FD;
+}
+
+html[data-iloilo-theme="dark"] #iloilo-proto-root .about-dist-btn.is-active,
+body.iloilo-dark-mode #iloilo-proto-root .about-dist-btn.is-active {
+  background: #163050;
+  border-color: #60A5FA;
+}
+
+html[data-iloilo-theme="dark"] #iloilo-proto-root .about-brgy-grid li,
+body.iloilo-dark-mode #iloilo-proto-root .about-brgy-grid li {
+  background: #163050;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+html[data-iloilo-theme="dark"] #iloilo-proto-root .about-brgy-grid li a,
+body.iloilo-dark-mode #iloilo-proto-root .about-brgy-grid li a {
+  color: #93C5FD;
+}
+
+html[data-iloilo-theme="dark"] #iloilo-proto-root .about-award-by,
+body.iloilo-dark-mode #iloilo-proto-root .about-award-by {
+  color: #CBD5E1;
+}

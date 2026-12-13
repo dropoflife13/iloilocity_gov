@@ -31,6 +31,8 @@ All custom endpoints are strictly read-only (`GET`). Parent GWT's `restx_logged_
   - Public self-registration (`/wp-login.php?action=register`) is disabled.
   - Zero frontend file upload handlers, zero direct `$wpdb` queries, and zero hardcoded secrets in tracked source.
   - All dynamic template outputs use `esc_url()`, `esc_attr()`, `esc_html()`, or `wp_json_encode()`.
+  - XML-RPC is disabled via `xmlrpc_enabled` and unauthenticated `?author=` enumeration redirects to the home page.
+  - **Server deployment reminder (DASMO ICT):** Delete `/readme.html` on staging/production servers after WordPress installation or core updates, and optionally restrict `/xmlrpc.php` at the web server (Nginx/Apache) layer.
 
 ## 5. Local Development & Rebuild Workflow
 - Keep `main` clean and handoff-ready; develop enhancements on feature branches (e.g., `feat/future-improvements`).
