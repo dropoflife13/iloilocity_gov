@@ -144,6 +144,14 @@ add_action( 'wp_enqueue_scripts', 'iloilocity_enqueue_front_page_prototype', 30 
  * Output the official Iloilo City seal favicon and early window.ILOILO_PROTO_BASE in <head>.
  */
 function iloilocity_output_head_assets() {
+	$meta_desc = is_front_page()
+		? 'Official website of the City Government of Iloilo. Access citizen services, business permits, Bids and Awards Committee notices, Transparency Seal disclosures, and civic advisories.'
+		: wp_strip_all_tags( get_bloginfo( 'description', 'display' ) );
+	if ( '' === trim( $meta_desc ) ) {
+		$meta_desc = 'Official portal of the City Government of Iloilo, Philippines.';
+	}
+	echo '<meta name="description" content="' . esc_attr( $meta_desc ) . '">' . "\n";
+
 	$proto_base_url = get_stylesheet_directory_uri() . '/assets';
 	echo '<script>window.ILOILO_PROTO_BASE = ' . wp_json_encode( esc_url_raw( $proto_base_url ) ) . ';';
 	echo '(function(){var h=(window.location.hash||"").slice(1).split("?")[0].trim().toLowerCase();var hk={"":1,"home":1,"services":1,"officials":1,"news":1,"bantay":1,"hero":1,"bulletin":1,"main":1};if(h&&!hk[h]){document.documentElement.classList.add("is-subpage-boot");}try{if(window.localStorage.getItem("iloilo_theme_v1")==="dark"){document.documentElement.setAttribute("data-iloilo-theme","dark");}}catch(e){}})();';
@@ -194,9 +202,28 @@ function iloilocity_proto_script_module_type( $tag, $handle, $src ) {
 add_filter( 'script_loader_tag', 'iloilocity_proto_script_module_type', 10, 3 );
 
 /**
- * Disable XML-RPC and block unauthenticated `?author=` username enumeration.
+ * Disable XML-RPC, remove users sitemap provider, send hardening HTTP headers,
+ * and block unauthenticated `?author=` username enumeration.
  */
 add_filter( 'xmlrpc_enabled', '__return_false' );
+
+function iloilocity_disable_users_sitemap( $provider, $name ) {
+	if ( 'users' === $name ) {
+		return false;
+	}
+	return $provider;
+}
+add_filter( 'wp_sitemaps_add_provider', 'iloilocity_disable_users_sitemap', 10, 2 );
+
+function iloilocity_send_security_headers() {
+	if ( is_admin() || headers_sent() ) {
+		return;
+	}
+	header( 'X-Content-Type-Options: nosniff' );
+	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+	header( 'Permissions-Policy: geolocation=(), microphone=(), camera=()' );
+}
+add_action( 'send_headers', 'iloilocity_send_security_headers' );
 
 function iloilocity_block_author_enumeration() {
 	if ( ! is_admin() && ! is_user_logged_in() && isset( $_GET['author'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended

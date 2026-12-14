@@ -544,8 +544,42 @@
     }
   }
 
+  function enhanceParentGwtA11y() {
+    var menuBtn = document.querySelector(".title-bar-right button.menu-icon, button.menu-icon[data-open]");
+    if (menuBtn && !menuBtn.getAttribute("aria-label")) {
+      menuBtn.setAttribute("aria-label", "Open navigation menu");
+    }
+
+    var backToTop = document.getElementById("back-to-top");
+    if (backToTop && !backToTop.getAttribute("aria-label")) {
+      backToTop.setAttribute("aria-label", "Back to top");
+    }
+
+    var gwtFooterFrame = document.getElementById("footer-gwt-frame");
+    if (gwtFooterFrame && !gwtFooterFrame.getAttribute("title")) {
+      gwtFooterFrame.setAttribute("title", "Official Government Website Template Footer");
+    }
+
+    var offCanvas = document.getElementById("offCanvasRight");
+    if (offCanvas) {
+      var syncInert = function () {
+        if (offCanvas.getAttribute("aria-hidden") === "true") {
+          offCanvas.setAttribute("inert", "");
+        } else {
+          offCanvas.removeAttribute("inert");
+        }
+      };
+      syncInert();
+      if (typeof window.MutationObserver === "function") {
+        var obs = new window.MutationObserver(syncInert);
+        obs.observe(offCanvas, { attributes: true, attributeFilter: ["aria-hidden"] });
+      }
+    }
+  }
+
   function boot() {
     enhanceAccessibilityControls();
+    enhanceParentGwtA11y();
     initDarkModeSync();
     initTransparencySectionTabs();
     hideEmptyAuxiliaryHeadings();

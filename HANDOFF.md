@@ -31,8 +31,9 @@ All custom endpoints are strictly read-only (`GET`). Parent GWT's `restx_logged_
   - Public self-registration (`/wp-login.php?action=register`) is disabled.
   - Zero frontend file upload handlers, zero direct `$wpdb` queries, and zero hardcoded secrets in tracked source.
   - All dynamic template outputs use `esc_url()`, `esc_attr()`, `esc_html()`, or `wp_json_encode()`.
-  - XML-RPC is disabled via `xmlrpc_enabled` and unauthenticated `?author=` enumeration redirects to the home page.
-  - **Server deployment reminder (DASMO ICT):** Delete `/readme.html` on staging/production servers after WordPress installation or core updates, and optionally restrict `/xmlrpc.php` at the web server (Nginx/Apache) layer.
+  - XML-RPC is disabled via `xmlrpc_enabled`, the WordPress `users` XML sitemap (`/wp-sitemap-users-1.xml`) is disabled, frontend security headers (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) are sent via `send_headers`, and unauthenticated `?author=` enumeration redirects to the home page.
+  - **Server deployment reminder (DASMO ICT):** Delete `/readme.html` on staging/production servers after WordPress installation or core updates, set `expose_php = Off` to hide `X-Powered-By`, and deny direct HTTP access to `/wp-config.php` and `/xmlrpc.php` at the web server (Nginx/Apache) layer.
+  - **Parent GWT / DICT third-party notes:** Chrome DevTools `inspector-issues` logs third-party cookie notices from DICT's `gwhs.i.gov.ph` PST clock and GOVPH footer iframe, and parent Foundation drilldown submenus use `#` parent triggers; both originate in untouched parent `gwt-wordpress-27.0.0` / DICT assets.
 
 ## 5. Local Development & Rebuild Workflow
 - Keep `main` clean and handoff-ready; develop enhancements on feature branches (e.g., `feat/future-improvements`).
